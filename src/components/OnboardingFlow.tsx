@@ -433,7 +433,7 @@ export function OnboardingFlow({
                 <div className="grid grid-cols-2 gap-3 px-2 lg:px-3 pb-2">
                   <div className="flex flex-col">
                     <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-texte-doux">
-                      Biomasse cible
+                      Exemple : biomasse
                     </span>
                     <span className="font-headline italic font-semibold text-[22px] lg:text-[28px] text-abysse tabular-nums">
                       680 kg
@@ -441,7 +441,7 @@ export function OnboardingFlow({
                   </div>
                   <div className="flex flex-col">
                     <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-texte-doux">
-                      FCR estimé
+                      Exemple : FCR
                     </span>
                     <span className="font-headline italic font-semibold text-[22px] lg:text-[28px] text-lagon tabular-nums">
                       1,32
@@ -507,7 +507,7 @@ export function OnboardingFlow({
                   <span className="flex items-center gap-2.5 text-sm">
                     <span className="text-xs leading-none shrink-0" aria-hidden="true">■</span>
                     <span>
-                      <strong className="font-semibold">Pic d’ammoniac.</strong> Vérifiez la purge.
+                      <strong className="font-semibold">Exemple d’alerte.</strong> Pic d’ammoniac : voir les étapes.
                     </span>
                   </span>
                   <ArrowRight className="w-4 h-4 shrink-0 opacity-85" aria-hidden="true" />

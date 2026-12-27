@@ -14,7 +14,6 @@ interface NotificationsViewProps {
   onBack: () => void;
   onOpenNotification: (notif: AppNotification) => void;
   onOpenRappels: () => void;
-  onMarkAllRead: () => void;
 }
 
 export function NotificationsView({
@@ -22,10 +21,7 @@ export function NotificationsView({
   onBack,
   onOpenNotification,
   onOpenRappels,
-  onMarkAllRead,
 }: NotificationsViewProps) {
-  const unreadCount = notifications.filter((n) => !n.read).length;
-
   return (
     <div className="max-w-2xl mx-auto flex flex-col gap-5 animate-stage-enter">
       <WavePageHeader
@@ -33,21 +29,6 @@ export function NotificationsView({
         imageSrc={ASSETS.hdrNotifications}
         onBack={onBack}
       />
-
-      {unreadCount > 0 && (
-        <div className="flex items-center justify-between px-1 text-xs text-ink-soft">
-          <span>
-            {unreadCount} non {unreadCount > 1 ? 'lues' : 'lue'}
-          </span>
-          <button
-            type="button"
-            onClick={onMarkAllRead}
-            className="font-medium text-biofloc hover:underline"
-          >
-            Tout marquer comme lu
-          </button>
-        </div>
-      )}
 
       <div className="flex flex-col gap-2.5">
         {notifications.length === 0 ? (
@@ -60,7 +41,7 @@ export function NotificationsView({
             />
             <p className="font-headline text-lg text-ink">Aucune notification en attente</p>
             <p className="text-sm text-ink-soft max-w-sm leading-relaxed">
-              Tout est calme sur vos bassins suivis. Réglez vos rappels si vous souhaitez recevoir des alertes préventives.
+              Le serveur ne signale rien pour vos bassins aujourd’hui.
             </p>
           </div>
         ) : (
@@ -110,7 +91,6 @@ export function NotificationsView({
                       }`}
                     >
                       {item.meta}
-                      {!item.read ? ' · non lue' : ''}
                     </span>
                   </div>
                 </div>

@@ -62,6 +62,11 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
 
   return (
     <div className="flex flex-col gap-6 animate-stage-enter">
+      <p role="note" className="text-sm text-ink-soft">
+        <strong className="font-semibold text-ink">Estimation simple, hors BFTSim.</strong> Les valeurs
+        affichées au départ sont des exemples : remplacez-les par les vôtres.
+      </p>
+
       {/* Header + Segmented Lab Control */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>

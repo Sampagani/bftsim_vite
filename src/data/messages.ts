@@ -18,7 +18,7 @@ export const MESSAGES = {
     scenarioDeleted: (name: string) => `Scénario «\u00A0${name}\u00A0» supprimé.`,
     tankCreated: (name: string) => `Bassin «\u00A0${name}\u00A0» enregistré et ajouté à l’historique.`,
     measurementSaved: (tank: string) => `Relevé enregistré pour ${tank}.`,
-    tssSaved: (value: string) => `Mesure MES enregistrée (${value}\u00A0mg/L).`,
+    tssSaved: (value: string) => `Calcul MES gardé sur ce téléphone (${value}\u00A0mg/L), pas envoyé au serveur.`,
     eveningReportSaved: (tank: string) => `Bilan du soir enregistré dans l’historique de ${tank}.`,
     profileSaved: 'Profil mis à jour sur cet appareil.',
     notificationsRead: 'Toutes les notifications sont marquées comme lues.',
@@ -60,7 +60,7 @@ export const MESSAGES = {
       'Aucune action n’est enregistrée pour ce jour et cette catégorie. Changez de filtre ou affichez toutes les entrées.',
     notificationsTitle: 'Aucune notification en attente',
     notificationsBody:
-      'Tout est calme sur vos bassins suivis. Ajustez vos rappels si vous souhaitez recevoir des alertes préventives.',
+      'Le serveur ne signale rien aujourd’hui.',
     tssHistory:
       'Aucune mesure MES enregistrée pour le moment. Ouvrez le calculateur TSS après un essai au cône d’Imhoff pour suivre votre historique.',
   },

@@ -9,6 +9,7 @@ interface BilanSoirViewProps {
   tankName: string;
   hasServerBassin: boolean;
   onBack: () => void;
+  /** Lève une erreur si le bilan n'a pas été enregistré */
   onSubmitReport: (report: { morts?: number; observations?: string }) => void;
 }
 
@@ -153,7 +154,11 @@ export function BilanSoirView({
           <div className="flex flex-col gap-1">
             <h2 className="font-headline font-semibold text-2xl text-ink">Bilan enregistré</h2>
             <p className="text-sm text-ink-soft leading-relaxed">
-              {deadCountInput.trim() !== '' ? `${deadCountInput} mort${Number(deadCountInput) > 1 ? 's' : ''}` : 'Aucune mortalité signalée'} · ajouté à l’historique de {tankName}.
+              {deadCountInput.trim() !== '' ? `${deadCountInput} mort${Number(deadCountInput) > 1 ? 's' : ''}` : 'Morts non comptés'} · {tankName}.
+            </p>
+            <p className="text-xs text-ink-soft leading-relaxed">
+              Une erreur ? « Corriger » envoie un nouveau bilan : le nouveau nombre de morts
+              remplace celui du jour, et les deux envois restent dans l’historique.
             </p>
           </div>
           <div className="flex items-center gap-3 pt-2">
@@ -162,7 +167,7 @@ export function BilanSoirView({
               onClick={() => setSubmitted(false)}
               className="min-h-[44px] px-5 rounded-full border border-hairline-strong bg-canvas text-ink text-sm font-medium hover:bg-surface-muted transition-colors"
             >
-              Modifier
+              Corriger
             </button>
             <button
               type="button"

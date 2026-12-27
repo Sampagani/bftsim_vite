@@ -56,16 +56,16 @@ export function ProfilView({
   const handleSave = () => {
     onSaveProfile({
       ...profile,
-      firstName: firstName.trim() || profile.firstName,
-      lastName: lastName.trim() || profile.lastName,
-      birthDate: birthDate.trim() || profile.birthDate,
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      birthDate: birthDate.trim(),
       photoDataUrl,
     });
     setSavedToast(true);
     window.setTimeout(() => setSavedToast(false), 2600);
   };
 
-  const initial = (firstName.trim()[0] || 'S').toUpperCase();
+  const initial = (firstName.trim()[0] || '?').toUpperCase();
 
   return (
     <div className="max-w-2xl mx-auto flex flex-col gap-6 animate-stage-enter">
@@ -113,7 +113,7 @@ export function ProfilView({
           </div>
         )}
         <h2 className="font-headline font-semibold text-2xl text-ink">
-          {firstName} {lastName}
+          {`${firstName} ${lastName}`.trim() || 'Votre nom'}
         </h2>
         <span className="text-xs font-medium text-biofloc">{profile.role}</span>
 

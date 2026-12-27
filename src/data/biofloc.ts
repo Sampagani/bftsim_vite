@@ -71,8 +71,6 @@ export interface BftStorageState {
   savedScenarios: HarvestScenario[];
   tssHistory: TssCalculationRecord[];
   routines: RoutineItem[];
-  measurements: WaterMeasurement[];
-  ammoniaAlertResolved: boolean;
   purgeStepsChecked: string[];
 }
 
@@ -148,71 +146,6 @@ export const INITIAL_ROUTINES: RoutineItem[] = [
     title: 'Consigner la ration totale distribuée',
     detail: 'Mettre à jour le calcul cumulé du FCR du cycle.',
     completed: false,
-  },
-];
-
-export const INITIAL_MEASUREMENTS: WaterMeasurement[] = [
-  {
-    id: 'm-1',
-    date: 'Aujourd’hui',
-    time: '08:15',
-    tank: 'Bassin B1',
-    tempC: 28.4,
-    ph: 7.4,
-    doMgL: 6.2,
-    tanMgL: 2.1,
-    no2MgL: 0.45,
-    flocMlL: 28,
-    notes: 'Légère hausse TAN après nourrissage intensif. Purge recommandée.',
-  },
-  {
-    id: 'm-2',
-    date: 'Hier',
-    time: '08:05',
-    tank: 'Bassin B1',
-    tempC: 28.1,
-    ph: 7.2,
-    doMgL: 6.6,
-    tanMgL: 0.9,
-    no2MgL: 0.22,
-    flocMlL: 24,
-    notes: 'Eau ambrée stable, bonne activité alimentaire.',
-  },
-  {
-    id: 'm-3',
-    date: 'Avant-hier',
-    time: '08:10',
-    tank: 'Bassin B1',
-    tempC: 27.9,
-    ph: 7.1,
-    doMgL: 6.8,
-    tanMgL: 0.6,
-    no2MgL: 0.18,
-    flocMlL: 21,
-    notes: 'Ajout de 180 g de bicarbonate de sodium.',
-  },
-];
-
-export const INITIAL_TSS_HISTORY: TssCalculationRecord[] = [
-  {
-    id: 'tss-1',
-    createdAt: 'Hier · 12:35',
-    p1Mg: 142.0,
-    p2Mg: 178.5,
-    volumeL: 0.1,
-    tssMgL: 365,
-    status: 'stable',
-    label: 'Optimal biofloc',
-  },
-  {
-    id: 'tss-2',
-    createdAt: 'Il y a 3 jours · 12:20',
-    p1Mg: 141.6,
-    p2Mg: 196.2,
-    volumeL: 0.1,
-    tssMgL: 546,
-    status: 'vigilance',
-    label: 'Charge élevée — clarificateur',
   },
 ];
 
@@ -386,10 +319,10 @@ export function formatFrNumber(value: number, decimals = 0): string {
 export const INITIAL_STORAGE_STATE: BftStorageState = {
   hasCompletedOnboarding: false,
   authMode: null,
-  farmName: 'Ferme Biofloc Solaire',
+  farmName: '',
   userDisplayName: 'Éleveur BFTSim',
   userEmail: '',
-  activeTank: 'Bassin B1',
+  activeTank: '',
   harvestParams: DEFAULT_HARVEST_PARAMS,
   savedScenarios: [
     {
@@ -402,10 +335,8 @@ export const INITIAL_STORAGE_STATE: BftStorageState = {
       estimatedMarginEur: calculateHarvest(DEFAULT_HARVEST_PARAMS).estimatedMarginEur,
     },
   ],
-  tssHistory: INITIAL_TSS_HISTORY,
+  tssHistory: [],
   routines: INITIAL_ROUTINES,
-  measurements: INITIAL_MEASUREMENTS,
-  ammoniaAlertResolved: false,
   purgeStepsChecked: [],
 };
 
@@ -416,9 +347,16 @@ export function loadState(): BftStorageState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return INITIAL_STORAGE_STATE;
     const parsed = JSON.parse(raw) as Partial<BftStorageState>;
+    // Anciennes versions : relevés inventés (ou complétés par des valeurs inventées) et alerte
+    // d'exemple. Les vrais relevés sont dans la file d'envoi et sur le serveur.
+    delete (parsed as Record<string, unknown>).measurements;
+    delete (parsed as Record<string, unknown>).ammoniaAlertResolved;
     return {
       ...INITIAL_STORAGE_STATE,
       ...parsed,
+      tssHistory: (Array.isArray(parsed.tssHistory) ? parsed.tssHistory : []).filter(
+        (t) => t.id !== 'tss-1' && t.id !== 'tss-2'
+      ),
       harvestParams: {
         ...DEFAULT_HARVEST_PARAMS,
         ...(parsed.harvestParams ?? {}),

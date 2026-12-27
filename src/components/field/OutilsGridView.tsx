@@ -58,6 +58,11 @@ export function OutilsGridView({
         imageSrc={ASSETS.farm}
       />
 
+      <p role="note" className="text-sm text-ink-soft">
+        <strong className="font-semibold text-ink">Estimation simple, hors BFTSim.</strong> Les valeurs
+        affichées au départ sont des exemples : remplacez-les par les vôtres.
+      </p>
+
       <div className="grid grid-cols-2 gap-3 sm:gap-4">
         <button
           type="button"
@@ -121,7 +126,7 @@ export function OutilsGridView({
           onClick={onOpenLab}
           className="text-xs font-medium text-biofloc hover:underline"
         >
-          Ouvrir les laboratoires avancés (TSS, C:N, routines)
+          Ouvrir les laboratoires avancés (TSS, C:N, NH₃)
         </button>
       </div>
 

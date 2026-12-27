@@ -63,6 +63,11 @@ export function CarboneCalculatorView({ onBack }: CarboneCalculatorViewProps) {
         onBack={onBack}
       />
 
+      <p role="note" className="text-sm text-ink-soft">
+        <strong className="font-semibold text-ink">Estimation simple, hors BFTSim.</strong> Les valeurs
+        affichées au départ sont des exemples : remplacez-les par les vôtres.
+      </p>
+
       {/* 4 sources de carbone */}
       <div className="grid grid-cols-2 gap-2.5">
         {SOURCE_ORDER.map((key) => {

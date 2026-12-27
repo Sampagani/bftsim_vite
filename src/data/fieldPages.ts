@@ -52,8 +52,8 @@ export interface AppNotification {
   meta: string;
   level: 'urgence' | 'vigilance' | 'stable';
   icon: 'warning' | 'schedule' | 'late' | 'calc';
-  read: boolean;
-  targetSection: 'resultats' | 'rappels' | 'simulations' | 'historique' | 'bilan_soir';
+  /** Bassin concerné, ouvert au toucher */
+  bassin: string;
 }
 
 export interface UserProfile {
@@ -163,169 +163,10 @@ export function calculateCarbonAddition(
   };
 }
 
-export const DEFAULT_HISTORY_EVENTS: HistoryEvent[] = [
-  {
-    id: 'h-1',
-    day: 'aujourd_hui',
-    time: '08:05',
-    title: 'Aliment donné : 1,7 kg',
-    author: 'Salah',
-    category: 'tache',
-    tone: 'stable',
-  },
-  {
-    id: 'h-2',
-    day: 'aujourd_hui',
-    time: '09:10',
-    title: 'O₂ 6,8 · pH 7,4 · T 28,5 °C',
-    author: 'Salah',
-    category: 'mesure',
-    tone: 'stable',
-  },
-  {
-    id: 'h-3',
-    day: 'aujourd_hui',
-    time: '12:20',
-    title: 'Mélasse ajoutée : 0,5 kg',
-    author: 'Karim',
-    category: 'tache',
-    tone: 'vigilance',
-  },
-  {
-    id: 'h-4',
-    day: 'aujourd_hui',
-    time: '15:40',
-    title: 'Message : « mousse en surface »',
-    author: 'Karim',
-    category: 'message',
-    tone: 'neutral',
-  },
-  {
-    id: 'h-5',
-    day: 'aujourd_hui',
-    time: '19:00',
-    title: 'Bilan : 2 morts, eau marron',
-    author: 'Salah',
-    category: 'bilan',
-    tone: 'primary',
-  },
-  {
-    id: 'h-6',
-    day: 'hier',
-    time: '08:00',
-    title: 'Aliment donné : 1,6 kg',
-    author: 'Salah',
-    category: 'tache',
-    tone: 'stable',
-  },
-  {
-    id: 'h-7',
-    day: 'hier',
-    time: '09:05',
-    title: 'O₂ 6,5 · pH 7,3 · T 28,1 °C',
-    author: 'Salah',
-    category: 'mesure',
-    tone: 'stable',
-  },
-  {
-    id: 'h-8',
-    day: 'hier',
-    time: '18:55',
-    title: 'Bilan : 1 mort, eau marron',
-    author: 'Karim',
-    category: 'bilan',
-    tone: 'primary',
-  },
-  {
-    id: 'h-9',
-    day: '21_12',
-    time: '09:15',
-    title: 'O₂ 6,4 · pH 7,2 · T 27,9 °C',
-    author: 'Salah',
-    category: 'mesure',
-    tone: 'stable',
-  },
-  {
-    id: 'h-10',
-    day: '21_12',
-    time: '14:10',
-    title: 'Purge clarificateur : 25 s',
-    author: 'Karim',
-    category: 'tache',
-    tone: 'vigilance',
-  },
-  {
-    id: 'h-11',
-    day: '20_12',
-    time: '08:30',
-    title: 'Message : « bon appétit au matin »',
-    author: 'Salah',
-    category: 'message',
-    tone: 'neutral',
-  },
-  {
-    id: 'h-12',
-    day: '20_12',
-    time: '19:10',
-    title: 'Bilan : 0 mort, eau verte',
-    author: 'Salah',
-    category: 'bilan',
-    tone: 'primary',
-  },
-];
-
-export const DEFAULT_NOTIFICATIONS: AppNotification[] = [
-  {
-    id: 'notif-1',
-    title: 'Bassin B3 : oxygène bas',
-    meta: '3,6 mg/L · il y a 10 min',
-    level: 'urgence',
-    icon: 'warning',
-    read: false,
-    targetSection: 'resultats',
-  },
-  {
-    id: 'notif-2',
-    title: 'Oxygène bas cette nuit',
-    meta: 'Bassin B2 · vers 2 h',
-    level: 'vigilance',
-    icon: 'schedule',
-    read: false,
-    targetSection: 'resultats',
-  },
-  {
-    id: 'notif-3',
-    title: 'Saisie en retard',
-    meta: 'Bassin B1 : morts du jour',
-    level: 'vigilance',
-    icon: 'late',
-    read: false,
-    targetSection: 'bilan_soir',
-  },
-  {
-    id: 'notif-4',
-    title: 'Plan en calcul : 45 %',
-    meta: 'Bassin Sud',
-    level: 'stable',
-    icon: 'calc',
-    read: true,
-    targetSection: 'simulations',
-  },
-  {
-    id: 'notif-5',
-    title: 'Probiotique demain',
-    meta: 'Bassin B1',
-    level: 'stable',
-    icon: 'schedule',
-    read: true,
-    targetSection: 'rappels',
-  },
-];
-
 export const DEFAULT_USER_PROFILE: UserProfile = {
-  firstName: 'Salah',
-  lastName: 'Ben Ali',
-  birthDate: '07/03/1990',
+  firstName: '',
+  lastName: '',
+  birthDate: '',
   role: 'Éleveur',
 };
 

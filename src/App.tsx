@@ -1,25 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AcademyView } from './components/AcademyView';
 import { AmmoniaProtocolModal } from './components/AmmoniaProtocolModal';
-import { CompareView } from './components/dashboard/CompareView';
 import { DashboardShell, type DashboardSection } from './components/dashboard/DashboardShell';
-import { JournalView } from './components/dashboard/JournalView';
-import { ResultsView } from './components/dashboard/ResultsView';
-import { ScenariosView } from './components/dashboard/ScenariosView';
 import { BilanSoirView } from './components/field/BilanSoirView';
 import { CarboneCalculatorView } from './components/field/CarboneCalculatorView';
 import { HistoriqueView } from './components/field/HistoriqueView';
 import { NotificationsView } from './components/field/NotificationsView';
 import { NouveauBassinView } from './components/field/NouveauBassinView';
 import { OutilsGridView } from './components/field/OutilsGridView';
+import { PrevuReelView } from './components/field/PrevuReelView';
 import { ProfilView } from './components/field/ProfilView';
 import { ReglagesView } from './components/field/ReglagesView';
 import { OnboardingFlow } from './components/OnboardingFlow';
 import { RappelsView } from './components/research/RappelsView';
-import { ResearchDataView } from './components/research/ResearchDataView';
-import { ResearchProjectsView } from './components/research/ResearchProjectsView';
-import { ResearchSimulationsView } from './components/research/ResearchSimulationsView';
-import { RoutinesView } from './components/RoutinesView';
+import { RoutinesView, type ReleveAffiche } from './components/RoutinesView';
 import { TssCalculatorModal } from './components/TssCalculatorModal';
 import {
   ConfirmDialog,
@@ -36,39 +30,23 @@ import {
   type AuthMode,
   type BftStorageState,
   type TssCalculationRecord,
-  type WaterMeasurement,
 } from './data/biofloc';
 import {
   DEFAULT_APP_PREFERENCES,
-  DEFAULT_HISTORY_EVENTS,
-  DEFAULT_NOTIFICATIONS,
   DEFAULT_USER_PROFILE,
   FIELD_STORAGE_KEYS,
-  WATER_COLORS,
   type AppNotification,
   type AppPreferences,
-  type EveningReport,
-  type HistoryEvent,
   type SavedTank,
   type UserProfile,
 } from './data/fieldPages';
 import {
   DEFAULT_REMINDERS,
-  DEFAULT_RESEARCH_PROJECTS,
-  DEFAULT_RESEARCH_SIMULATIONS,
   RESEARCH_STORAGE_KEYS,
   loadJson,
   saveJson,
   type RemindersState,
-  type ResearchProject,
-  type ResearchSimulationItem,
 } from './data/research';
-import {
-  DEFAULT_SCENARIOS,
-  runSimulation,
-  type ScenarioConfig,
-  type SimulationResult,
-} from './data/simulationEngine';
 import {
   ApiError,
   DEFAULT_API_CONFIG,
@@ -84,6 +62,7 @@ import {
   getJourneeFerme,
   getMesuresSchema,
   getQueueLoadError,
+  getUnreadableQueueInfo,
   isItemMatchingConnection,
   loadApiConfig,
   loadCachedMesuresSchema,
@@ -96,11 +75,13 @@ import {
   saveOfflineCache,
   verifyAndConnectFarmCode,
   verifyQueueItemCorps,
+  SYNC_QUEUE_BACKUP_KEY,
   type ApiConfig,
   type ApiMoiResponse,
   type ApiResumeBassin,
   type EntreeRecue,
   type EtatTache,
+  type TypeEntree,
   type JournalQueueItem,
   type Mesure,
   type OfflineFarmCache,
@@ -168,16 +149,24 @@ function loadSavedLocalOnlyTanks(): SavedTank[] {
   }
 }
 
-function loadScenarios(): ScenarioConfig[] {
+/** Lit une clé du téléphone telle quelle, pour l'export (texte brut si elle est illisible). */
+function lireBrut(cle: string): unknown {
+  const raw = localStorage.getItem(cle);
+  if (raw === null) return null;
   try {
-    const raw = localStorage.getItem(SCENARIOS_KEY);
-    if (!raw) return DEFAULT_SCENARIOS;
-    const parsed = JSON.parse(raw) as ScenarioConfig[];
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_SCENARIOS;
+    return JSON.parse(raw) as unknown;
   } catch {
-    return DEFAULT_SCENARIOS;
+    return raw;
   }
 }
+
+/** Efface l'identité d'exemple que les anciennes versions enregistraient sur le téléphone. */
+function sansProfilExemple(p: UserProfile): UserProfile {
+  if (p.lastName !== 'Ben Ali' || p.birthDate !== '07/03/1990') return p;
+  return { ...p, firstName: p.firstName === 'Salah' ? '' : p.firstName, lastName: '', birthDate: '' };
+}
+
+const MESSAGE_MEMOIRE_PLEINE = 'Saisie non enregistrée : mémoire du téléphone pleine.';
 
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -196,15 +185,8 @@ export default function App() {
     loadApiConfig().accessCode ? 0 : 3
   );
 
-  const [section, setSection] = useState<DashboardSection>('resultats');
-  const [toolsSubTab, setToolsSubTab] = useState<'rapides' | 'calculs' | 'routines'>('rapides');
-
-  const [scenarios, setScenarios] = useState<ScenarioConfig[]>(() => loadScenarios());
-  const [activeScenarioId, setActiveScenarioId] = useState<string>(() => loadScenarios()[0].id);
-  const [draft, setDraft] = useState<ScenarioConfig>(() => loadScenarios()[0]);
-  const [comparedIds, setComparedIds] = useState<string[]>(() =>
-    loadScenarios().slice(0, 4).map((s) => s.id)
-  );
+  const [section, setSection] = useState<DashboardSection>('journee');
+  const [toolsSubTab, setToolsSubTab] = useState<'rapides' | 'calculs'>('rapides');
 
   // Field tools state (routines, TSS history, measurements, NH3 checklist)
   const [fieldState, setFieldState] = useState<BftStorageState>(() => {
@@ -216,25 +198,9 @@ export default function App() {
   const [reminders, setReminders] = useState<RemindersState>(() =>
     loadJson(RESEARCH_STORAGE_KEYS.reminders, DEFAULT_REMINDERS)
   );
-  const [researchProjects, setResearchProjects] = useState<ResearchProject[]>(() =>
-    loadJson(RESEARCH_STORAGE_KEYS.projects, DEFAULT_RESEARCH_PROJECTS)
-  );
-  const [selectedProjectId, setSelectedProjectId] = useState<string>(
-    () => loadJson(RESEARCH_STORAGE_KEYS.projects, DEFAULT_RESEARCH_PROJECTS)[0]?.id ?? ''
-  );
-  const [researchSims, setResearchSims] = useState<ResearchSimulationItem[]>(() =>
-    loadJson(RESEARCH_STORAGE_KEYS.simulations, DEFAULT_RESEARCH_SIMULATIONS)
-  );
-
   // Account & offline queue state
-  const [historyEvents, setHistoryEvents] = useState<HistoryEvent[]>(() =>
-    loadJson(FIELD_STORAGE_KEYS.history, DEFAULT_HISTORY_EVENTS)
-  );
-  const [notifications, setNotifications] = useState<AppNotification[]>(() =>
-    loadJson(FIELD_STORAGE_KEYS.notifications, DEFAULT_NOTIFICATIONS)
-  );
   const [userProfile, setUserProfile] = useState<UserProfile>(() =>
-    loadJson(FIELD_STORAGE_KEYS.profile, DEFAULT_USER_PROFILE)
+    sansProfilExemple(loadJson(FIELD_STORAGE_KEYS.profile, DEFAULT_USER_PROFILE))
   );
   const [prefs, setPrefs] = useState<AppPreferences>(() =>
     loadJson(FIELD_STORAGE_KEYS.prefs, DEFAULT_APP_PREFERENCES)
@@ -267,7 +233,6 @@ export default function App() {
   const [tssModalOpen, setTssModalOpen] = useState(false);
   const [ammoniaModalOpen, setAmmoniaModalOpen] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackMessage | null>(null);
-  const [pendingDeleteScenarioId, setPendingDeleteScenarioId] = useState<string | null>(null);
 
   const [syncQueue, setSyncQueue] = useState<JournalQueueItem[]>(() => loadSyncQueue());
   const [queueStorageWarning, setQueueStorageWarning] = useState<string | null>(() =>
@@ -335,6 +300,92 @@ export default function App() {
       cancelled = true;
     };
   }, [activeServerBassin?.bassin, apiConfig.accessCode, apiConfig.baseUrl, syncQueue.length]);
+
+  // Relevés du bassin : ce que le serveur a reçu, plus ce qui attend encore sur ce téléphone.
+  const [releves, setReleves] = useState<{ bassin: string; entrees: EntreeRecue[] } | null>(null);
+  const [relevesErreur, setRelevesErreur] = useState(false);
+
+  useEffect(() => {
+    const bassin = activeServerBassin?.bassin;
+    if (!bassin || !apiConfig.accessCode) {
+      setReleves(null);
+      return;
+    }
+    let cancelled = false;
+    void getHistoriqueBassin(bassin, 'mesure', undefined, {
+      baseUrl: apiConfig.baseUrl,
+      token: apiConfig.accessCode,
+    })
+      .then((res) => {
+        if (cancelled) return;
+        setReleves({ bassin, entrees: Array.isArray(res) ? res : [] });
+        setRelevesErreur(false);
+      })
+      .catch(() => {
+        if (!cancelled) setRelevesErreur(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    activeServerBassin?.bassin,
+    apiConfig.accessCode,
+    apiConfig.baseUrl,
+    syncQueue.length,
+    offlineCache?.journeeSavedAt,
+  ]);
+
+  const recentMeasurements = useMemo<ReleveAffiche[]>(() => {
+    const bassin = activeServerBassin?.bassin;
+    if (!bassin) return [];
+    const nombres = (v: unknown): Record<string, number> =>
+      v && typeof v === 'object'
+        ? Object.fromEntries(
+            Object.entries(v as Record<string, unknown>).filter(
+              (e): e is [string, number] => typeof e[1] === 'number'
+            )
+          )
+        : {};
+    const quand = (iso: string | undefined) =>
+      iso
+        ? new Date(iso).toLocaleString('fr-FR', {
+            day: '2-digit',
+            month: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+          })
+        : '';
+    const locaux = syncQueue
+      .filter(
+        (q) =>
+          q.type === 'mesure' && q.bassin === bassin && isItemMatchingConnection(q, apiConfig)
+      )
+      .reverse()
+      .map((q) => ({
+        id: q.uuid,
+        quand: quand(q.createdAt),
+        jour: q.jour ?? null,
+        valeurs: nombres(q.corps.valeurs),
+        remarque: typeof q.corps.remarque === 'string' ? q.corps.remarque : undefined,
+        etat: q.refus
+          ? `Refusé : ${q.refus}`
+          : q.aVerifier || q.erreurMigration
+          ? 'À vérifier dans Réglages'
+          : 'En attente d’envoi',
+      }));
+    const enFile = new Set(locaux.map((l) => l.id));
+    const recus = (releves?.bassin === bassin ? releves.entrees : [])
+      .filter((e) => !enFile.has(e.uuid))
+      .map((e) => ({
+        id: e.uuid,
+        quand: quand(e.recu_le),
+        jour: e.jour,
+        valeurs: nombres(e.corps?.valeurs),
+        remarque: typeof e.corps?.remarque === 'string' ? e.corps.remarque : undefined,
+        etat: null,
+      }));
+    return [...locaux, ...recus].slice(0, 10);
+  }, [activeServerBassin?.bassin, apiConfig, releves, syncQueue]);
 
   const taskStates = useMemo(() => {
     if (!activeServerBassin) return {};
@@ -684,6 +735,16 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, [apiConfig, isAuthBlocked, syncQueue, syncWithServer]);
 
+  // Tant qu'un plan est en calcul, relire le serveur pour afficher la journée dès qu'elle est prête.
+  const planEnCalcul = serverBassins.some((b) => b.plan?.statut === 'calcul');
+  useEffect(() => {
+    if (!planEnCalcul || !apiConfig.accessCode || isAuthBlocked) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void syncWithServer({ silent: true });
+    }, 10_000);
+    return () => window.clearInterval(timer);
+  }, [planEnCalcul, apiConfig.accessCode, isAuthBlocked, syncWithServer]);
+
   // Apply .dark and .sunlight classes cleanly to <html>
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark && !prefs.sunlightMode);
@@ -696,36 +757,12 @@ export default function App() {
   }, [isDark, prefs.sunlightMode]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(SCENARIOS_KEY, JSON.stringify(scenarios));
-    } catch {
-      // ignore
-    }
-  }, [scenarios]);
-
-  useEffect(() => {
     saveState(fieldState);
   }, [fieldState]);
 
   useEffect(() => {
     saveJson(RESEARCH_STORAGE_KEYS.reminders, reminders);
   }, [reminders]);
-
-  useEffect(() => {
-    saveJson(RESEARCH_STORAGE_KEYS.projects, researchProjects);
-  }, [researchProjects]);
-
-  useEffect(() => {
-    saveJson(RESEARCH_STORAGE_KEYS.simulations, researchSims);
-  }, [researchSims]);
-
-  useEffect(() => {
-    saveJson(FIELD_STORAGE_KEYS.history, historyEvents);
-  }, [historyEvents]);
-
-  useEffect(() => {
-    saveJson(FIELD_STORAGE_KEYS.notifications, notifications);
-  }, [notifications]);
 
   useEffect(() => {
     saveJson(FIELD_STORAGE_KEYS.profile, userProfile);
@@ -739,128 +776,6 @@ export default function App() {
     saveJson(FIELD_STORAGE_KEYS.tanks, localOnlyTanks);
   }, [localOnlyTanks]);
 
-  // Smoothly advance any newly launched researcher simulation to ready
-  useEffect(() => {
-    const hasPendingNew = researchSims.some((s) => s.status === 'running' && s.id !== 'rsim-1');
-    if (!hasPendingNew) return;
-    const timer = window.setInterval(() => {
-      setResearchSims((prev) =>
-        prev.map((s) => {
-          if (s.status !== 'running' || s.id === 'rsim-1') return s;
-          const nextPct = Math.min(100, s.progressPct + 18);
-          if (nextPct >= 100) {
-            return {
-              ...s,
-              status: 'ready',
-              progressPct: 100,
-              harvestKg: 1920,
-              fcr: 1.28,
-            };
-          }
-          return { ...s, progressPct: nextPct };
-        })
-      );
-    }, 800);
-    return () => window.clearInterval(timer);
-  }, [researchSims]);
-
-  const resultsById = useMemo(() => {
-    const map: Record<string, SimulationResult> = {};
-    for (const sc of scenarios) {
-      map[sc.id] = runSimulation(sc);
-    }
-    return map;
-  }, [scenarios]);
-
-  const allResults = useMemo(
-    () => scenarios.map((sc) => resultsById[sc.id]).filter(Boolean),
-    [scenarios, resultsById]
-  );
-
-  const activeResult = resultsById[activeScenarioId] ?? allResults[0];
-
-  const handleSelectScenario = (id: string) => {
-    const found = scenarios.find((s) => s.id === id);
-    if (!found) return;
-    setActiveScenarioId(found.id);
-    setDraft(found);
-  };
-
-  const handleRunSimulation = () => {
-    const exists = scenarios.some((s) => s.id === draft.id);
-    if (exists) {
-      setScenarios((prev) => prev.map((s) => (s.id === draft.id ? { ...draft } : s)));
-    } else {
-      setScenarios((prev) => [draft, ...prev]);
-      setComparedIds((prev) => (prev.length < 4 ? [...prev, draft.id] : prev));
-    }
-    setActiveScenarioId(draft.id);
-    setSection('resultats');
-    notify('success', MESSAGES.success.simulationComputed(draft.name || 'Scénario sans titre'));
-  };
-
-  const handleDuplicateScenario = () => {
-    const copy: ScenarioConfig = {
-      ...draft,
-      id: `sc-${Date.now()}`,
-      name: `${draft.name} (copie)`,
-      createdAt: 'Copie',
-    };
-    setScenarios((prev) => [copy, ...prev]);
-    setActiveScenarioId(copy.id);
-    setDraft(copy);
-    setComparedIds((prev) => (prev.length < 4 ? [...prev, copy.id] : prev));
-    notify('success', MESSAGES.success.scenarioDuplicated(copy.name));
-  };
-
-  const handleCreateNewScenario = () => {
-    const fresh: ScenarioConfig = {
-      ...DEFAULT_SCENARIOS[0],
-      id: `sc-${Date.now()}`,
-      name: `Nouveau scénario ${scenarios.length + 1}`,
-      createdAt: 'Brouillon',
-    };
-    setScenarios((prev) => [fresh, ...prev]);
-    setActiveScenarioId(fresh.id);
-    setDraft(fresh);
-    notify('success', MESSAGES.success.scenarioCreated(fresh.name));
-  };
-
-  const handleDeleteScenario = (id: string) => {
-    if (scenarios.length <= 1) {
-      notify('vigilance', MESSAGES.errors.lastScenarioLocked);
-      return;
-    }
-    setPendingDeleteScenarioId(id);
-  };
-
-  const confirmDeleteScenario = () => {
-    if (!pendingDeleteScenarioId) return;
-    const target = scenarios.find((s) => s.id === pendingDeleteScenarioId);
-    const remaining = scenarios.filter((s) => s.id !== pendingDeleteScenarioId);
-    if (remaining.length === 0) {
-      setPendingDeleteScenarioId(null);
-      notify('vigilance', MESSAGES.errors.lastScenarioLocked);
-      return;
-    }
-    setScenarios(remaining);
-    setComparedIds((prev) => prev.filter((cid) => cid !== pendingDeleteScenarioId));
-    if (activeScenarioId === pendingDeleteScenarioId) {
-      setActiveScenarioId(remaining[0].id);
-      setDraft(remaining[0]);
-    }
-    setPendingDeleteScenarioId(null);
-    notify('success', MESSAGES.success.scenarioDeleted(target?.name ?? 'Sélectionné'));
-  };
-
-  const handleToggleCompare = (id: string) => {
-    setComparedIds((prev) => {
-      if (prev.includes(id)) return prev.filter((cid) => cid !== id);
-      if (prev.length >= 4) return [...prev.slice(1), id];
-      return [...prev, id];
-    });
-  };
-
   const handleSaveTssRecord = (record: TssCalculationRecord) => {
     setFieldState((prev) => ({
       ...prev,
@@ -869,144 +784,57 @@ export default function App() {
     notify('success', MESSAGES.success.tssSaved(Math.round(record.tssMgL).toLocaleString('fr-FR')));
   };
 
+  /**
+   * Ajoute une saisie à la file du téléphone, puis l'envoie.
+   * Lève une erreur si rien n'a été écrit : l'écran garde alors ce qui a été tapé.
+   */
+  const enregistrerSaisie = (type: TypeEntree, corps: Record<string, unknown>) => {
+    if (!activeServerBassin) {
+      throw new Error('Sélectionnez un bassin du serveur pour saisir');
+    }
+    const jour = activeServerBassin.fiche?.mise_en_eau
+      ? computeJourFromMiseEnEau(activeServerBassin.fiche.mise_en_eau, new Date())
+      : activeServerBassin.jour ?? 0;
+    const updatedQueue = appendSyncQueueItem({
+      type,
+      bassin: activeServerBassin.bassin,
+      jour: jour ?? 0,
+      farmId: apiConfig.farmId ?? null,
+      baseUrl: apiConfig.accessCode ? normalizeBaseUrl(apiConfig.baseUrl) : null,
+      corps,
+    });
+    setSyncQueue(updatedQueue);
+    notify('info', 'Enregistré sur ce téléphone');
+    if (apiConfig.accessCode) {
+      void syncWithServer({ silent: true });
+    }
+  };
+
+  /** Pour les gestes sans formulaire : l'erreur s'affiche en bandeau. */
+  const essayerSaisie = (type: TypeEntree, corps: Record<string, unknown>): boolean => {
+    try {
+      enregistrerSaisie(type, corps);
+      return true;
+    } catch (err) {
+      notify('error', err instanceof Error ? err.message : MESSAGE_MEMOIRE_PLEINE);
+      return false;
+    }
+  };
+
   const handleToggleTask = (taskId: string) => {
-    if (!activeServerBassin) {
-      notify('error', 'Sélectionnez un bassin du serveur pour saisir');
-      return;
-    }
-    const jour = activeServerBassin.fiche?.mise_en_eau
-      ? computeJourFromMiseEnEau(activeServerBassin.fiche.mise_en_eau, new Date())
-      : activeServerBassin.jour ?? 0;
-    const isDone = Boolean(taskStates[taskId]);
-    const nextEtat: EtatTache = isDone ? 'defait' : 'fait';
-
-    try {
-      const updatedQueue = appendSyncQueueItem({
-        type: 'tache',
-        bassin: activeServerBassin.bassin,
-        jour: jour ?? 0,
-        farmId: apiConfig.farmId ?? null,
-        baseUrl: apiConfig.accessCode ? normalizeBaseUrl(apiConfig.baseUrl) : null,
-        corps: {
-          tache: taskId,
-          etat: nextEtat,
-        },
-      });
-      setSyncQueue(updatedQueue);
-      notify('info', 'Enregistré sur ce téléphone');
-      if (apiConfig.accessCode) {
-        void syncWithServer({ silent: true });
-      }
-    } catch (err) {
-      notify(
-        'error',
-        err instanceof Error
-          ? err.message
-          : 'Saisie non enregistrée : mémoire du téléphone pleine.'
-      );
-    }
+    const nextEtat: EtatTache = taskStates[taskId] ? 'defait' : 'fait';
+    essayerSaisie('tache', { tache: taskId, etat: nextEtat });
   };
 
-  const handleAddMeasurement = (valeurs: Record<string, number>, remarque?: string) => {
-    if (!activeServerBassin) {
-      notify('error', 'Sélectionnez un bassin du serveur pour saisir');
-      return;
-    }
-    const jour = activeServerBassin.fiche?.mise_en_eau
-      ? computeJourFromMiseEnEau(activeServerBassin.fiche.mise_en_eau, new Date())
-      : activeServerBassin.jour ?? 0;
+  const handleAddMeasurement = (valeurs: Record<string, number>, remarque?: string) =>
+    enregistrerSaisie('mesure', { valeurs, ...(remarque ? { remarque } : {}) });
 
-    try {
-      const updatedQueue = appendSyncQueueItem({
-        type: 'mesure',
-        bassin: activeServerBassin.bassin,
-        jour: jour ?? 0,
-        farmId: apiConfig.farmId ?? null,
-        baseUrl: apiConfig.accessCode ? normalizeBaseUrl(apiConfig.baseUrl) : null,
-        corps: {
-          valeurs,
-          ...(remarque ? { remarque } : {}),
-        },
-      });
-      setSyncQueue(updatedQueue);
-
-      const now = new Date();
-      const time = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      setFieldState((prev) => ({
-        ...prev,
-        measurements: [
-          {
-            id: `m-${Date.now()}`,
-            tank: activeServerBassin.nom,
-            date: 'Aujourd’hui',
-            time,
-            tempC: valeurs.temp ?? 28,
-            ph: valeurs.ph ?? 7.4,
-            doMgL: valeurs.o2 ?? 6,
-            tanMgL: valeurs.tan ?? 0.5,
-            no2MgL: valeurs.no2 ?? 0.2,
-            flocMlL: valeurs.imhoff ?? 20,
-            notes: remarque || 'Mesure enregistrée.',
-          },
-          ...prev.measurements,
-        ],
-        ammoniaAlertResolved:
-          typeof valeurs.tan === 'number' && valeurs.tan >= 1.5
-            ? false
-            : prev.ammoniaAlertResolved,
-      }));
-
-      notify('info', 'Enregistré sur ce téléphone');
-      if (apiConfig.accessCode) {
-        void syncWithServer({ silent: true });
-      }
-    } catch (err) {
-      notify(
-        'error',
-        err instanceof Error
-          ? err.message
-          : 'Saisie non enregistrée : mémoire du téléphone pleine.'
-      );
-    }
-  };
-
-  const handleActionMessage = (messageId: number, statut: 'lu' | 'fait', reponse?: string) => {
-    if (!activeServerBassin) {
-      notify('error', 'Sélectionnez un bassin du serveur pour saisir');
-      return;
-    }
-    const jour = activeServerBassin.fiche?.mise_en_eau
-      ? computeJourFromMiseEnEau(activeServerBassin.fiche.mise_en_eau, new Date())
-      : activeServerBassin.jour ?? 0;
-
-    try {
-      const updatedQueue = appendSyncQueueItem({
-        type: 'message',
-        bassin: activeServerBassin.bassin,
-        jour: jour ?? 0,
-        farmId: apiConfig.farmId ?? null,
-        baseUrl: apiConfig.accessCode ? normalizeBaseUrl(apiConfig.baseUrl) : null,
-        corps: {
-          message: messageId,
-          statut,
-          ...(reponse ? { reponse } : {}),
-        },
-      });
-      setSyncQueue(updatedQueue);
-      notify('info', 'Enregistré sur ce téléphone');
-      if (apiConfig.accessCode) {
-        void syncWithServer({ silent: true });
-      }
-    } catch (err) {
-      notify(
-        'error',
-        err instanceof Error
-          ? err.message
-          : 'Saisie non enregistrée : mémoire du téléphone pleine.'
-      );
-    }
-  };
-
+  const handleActionMessage = (
+    messageId: number,
+    statut: 'lu' | 'fait',
+    reponse?: string
+  ): boolean =>
+    essayerSaisie('message', { message: messageId, statut, ...(reponse ? { reponse } : {}) });
 
   const handleTogglePurgeStep = (stepId: string) => {
     setFieldState((prev) => {
@@ -1018,56 +846,6 @@ export default function App() {
           : [...prev.purgeStepsChecked, stepId],
       };
     });
-  };
-
-  const handleCreateResearchProject = (title: string, farmsCount: number) => {
-    const newProj: ResearchProject = {
-      id: `proj-${Date.now()}`,
-      title,
-      farmsCount,
-      agreementsCount: Math.max(1, farmsCount - 1),
-      tanksCount: farmsCount * 2,
-      measurementsCount: farmsCount * 240,
-      farms: [
-        {
-          id: `f-${Date.now()}-1`,
-          farmLabel: 'Ferme 1 · bassin témoin',
-          values: {
-            o2: [6.5, 6.4, 6.2, 6.1, 6.2, 6.3, 6.1, 6.3],
-            poids: [24, 62, 120, 190, 270, 350, 425, 495],
-            tan: [0.32, 0.58, 1.02, 0.86, 0.68, 0.54, 0.46, 0.4],
-            mes: [115, 185, 250, 305, 340, 372, 395, 410],
-          },
-        },
-        {
-          id: `f-${Date.now()}-2`,
-          farmLabel: 'Ferme 2 · bassin essai',
-          values: {
-            o2: [6.7, 6.5, 6.3, 6.0, 6.2, 6.4, 6.3, 6.5],
-            poids: [24, 66, 126, 198, 285, 368, 445, 520],
-            tan: [0.30, 0.52, 0.88, 0.74, 0.60, 0.48, 0.42, 0.36],
-            mes: [120, 195, 265, 325, 360, 392, 415, 430],
-          },
-        },
-      ],
-    };
-    setResearchProjects((prev) => [newProj, ...prev]);
-    setSelectedProjectId(newProj.id);
-  };
-
-  const handleLaunchResearchSim = (title: string) => {
-    const now = new Date();
-    const time = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-    setResearchSims((prev) => [
-      {
-        id: `rsim-${Date.now()}`,
-        title,
-        timestamp: `aujourd’hui · ${time}`,
-        status: 'running',
-        progressPct: 18,
-      },
-      ...prev,
-    ]);
   };
 
   const resetDisplayedServerData = useCallback(() => {
@@ -1127,7 +905,7 @@ export default function App() {
       notify('success', MESSAGES.success.serverConnected(serverSession.moi.ferme));
     }
     setShowOnboarding(false);
-    setSection('resultats');
+    setSection('journee');
   };
 
   const handleConnectServer = async (url: string, code: string) => {
@@ -1212,82 +990,16 @@ export default function App() {
         setOfflineCache(nextCache);
       }
 
-      setHistoryEvents((prev) => {
-        if (prev.some((e) => e.id === `created-${created.bassin}`)) return prev;
-        return [
-          {
-            id: `created-${created.bassin}`,
-            day: 'aujourd_hui',
-            time: new Date().toLocaleTimeString('fr-FR', {
-              hour: '2-digit',
-              minute: '2-digit',
-            }),
-            title: `Nouveau bassin créé\u00A0: ${created.nom} (${
-              created.fiche?.volume_m3 ?? '—'
-            }\u00A0m³)`,
-            author: userProfile.firstName,
-            category: 'tache',
-            tone: 'stable',
-          },
-          ...prev,
-        ];
-      });
+      void syncWithServer({ silent: true });
     },
-    [apiConfig.baseUrl, apiConfig.farmId, userProfile.firstName]
+    [apiConfig.baseUrl, apiConfig.farmId, syncWithServer]
   );
 
-  const handleSubmitEveningReport = (report: { morts?: number; observations?: string }) => {
-    if (!activeServerBassin) {
-      notify('error', 'Sélectionnez un bassin du serveur pour saisir');
-      return;
-    }
-    const jour = activeServerBassin.fiche?.mise_en_eau
-      ? computeJourFromMiseEnEau(activeServerBassin.fiche.mise_en_eau, new Date())
-      : activeServerBassin.jour ?? 0;
-
-    try {
-      const updatedQueue = appendSyncQueueItem({
-        type: 'bilan',
-        bassin: activeServerBassin.bassin,
-        jour: jour ?? 0,
-        farmId: apiConfig.farmId ?? null,
-        baseUrl: apiConfig.accessCode ? normalizeBaseUrl(apiConfig.baseUrl) : null,
-        corps: {
-          ...(report.morts !== undefined ? { morts: report.morts } : {}),
-          ...(report.observations ? { observations: report.observations } : {}),
-        },
-      });
-      setSyncQueue(updatedQueue);
-
-      const now = new Date();
-      const time = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      setHistoryEvents((prev) => [
-        {
-          id: `h-${Date.now()}`,
-          day: 'aujourd_hui',
-          time,
-          title: `Bilan : ${report.morts !== undefined ? `${report.morts} mort${report.morts > 1 ? 's' : ''}` : 'Mortalité non signalée'}${report.observations ? ` (${report.observations})` : ''}`,
-          author: userProfile.firstName,
-          category: 'bilan',
-          tone: 'primary',
-        },
-        ...prev,
-      ]);
-
-      notify('info', 'Enregistré sur ce téléphone');
-      if (apiConfig.accessCode) {
-        void syncWithServer({ silent: true });
-      }
-    } catch (err) {
-      notify(
-        'error',
-        err instanceof Error
-          ? err.message
-          : 'Saisie non enregistrée : mémoire du téléphone pleine.'
-      );
-    }
-  };
-
+  const handleSubmitEveningReport = (report: { morts?: number; observations?: string }) =>
+    enregistrerSaisie('bilan', {
+      ...(report.morts !== undefined ? { morts: report.morts } : {}),
+      ...(report.observations ? { observations: report.observations } : {}),
+    });
 
   const handleExportJson = () => {
     try {
@@ -1297,11 +1009,19 @@ export default function App() {
         preferences: prefs,
         tanks,
         localOnlyTanks,
-        historyEvents,
-        scenarios,
         reminders,
+        // Tout ce qui n'est pas encore sur le serveur : la file, sa copie, et l'illisible.
+        saisiesEnAttente: syncQueue,
+        saisiesCopieDeSauvegarde: lireBrut(SYNC_QUEUE_BACKUP_KEY),
+        saisiesIllisibles: getUnreadableQueueInfo(),
+        calculsMes: fieldState.tssHistory,
+        anciensScenariosLocaux: lireBrut(SCENARIOS_KEY),
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      // Le code d'accès n'est dans aucun de ces blocs ; ceinture et bretelles.
+      const code = apiConfig.accessCode;
+      let texte = JSON.stringify(payload, null, 2);
+      if (code) texte = texte.split(code).join('[code retiré]');
+      const blob = new Blob([texte], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1328,12 +1048,9 @@ export default function App() {
     setOfflineCache(null);
     setUserProfile(DEFAULT_USER_PROFILE);
     setPrefs(DEFAULT_APP_PREFERENCES);
-    setHistoryEvents(DEFAULT_HISTORY_EVENTS);
-    setNotifications(DEFAULT_NOTIFICATIONS);
     setServerBassins([]);
     setTanks([]);
     setLocalOnlyTanks([]);
-    setScenarios(DEFAULT_SCENARIOS);
     setFieldState(INITIAL_STORAGE_STATE);
     setApiConfig(DEFAULT_API_CONFIG);
     setSyncQueue([]);
@@ -1343,9 +1060,51 @@ export default function App() {
     notify('success', MESSAGES.success.accountDeleted);
   };
 
-  const latestMeasurement = fieldState.measurements[0];
-  const activeRemindersCount = reminders.items.filter((r) => r.enabled).length;
-  const unreadNotificationsCount = notifications.filter((n) => !n.read).length;
+
+  // Notifications : uniquement ce que le serveur signale dans la journée de chaque bassin.
+  const notifications: AppNotification[] = [
+    ...(offlineCache?.journeeFerme?.bassins ?? []).flatMap((b): AppNotification[] => [
+      ...b.journee.alertes.map((texte, i) => ({
+        id: `${b.bassin}-alerte-${i}`,
+        bassin: b.bassin,
+        title: texte,
+        meta: b.nom,
+        level: 'urgence' as const,
+        icon: 'warning' as const,
+      })),
+      // Conseil sans alerte (chute du floc, par exemple) : à signaler aussi.
+      ...(b.journee.alertes.length === 0 ? b.journee.actions_alerte : []).map((texte, i) => ({
+        id: `${b.bassin}-action-${i}`,
+        bassin: b.bassin,
+        title: texte,
+        meta: b.nom,
+        level: 'vigilance' as const,
+        icon: 'warning' as const,
+      })),
+      ...b.journee.messages
+        .filter((m) => m.statut !== 'lu' && m.statut !== 'fait')
+        .map((m) => ({
+          id: `${b.bassin}-message-${m.id}`,
+          bassin: b.bassin,
+          title: m.texte,
+          meta: `${b.nom} · message du conseiller`,
+          level: 'vigilance' as const,
+          icon: 'schedule' as const,
+        })),
+    ]),
+    ...serverBassins
+      .filter((b) => b.plan?.statut === 'calcul' || b.plan?.statut === 'echec')
+      .map((b): AppNotification => ({
+        id: `${b.bassin}-plan`,
+        bassin: b.bassin,
+        title: b.plan?.statut === 'echec' ? 'Le calcul du plan a échoué' : 'Plan en calcul',
+        meta: b.nom,
+        level: b.plan?.statut === 'echec' ? 'vigilance' : 'stable',
+        icon: 'calc',
+      })),
+  ];
+  const unreadNotificationsCount = notifications.filter((n) => n.level !== 'stable').length;
+  const choisirBassin = (id: string) => setFieldState((prev) => ({ ...prev, activeTank: id }));
 
   const pendingSyncCount = apiConfig.accessCode
     ? syncQueue.filter(
@@ -1394,11 +1153,6 @@ export default function App() {
           onClose={() => setAmmoniaModalOpen(false)}
           checkedSteps={fieldState.purgeStepsChecked}
           onToggleStep={handleTogglePurgeStep}
-          onResolve={() => setFieldState((p) => ({ ...p, ammoniaAlertResolved: true }))}
-          resolved={fieldState.ammoniaAlertResolved}
-          latestTan={latestMeasurement?.tanMgL ?? 2.1}
-          latestPh={latestMeasurement?.ph ?? 7.4}
-          latestTemp={latestMeasurement?.tempC ?? 28.4}
         />
         <FeedbackBanner message={feedback} onDismiss={() => setFeedback(null)} />
         <OfflineIndicator
@@ -1420,13 +1174,7 @@ export default function App() {
       <DashboardShell
         section={section}
         onChangeSection={setSection}
-        activeScenarioName={
-          serverBassins.find((b) => b.bassin === fieldState.activeTank)?.nom ??
-          activeResult.config.name
-        }
-        activeSystem={activeResult.config.system}
-        comparedCount={comparedIds.length}
-        activeRemindersCount={activeRemindersCount}
+        bassinNom={activeServerBassin?.nom ?? 'Aucun bassin'}
         unreadNotificationsCount={unreadNotificationsCount}
         isDark={isDark && !prefs.sunlightMode}
         onToggleTheme={() => {
@@ -1434,13 +1182,6 @@ export default function App() {
             setPrefs((prev) => ({ ...prev, sunlightMode: false }));
           }
           setIsDark((d) => !d);
-        }}
-        onRunQuickSim={() => {
-          if (section === 'scenarios') {
-            handleRunSimulation();
-          } else {
-            setSection('scenarios');
-          }
         }}
         onOpenOnboarding={() => {
           setOnboardingStep(0);
@@ -1471,56 +1212,30 @@ export default function App() {
           </section>
         )}
 
-        {section === 'resultats' && (
-          <ResultsView
-            result={activeResult}
-            allResults={allResults}
-            isDark={isDark && !prefs.sunlightMode}
-            isCompared={comparedIds.includes(activeResult.config.id)}
-            onSelectResult={handleSelectScenario}
-            onToggleCompare={handleToggleCompare}
-            onEditScenario={() => setSection('scenarios')}
-            onOpenJournal={() => setSection('journal')}
+        {section === 'journee' && (
+          <RoutinesView
+            serverBassins={serverBassins}
+            activeServerBassin={activeServerBassin}
+            journee={currentJournee}
+            taskStates={taskStates}
+            onToggleTask={handleToggleTask}
+            onAddMeasurement={handleAddMeasurement}
+            onActionMessage={handleActionMessage}
+            mesuresSchema={mesuresSchema}
+            recentMeasurements={recentMeasurements}
+            relevesIncomplets={relevesErreur && Boolean(activeServerBassin)}
             onOpenAmmoniaProtocol={() => setAmmoniaModalOpen(true)}
-          />
-        )}
-
-        {section === 'scenarios' && (
-          <ScenariosView
-            scenarios={scenarios}
-            activeScenarioId={activeScenarioId}
-            draft={draft}
-            comparedIds={comparedIds}
-            resultsById={resultsById}
-            onSelectScenario={handleSelectScenario}
-            onUpdateDraft={setDraft}
-            onRunSimulation={handleRunSimulation}
-            onDuplicateScenario={handleDuplicateScenario}
-            onCreateNewScenario={handleCreateNewScenario}
-            onDeleteScenario={handleDeleteScenario}
-            onToggleCompare={handleToggleCompare}
+            onSelectTank={choisirBassin}
+            onCreateBassin={() => setSection('nouveau_bassin')}
           />
         )}
 
         {section === 'comparaison' && (
-          <CompareView
-            allResults={allResults}
-            comparedIds={comparedIds}
-            isDark={isDark && !prefs.sunlightMode}
-            onToggleCompare={handleToggleCompare}
-            onInspectResult={(id) => {
-              handleSelectScenario(id);
-              setSection('resultats');
-            }}
-          />
-        )}
-
-        {section === 'journal' && (
-          <JournalView
-            result={activeResult}
-            allResults={allResults}
-            onSelectResult={handleSelectScenario}
-            onOpenAmmoniaProtocol={() => setAmmoniaModalOpen(true)}
+          <PrevuReelView
+            bassin={activeServerBassin}
+            serverBassins={serverBassins}
+            apiConfig={apiConfig}
+            onSelectTank={choisirBassin}
           />
         )}
 
@@ -1557,19 +1272,6 @@ export default function App() {
               >
                 Laboratoire
               </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={toolsSubTab === 'routines'}
-                onClick={() => setToolsSubTab('routines')}
-                className={`relative min-h-[42px] pb-2.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 border-b-2 -mb-px ${
-                  toolsSubTab === 'routines'
-                    ? 'border-biofloc text-ink font-semibold'
-                    : 'border-transparent text-ink-soft hover:text-ink'
-                }`}
-              >
-                Routines &amp; eau
-              </button>
             </div>
 
             {toolsSubTab === 'rapides' && (
@@ -1586,47 +1288,17 @@ export default function App() {
                 onSaveTssRecord={handleSaveTssRecord}
               />
             )}
-
-            {toolsSubTab === 'routines' && (
-              <RoutinesView
-                activeTank={fieldState.activeTank}
-                serverBassins={serverBassins}
-                activeServerBassin={activeServerBassin}
-                journee={currentJournee}
-                taskStates={taskStates}
-                onToggleTask={handleToggleTask}
-                onAddMeasurement={handleAddMeasurement}
-                onActionMessage={handleActionMessage}
-                mesuresSchema={mesuresSchema}
-                recentMeasurements={fieldState.measurements.map((m) => ({
-                  date: m.date,
-                  time: m.time,
-                  valeurs: {
-                    temp: m.tempC,
-                    ph: m.ph,
-                    o2: m.doMgL,
-                    tan: m.tanMgL,
-                    no2: m.no2MgL,
-                    imhoff: m.flocMlL,
-                  },
-                  remarque: m.notes,
-                }))}
-                ammoniaAlertResolved={fieldState.ammoniaAlertResolved}
-                onOpenAmmoniaProtocol={() => setAmmoniaModalOpen(true)}
-                onSelectTank={(tId) => setFieldState((prev) => ({ ...prev, activeTank: tId }))}
-              />
-            )}
           </div>
         )}
 
         {section === 'nouveau_bassin' && (
           <NouveauBassinView
             apiConfig={apiConfig}
-            onBack={() => setSection('resultats')}
+            onBack={() => setSection('journee')}
             onCreatedBassin={handleBassinCreated}
             onOpenJournee={(bassinId) => {
               setFieldState((prev) => ({ ...prev, activeTank: bassinId }));
-              setSection('journal');
+              setSection('journee');
             }}
           />
         )}
@@ -1646,7 +1318,7 @@ export default function App() {
             serverBassinId={activeServerBassin?.bassin}
             serverBassins={serverBassins}
             onSelectTank={(tId) => setFieldState((prev) => ({ ...prev, activeTank: tId }))}
-            onBack={() => setSection('resultats')}
+            onBack={() => setSection('journee')}
           />
         )}
 
@@ -1671,34 +1343,7 @@ export default function App() {
                 quietNightEnabled: !prev.quietNightEnabled,
               }))
             }
-            onBack={() => setSection('resultats')}
-          />
-        )}
-
-        {section === 'projets' && (
-          <ResearchProjectsView
-            projects={researchProjects}
-            onOpenProject={(projId) => {
-              setSelectedProjectId(projId);
-              setSection('donnees');
-            }}
-            onCreateProject={handleCreateResearchProject}
-          />
-        )}
-
-        {section === 'donnees' && (
-          <ResearchDataView
-            projects={researchProjects}
-            selectedProjectId={selectedProjectId}
-            onSelectProject={setSelectedProjectId}
-          />
-        )}
-
-        {section === 'simulations' && (
-          <ResearchSimulationsView
-            simulations={researchSims}
-            onLaunchSimulation={handleLaunchResearchSim}
-            onOpenStrategy={() => setSection('comparaison')}
+            onBack={() => setSection('journee')}
           />
         )}
 
@@ -1707,16 +1352,10 @@ export default function App() {
             notifications={notifications}
             onBack={() => setSection('profil')}
             onOpenNotification={(notif) => {
-              setNotifications((prev) =>
-                prev.map((n) => (n.id === notif.id ? { ...n, read: true } : n))
-              );
-              setSection(notif.targetSection);
+              choisirBassin(notif.bassin);
+              setSection('journee');
             }}
             onOpenRappels={() => setSection('rappels')}
-            onMarkAllRead={() => {
-              setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-              notify('success', MESSAGES.success.notificationsRead);
-            }}
           />
         )}
 
@@ -1816,26 +1455,9 @@ export default function App() {
         onClose={() => setAmmoniaModalOpen(false)}
         checkedSteps={fieldState.purgeStepsChecked}
         onToggleStep={handleTogglePurgeStep}
-        onResolve={() => {
-          setFieldState((p) => ({ ...p, ammoniaAlertResolved: true }));
-          notify('success', MESSAGES.success.ammoniaResolved);
-        }}
-        resolved={fieldState.ammoniaAlertResolved}
-        latestTan={activeResult.peakTanMgL}
-        latestPh={activeResult.config.targetPh}
-        latestTemp={activeResult.config.tempC}
-      />
-
-      <ConfirmDialog
-        open={pendingDeleteScenarioId !== null}
-        title={MESSAGES.confirm.deleteScenarioTitle(
-          scenarios.find((s) => s.id === pendingDeleteScenarioId)?.name ?? 'ce scénario'
-        )}
-        description={MESSAGES.confirm.deleteScenarioBody}
-        confirmLabel="Supprimer définitivement"
-        destructive
-        onCancel={() => setPendingDeleteScenarioId(null)}
-        onConfirm={confirmDeleteScenario}
+        latestTan={currentJournee?.saisi?.tan}
+        latestPh={currentJournee?.saisi?.ph}
+        latestTemp={currentJournee?.saisi?.temp}
       />
 
       <ConfirmDialog

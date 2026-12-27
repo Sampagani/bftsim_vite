@@ -5,40 +5,27 @@ import {
   Calculator,
   Clock,
   Droplet,
-  Folder,
   Layers,
-  LineChart,
   Menu,
   Moon,
-  Play,
   PlusCircle,
-  ScrollText,
   Settings,
-  SlidersHorizontal,
   Sparkles,
   Sun,
-  Table2,
   User,
   X,
 } from 'lucide-react';
-import type { ProductionSystem } from '../../data/simulationEngine';
-import { SYSTEM_META } from '../../data/simulationEngine';
 import { PWAInstallButton } from '../ui/PWAInstallButton';
 
 export type DashboardSection =
-  | 'resultats'
-  | 'scenarios'
+  | 'journee'
   | 'comparaison'
-  | 'journal'
   | 'outils'
   | 'nouveau_bassin'
   | 'bilan_soir'
   | 'historique'
   | 'carbone'
   | 'rappels'
-  | 'projets'
-  | 'donnees'
-  | 'simulations'
   | 'notifications'
   | 'profil'
   | 'reglages';
@@ -46,24 +33,18 @@ export type DashboardSection =
 interface DashboardShellProps {
   section: DashboardSection;
   onChangeSection: (section: DashboardSection) => void;
-  activeScenarioName: string;
-  activeSystem: ProductionSystem;
-  comparedCount: number;
-  activeRemindersCount: number;
+  bassinNom: string;
   unreadNotificationsCount: number;
   isDark: boolean;
   onToggleTheme: () => void;
-  onRunQuickSim: () => void;
   onOpenOnboarding: () => void;
   children: ReactNode;
 }
 
 const PRIMARY_NAV: { id: DashboardSection; label: string; icon: typeof Activity }[] = [
-  { id: 'resultats', label: 'Résultats', icon: Activity },
-  { id: 'scenarios', label: 'Scénarios', icon: SlidersHorizontal },
+  { id: 'journee', label: 'Ma journée', icon: Activity },
   { id: 'comparaison', label: 'Comparaison', icon: Layers },
-  { id: 'journal', label: 'Journal d’actions', icon: ScrollText },
-  { id: 'outils', label: 'Outils & Terrain', icon: Calculator },
+  { id: 'outils', label: 'Outils', icon: Calculator },
 ];
 
 const FIELD_NAV: { id: DashboardSection; label: string; icon: typeof Activity }[] = [
@@ -75,9 +56,6 @@ const FIELD_NAV: { id: DashboardSection; label: string; icon: typeof Activity }[
 
 const SECONDARY_NAV: { id: DashboardSection; label: string; icon: typeof Activity }[] = [
   { id: 'rappels', label: 'Rappels', icon: Bell },
-  { id: 'projets', label: 'Projets', icon: Folder },
-  { id: 'donnees', label: 'Données', icon: Table2 },
-  { id: 'simulations', label: 'Simulations', icon: LineChart },
 ];
 
 const ACCOUNT_NAV: { id: DashboardSection; label: string; icon: typeof Activity }[] = [
@@ -87,26 +65,21 @@ const ACCOUNT_NAV: { id: DashboardSection; label: string; icon: typeof Activity 
 ];
 
 const MOBILE_TABS: { id: DashboardSection; label: string; icon: typeof Activity }[] = [
-  { id: 'resultats', label: 'Résultats', icon: Activity },
-  { id: 'outils', label: 'Outils', icon: Calculator },
+  { id: 'journee', label: 'Journée', icon: Activity },
+  { id: 'bilan_soir', label: 'Bilan', icon: Moon },
+  { id: 'comparaison', label: 'Prévu/réel', icon: Layers },
   { id: 'historique', label: 'Histo.', icon: Clock },
-  { id: 'profil', label: 'Profil', icon: User },
 ];
 
 const SECTION_TITLES: Record<DashboardSection, string> = {
-  resultats: 'Résultats',
-  scenarios: 'Scénarios',
+  journee: 'Ma journée',
   comparaison: 'Comparaison',
-  journal: 'Journal d’actions',
   outils: 'Outils',
   nouveau_bassin: 'Nouveau bassin',
   bilan_soir: 'Bilan du soir',
   historique: 'Historique',
   carbone: 'Carbone',
   rappels: 'Rappels',
-  projets: 'Projets',
-  donnees: 'Données',
-  simulations: 'Simulations',
   notifications: 'Notifications',
   profil: 'Profil',
   reglages: 'Réglages',
@@ -115,19 +88,14 @@ const SECTION_TITLES: Record<DashboardSection, string> = {
 export function DashboardShell({
   section,
   onChangeSection,
-  activeScenarioName,
-  activeSystem,
-  comparedCount,
-  activeRemindersCount,
+  bassinNom,
   unreadNotificationsCount,
   isDark,
   onToggleTheme,
-  onRunQuickSim,
   onOpenOnboarding,
   children,
 }: DashboardShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const sysMeta = SYSTEM_META[activeSystem];
 
   const selectAndClose = (id: DashboardSection) => {
     onChangeSection(id);
@@ -143,7 +111,7 @@ export function DashboardShell({
           <div className="px-2">
             <button
               type="button"
-              onClick={() => onChangeSection('resultats')}
+              onClick={() => onChangeSection('journee')}
               className="font-display italic font-semibold text-3xl leading-none tracking-[-0.02em] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-biofloc rounded"
             >
               <span className="text-ink">BFT</span>
@@ -174,11 +142,6 @@ export function DashboardShell({
                     />
                     <span className="truncate">{item.label}</span>
                   </span>
-                  {item.id === 'comparaison' && (
-                    <span className="font-mono text-[11px] text-ink-faint tabular-nums">
-                      {comparedCount}/4
-                    </span>
-                  )}
                 </button>
               );
             })}
@@ -220,9 +183,9 @@ export function DashboardShell({
           {/* Researcher & Reminders Nav Group */}
           <div className="flex flex-col gap-1 pt-4 border-t border-hairline">
             <span className="px-3 pb-1 text-[11px] font-medium text-ink-faint">
-              Chercheur &amp; Rappels
+              Rappels
             </span>
-            <nav className="flex flex-col gap-1" aria-label="Navigation chercheur et rappels">
+            <nav className="flex flex-col gap-1" aria-label="Navigation rappels">
               {SECONDARY_NAV.map((item) => {
                 const Icon = item.icon;
                 const active = section === item.id;
@@ -244,11 +207,6 @@ export function DashboardShell({
                       />
                       <span className="truncate">{item.label}</span>
                     </span>
-                    {item.id === 'rappels' && (
-                      <span className="font-mono text-[11px] text-ink-faint tabular-nums">
-                        {activeRemindersCount}
-                      </span>
-                    )}
                   </button>
                 );
               })}
@@ -322,7 +280,7 @@ export function DashboardShell({
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
-              onClick={() => onChangeSection('resultats')}
+              onClick={() => onChangeSection('journee')}
               className="lg:hidden font-display italic font-semibold text-xl leading-none whitespace-nowrap shrink-0"
             >
               <span className="text-ink">BFT</span>
@@ -331,12 +289,8 @@ export function DashboardShell({
             <div className="hidden sm:flex items-center gap-2 text-xs text-ink-soft min-w-0">
               <span className="whitespace-nowrap">{SECTION_TITLES[section]}</span>
               <span aria-hidden="true">/</span>
-              <span className={`font-medium whitespace-nowrap ${sysMeta.textClass}`}>
-                {sysMeta.shortLabel}
-              </span>
-              <span aria-hidden="true">/</span>
               <span className="text-ink font-medium truncate max-w-[260px]">
-                {activeScenarioName}
+                {bassinNom}
               </span>
             </div>
           </div>
@@ -350,14 +304,6 @@ export function DashboardShell({
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-            <button
-              type="button"
-              onClick={onRunQuickSim}
-              className="min-h-[38px] inline-flex items-center gap-1.5 rounded-full bg-accent hover:bg-accent-hover text-white px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
-            >
-              <Play className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Calculer</span>
-            </button>
           </div>
         </header>
 
@@ -368,8 +314,7 @@ export function DashboardShell({
 
         {/* Quiet Desktop Footer */}
         <footer className="hidden lg:flex items-center justify-between border-t border-hairline px-8 py-4 text-xs text-ink-faint">
-          <span>BFTSim — Système Marée II · Simulation piscicole</span>
-          <span className="font-mono">Biofloc · Étang · RAS</span>
+          <span>BFTSim · Suivi des bassins biofloc</span>
         </footer>
       </div>
 

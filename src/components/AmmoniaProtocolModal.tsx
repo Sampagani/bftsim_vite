@@ -1,4 +1,4 @@
-import { X, AlertOctagon, Check, ShieldCheck } from 'lucide-react';
+import { X, AlertOctagon, Check } from 'lucide-react';
 import {
   AMMONIA_PROTOCOL_STEPS,
   calculateToxicNH3,
@@ -10,11 +10,10 @@ interface AmmoniaProtocolModalProps {
   onClose: () => void;
   checkedSteps: string[];
   onToggleStep: (stepId: string) => void;
-  onResolve?: () => void;
-  resolved?: boolean;
-  latestTan?: number;
-  latestPh?: number;
-  latestTemp?: number;
+  /** Mesures du jour reçues du serveur ; absentes si non mesurées */
+  latestTan?: number | null;
+  latestPh?: number | null;
+  latestTemp?: number | null;
 }
 
 export function AmmoniaProtocolModal({
@@ -22,16 +21,18 @@ export function AmmoniaProtocolModal({
   onClose,
   checkedSteps,
   onToggleStep,
-  onResolve,
-  resolved = false,
-  latestTan = 2.1,
-  latestPh = 7.4,
-  latestTemp = 28.4,
+  latestTan = null,
+  latestPh = null,
+  latestTemp = null,
 }: AmmoniaProtocolModalProps) {
   if (!open) return null;
 
-  const nh3 = calculateToxicNH3(latestTan, latestPh, latestTemp);
-  const allChecked = AMMONIA_PROTOCOL_STEPS.every((s) => checkedSteps.includes(s.id));
+  // Sans les trois mesures du jour, pas de calcul de NH₃.
+  const nh3 =
+    latestTan !== null && latestPh !== null && latestTemp !== null
+      ? calculateToxicNH3(latestTan, latestPh, latestTemp)
+      : null;
+  const ou = (v: number | null, d: number) => (v === null ? '—' : formatFrNumber(v, d));
 
   return (
     <div
@@ -61,7 +62,7 @@ export function AmmoniaProtocolModal({
                 id="nh3-modal-title"
                 className="font-headline text-[clamp(1.125rem,4.4vw,1.5rem)] leading-tight font-semibold mt-0.5 text-balance"
               >
-                Pic d’ammoniac — Vérifiez la purge
+                Pic d’ammoniac : les étapes à suivre
               </h2>
             </div>
           </div>
@@ -80,21 +81,21 @@ export function AmmoniaProtocolModal({
           {/* Live toxicity readout */}
           <div className="grid grid-cols-3 gap-3 bg-fond rounded-2xl border border-sable p-4 text-center">
             <div>
-              <span className="font-mono text-[11px] text-texte-doux block">TAN mesuré</span>
+              <span className="font-mono text-[11px] text-texte-doux block">TAN du jour</span>
               <span className="font-headline italic text-xl text-abysse tabular-nums">
-                {formatFrNumber(latestTan, 1)} mg/L
+                {ou(latestTan, 1)} mg/L
               </span>
             </div>
             <div className="border-x border-sable px-2">
               <span className="font-mono text-[11px] text-texte-doux block">pH / Temp.</span>
               <span className="font-headline italic text-xl text-abysse tabular-nums">
-                {formatFrNumber(latestPh, 1)} · {formatFrNumber(latestTemp, 0)}°
+                {ou(latestPh, 1)} · {ou(latestTemp, 0)}°
               </span>
             </div>
             <div>
               <span className="font-mono text-[11px] text-texte-doux block">NH₃ toxique</span>
               <span className="font-headline italic text-xl text-urgence tabular-nums">
-                {formatFrNumber(nh3.nh3MgL, 3)}
+                {nh3 ? formatFrNumber(nh3.nh3MgL, 3) : '—'}
               </span>
             </div>
           </div>
@@ -147,23 +148,6 @@ export function AmmoniaProtocolModal({
             >
               Fermer
             </button>
-            {onResolve && (
-              <button
-                type="button"
-                onClick={() => {
-                  onResolve();
-                  onClose();
-                }}
-                className={`flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
-                  resolved || allChecked
-                    ? 'bg-lagon hover:bg-abysse text-white'
-                    : 'bg-abysse hover:bg-abysse-soft text-ecume'
-                }`}
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>{resolved ? 'Alerte acquittée' : 'Marquer comme résolu'}</span>
-              </button>
-            )}
           </div>
         </div>
       </div>

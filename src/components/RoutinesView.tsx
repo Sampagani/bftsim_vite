@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  Clock,
   Droplet,
   Eye,
   MessageSquare,
@@ -20,30 +19,37 @@ import type {
   Tache,
 } from '../services/api';
 import { DEFAULT_MESURES } from '../services/api';
+import { JourneeResume } from './field/JourneeResume';
+
+export interface ReleveAffiche {
+  id: string;
+  quand: string;
+  jour: number | null;
+  valeurs: Record<string, number>;
+  remarque?: string;
+  /** null = reçu par le serveur ; sinon ce qui le retient sur ce téléphone */
+  etat: string | null;
+}
 
 interface RoutinesViewProps {
-  activeTank: string;
   serverBassins: ResumeBassin[];
   activeServerBassin?: ResumeBassin | null;
   journee?: Journee | null;
   taskStates: Record<string, boolean>; // id -> isDone
   onToggleTask: (taskId: string) => void;
+  /** Lève une erreur si la saisie n'a pas été enregistrée */
   onAddMeasurement: (valeurs: Record<string, number>, remarque?: string) => void;
-  onActionMessage: (messageId: number, statut: 'lu' | 'fait', reponse?: string) => void;
+  onActionMessage: (messageId: number, statut: 'lu' | 'fait', reponse?: string) => boolean;
   mesuresSchema?: Mesure[];
-  recentMeasurements?: Array<{
-    date: string;
-    time: string;
-    valeurs: Record<string, number>;
-    remarque?: string;
-  }>;
-  ammoniaAlertResolved?: boolean;
+  recentMeasurements?: ReleveAffiche[];
+  /** Le serveur n'a pas pu donner ses relevés : la liste peut être incomplète */
+  relevesIncomplets?: boolean;
   onOpenAmmoniaProtocol?: () => void;
   onSelectTank?: (tankId: string) => void;
+  onCreateBassin?: () => void;
 }
 
 export function RoutinesView({
-  activeTank,
   serverBassins,
   activeServerBassin,
   journee,
@@ -53,9 +59,10 @@ export function RoutinesView({
   onActionMessage,
   mesuresSchema = DEFAULT_MESURES,
   recentMeasurements = [],
-  ammoniaAlertResolved = true,
+  relevesIncomplets = false,
   onOpenAmmoniaProtocol,
   onSelectTank,
+  onCreateBassin,
 }: RoutinesViewProps) {
   const [periodFilter, setPeriodFilter] = useState<'all' | 'matin' | 'midi' | 'soir'>('all');
   const [showAddForm, setShowAddForm] = useState(false);
@@ -86,6 +93,8 @@ export function RoutinesView({
     if (periodFilter === 'all') return tasks;
     return tasks.filter((t) => t.moment === periodFilter);
   }, [tasks, periodFilter]);
+
+  const alerteAzote = (journee?.alertes ?? []).some((a) => /^(NH₃|Nitrite|TAN|Ammoniac)/i.test(a));
 
   const completedCount = useMemo(() => {
     return tasks.filter((t) => Boolean(taskStates[t.id])).length;
@@ -186,7 +195,7 @@ export function RoutinesView({
   const handleSendReply = (messageId: number) => {
     const text = replyText[messageId]?.trim() || '';
     if (!text) return;
-    onActionMessage(messageId, 'fait', text);
+    if (!onActionMessage(messageId, 'fait', text)) return;
     setReplyOpenId(null);
     setReplyText((prev) => ({ ...prev, [messageId]: '' }));
   };
@@ -203,7 +212,7 @@ export function RoutinesView({
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-mono text-xs text-ink-faint">
-              Suivi quotidien · Jour {journee?.j ?? activeServerBassin?.jour ?? '—'}
+              Ma journée · Jour {journee?.j ?? activeServerBassin?.jour ?? '—'}
             </span>
             {tasks.length > 0 && (
               <span className="font-mono text-xs text-ink-soft">
@@ -241,7 +250,8 @@ export function RoutinesView({
               setFormError(null);
               setShowAddForm((v) => !v);
             }}
-            className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-accent hover:bg-accent-hover text-white px-5 py-2 text-sm font-semibold transition-colors whitespace-nowrap"
+            disabled={!activeServerBassin}
+            className="disabled:opacity-50 min-h-[44px] inline-flex items-center gap-2 rounded-full bg-accent hover:bg-accent-hover text-white px-5 py-2 text-sm font-semibold transition-colors whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             <span>Nouveau relevé</span>
@@ -251,68 +261,168 @@ export function RoutinesView({
 
       {/* Avertissement si aucun bassin du serveur n'est choisi */}
       {!activeServerBassin && (
-        <div
-          role="alert"
-          className="w-full flex items-center justify-between gap-3 rounded-2xl bg-warn-soft border border-warn text-ink p-4"
-        >
+        <div className="w-full flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-warn-soft border border-warn text-ink p-4">
           <div className="flex items-center gap-3 text-sm font-medium">
             <AlertTriangle className="w-5 h-5 text-warn shrink-0" aria-hidden="true" />
-            <span>Sélectionnez un bassin du serveur pour saisir</span>
+            <span>Aucun bassin sur cette ferme. Créez-en un pour saisir.</span>
           </div>
-          {serverBassins.length > 0 && onSelectTank && (
+          {onCreateBassin && (
             <button
               type="button"
-              onClick={() => onSelectTank(serverBassins[0].bassin)}
-              className="min-h-[36px] rounded-full bg-ink text-canvas px-4 text-xs font-semibold whitespace-nowrap"
+              onClick={onCreateBassin}
+              className="min-h-[44px] rounded-full bg-ink text-canvas px-5 text-sm font-semibold whitespace-nowrap"
             >
-              Choisir {serverBassins[0].nom}
+              Nouveau bassin
             </button>
           )}
         </div>
       )}
 
-      {/* Alertes et actions reçues du serveur */}
-      {journee && journee.alertes && journee.alertes.length > 0 && (
-        <div className="flex flex-col gap-2.5">
-          {journee.alertes.map((alerte, idx) => (
-            <div
-              key={`alerte-${idx}`}
-              role="alert"
-              className="w-full flex items-start gap-3 rounded-2xl bg-danger/10 border border-danger/30 text-ink p-4"
-            >
-              <AlertTriangle className="w-5 h-5 text-danger shrink-0 mt-0.5" aria-hidden="true" />
-              <div className="flex flex-col gap-1 text-sm">
-                <span className="font-semibold text-danger">{alerte}</span>
-                {journee.actions_alerte && journee.actions_alerte[idx] && (
-                  <p className="text-xs text-ink-soft leading-relaxed">
-                    <strong>Conduite à tenir :</strong> {journee.actions_alerte[idx]}
-                  </p>
-                )}
+      {/* Le serveur regroupe ses conseils : ils ne correspondent pas un par un aux alertes. */}
+      {journee && (journee.alertes.length > 0 || journee.actions_alerte.length > 0) && (
+        <section
+          role="alert"
+          className="w-full rounded-2xl bg-danger/10 border border-danger/30 text-ink p-4 sm:p-5 flex items-start gap-3"
+        >
+          <AlertTriangle className="w-5 h-5 text-danger shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="flex flex-col gap-3 min-w-0">
+            {journee.alertes.length > 0 && (
+              <ul className="flex flex-col gap-1 text-sm font-semibold text-danger">
+                {journee.alertes.map((alerte) => (
+                  <li key={alerte}>{alerte}</li>
+                ))}
+              </ul>
+            )}
+            {journee.actions_alerte.length > 0 && (
+              <div className="text-sm text-ink leading-relaxed">
+                <strong className="font-semibold">À faire</strong>
+                <ul className="mt-1 list-disc pl-5 flex flex-col gap-1">
+                  {journee.actions_alerte.map((action) => (
+                    <li key={action}>{action}</li>
+                  ))}
+                </ul>
               </div>
-            </div>
-          ))}
-        </div>
+            )}
+          </div>
+        </section>
       )}
 
-      {/* Alerte ammoniac historique si active */}
-      {!ammoniaAlertResolved && onOpenAmmoniaProtocol && (
+      {alerteAzote && onOpenAmmoniaProtocol && (
         <button
           type="button"
-          role="alert"
           onClick={onOpenAmmoniaProtocol}
-          className="w-full text-left flex items-center justify-between gap-4 rounded-2xl bg-danger hover:opacity-95 text-white px-5 py-4 transition-opacity"
+          className="self-start min-h-[44px] inline-flex items-center gap-1.5 rounded-full border border-danger px-5 text-sm font-semibold text-danger hover:bg-danger/10"
         >
-          <span className="flex items-center gap-3 text-sm sm:text-[15px]">
-            <span className="text-xs leading-none shrink-0" aria-hidden="true">■</span>
-            <span>
-              <strong className="font-semibold">Pic d’ammoniac.</strong> Contrôlez la purge et l’aération.
-            </span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap shrink-0">
-            <span className="hidden sm:inline">Protocole</span>
-            <ArrowRight className="w-4 h-4" />
-          </span>
+          <span>Voir le protocole ammoniac</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </button>
+      )}
+
+      {/* Formulaire de relevé (Section 4.5 & 5) */}
+      {showAddForm && (
+        <form
+          onSubmit={handleSubmit}
+          className="galet-lg bg-surface p-5 sm:p-6 flex flex-col gap-4 border border-biofloc/40 animate-stage-enter"
+        >
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-headline font-semibold text-lg text-ink">
+              Enregistrer un relevé — {activeServerBassin?.nom}
+            </h2>
+            <span className="font-mono text-xs text-ink-faint">
+              Jour {journee?.j ?? activeServerBassin?.jour ?? 0}
+            </span>
+          </div>
+
+          <p className="text-xs text-ink-soft">
+            Remplissez uniquement les paramètres mesurés. Les champs vides ne sont pas envoyés et ne deviennent jamais 0.
+          </p>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {primaryFieldKeys.map((cle) => {
+              const spec = schemaMap.get(cle);
+              if (!spec) return null;
+              return (
+                <MesureInputField
+                  key={cle}
+                  spec={spec}
+                  value={mesureInputs[cle] ?? ''}
+                  onChange={(val) => handleInputChange(cle, val)}
+                />
+              );
+            })}
+          </div>
+
+          {/* Autres mesures optionnelles parmi les 26 grandeurs */}
+          <div>
+            <button
+              type="button"
+              onClick={() => setShowAllFields((v) => !v)}
+              className="text-xs font-semibold text-biofloc hover:underline inline-flex items-center gap-1"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>{showAllFields ? 'Masquer les mesures additionnelles' : '+ Autres mesures (NO₃⁻, alcalinité, MES, sel...)'}</span>
+            </button>
+
+            {showAllFields && (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-3 pt-3 border-t border-hairline">
+                {otherFieldKeys.map((cle) => {
+                  const spec = schemaMap.get(cle);
+                  if (!spec) return null;
+                  return (
+                    <MesureInputField
+                      key={cle}
+                      spec={spec}
+                      value={mesureInputs[cle] ?? ''}
+                      onChange={(val) => handleInputChange(cle, val)}
+                    />
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <input
+            type="text"
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Remarque ou observation facultative (couleur, comportement, RAS...)"
+            className="w-full min-h-[44px] rounded-xl border border-hairline bg-canvas text-ink px-4 py-2 text-sm placeholder:text-ink-faint focus:border-biofloc focus:outline-none focus:ring-2 focus:ring-biofloc/20"
+          />
+
+          {formError && (
+            <p role="alert" className="text-xs font-medium text-danger leading-snug">
+              ■ {formError}
+            </p>
+          )}
+
+          <div className="flex items-center justify-end gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setFormError(null);
+                setShowAddForm(false);
+              }}
+              className="min-h-[40px] rounded-full border border-hairline-strong px-4 py-1.5 text-sm font-medium text-ink hover:bg-surface-muted"
+            >
+              Annuler
+            </button>
+            <button
+              type="submit"
+              disabled={!activeServerBassin}
+              className="min-h-[40px] rounded-full bg-ink hover:opacity-90 disabled:opacity-50 px-5 py-1.5 text-sm font-semibold text-canvas"
+            >
+              Enregistrer
+            </button>
+          </div>
+        </form>
+      )}
+
+      {activeServerBassin && (
+        <JourneeResume
+          bassin={activeServerBassin}
+          journee={journee ?? null}
+          schemaMap={schemaMap}
+        />
       )}
 
       {/* Messages du conseiller (Section 4.6) */}
@@ -428,106 +538,8 @@ export function RoutinesView({
         </section>
       )}
 
-      {/* Formulaire de relevé (Section 4.5 & 5) */}
-      {showAddForm && (
-        <form
-          onSubmit={handleSubmit}
-          className="galet-lg bg-surface p-5 sm:p-6 flex flex-col gap-4 border border-biofloc/40 animate-stage-enter"
-        >
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="font-headline font-semibold text-lg text-ink">
-              Enregistrer un relevé — {activeServerBassin?.nom || activeTank}
-            </h2>
-            <span className="font-mono text-xs text-ink-faint">
-              Jour {journee?.j ?? activeServerBassin?.jour ?? 0}
-            </span>
-          </div>
-
-          <p className="text-xs text-ink-soft">
-            Remplissez uniquement les paramètres mesurés. Les champs vides ne sont pas envoyés et ne deviennent jamais 0.
-          </p>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {primaryFieldKeys.map((cle) => {
-              const spec = schemaMap.get(cle);
-              if (!spec) return null;
-              return (
-                <MesureInputField
-                  key={cle}
-                  spec={spec}
-                  value={mesureInputs[cle] ?? ''}
-                  onChange={(val) => handleInputChange(cle, val)}
-                />
-              );
-            })}
-          </div>
-
-          {/* Autres mesures optionnelles parmi les 26 grandeurs */}
-          <div>
-            <button
-              type="button"
-              onClick={() => setShowAllFields((v) => !v)}
-              className="text-xs font-semibold text-biofloc hover:underline inline-flex items-center gap-1"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>{showAllFields ? 'Masquer les mesures additionnelles' : '+ Autres mesures (NO₃⁻, alcalinité, MES, sel...)'}</span>
-            </button>
-
-            {showAllFields && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-3 pt-3 border-t border-hairline">
-                {otherFieldKeys.map((cle) => {
-                  const spec = schemaMap.get(cle);
-                  if (!spec) return null;
-                  return (
-                    <MesureInputField
-                      key={cle}
-                      spec={spec}
-                      value={mesureInputs[cle] ?? ''}
-                      onChange={(val) => handleInputChange(cle, val)}
-                    />
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          <input
-            type="text"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder="Remarque ou observation facultative (couleur, comportement, RAS...)"
-            className="w-full min-h-[44px] rounded-xl border border-hairline bg-canvas text-ink px-4 py-2 text-sm placeholder:text-ink-faint focus:border-biofloc focus:outline-none focus:ring-2 focus:ring-biofloc/20"
-          />
-
-          {formError && (
-            <p role="alert" className="text-xs font-medium text-danger leading-snug">
-              ■ {formError}
-            </p>
-          )}
-
-          <div className="flex items-center justify-end gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setFormError(null);
-                setShowAddForm(false);
-              }}
-              className="min-h-[40px] rounded-full border border-hairline-strong px-4 py-1.5 text-sm font-medium text-ink hover:bg-surface-muted"
-            >
-              Annuler
-            </button>
-            <button
-              type="submit"
-              disabled={!activeServerBassin}
-              className="min-h-[40px] rounded-full bg-ink hover:opacity-90 disabled:opacity-50 px-5 py-1.5 text-sm font-semibold text-canvas"
-            >
-              Enregistrer
-            </button>
-          </div>
-        </form>
-      )}
-
       {/* 2 Colonnes : Tâches du jour du serveur + Relevés récents */}
+      {activeServerBassin && (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Tâches du jour (Section 4.4 & 5) */}
         <section className="lg:col-span-6 galet-lg bg-surface border border-hairline p-5 sm:p-6 flex flex-col gap-4">
@@ -602,7 +614,7 @@ export function RoutinesView({
                       <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                         {task.quantite !== null && task.quantite !== undefined && (
                           <span className="font-mono text-xs font-semibold text-biofloc">
-                            {task.quantite} {task.unite}
+                            {task.quantite.toLocaleString('fr-FR', { maximumFractionDigits: 3 })} {task.unite}
                           </span>
                         )}
                         {task.pourquoi && (
@@ -626,9 +638,15 @@ export function RoutinesView({
               Qualité de l’eau enregistrée
             </h2>
             <span className="font-mono text-xs text-ink-faint">
-              {activeServerBassin?.nom || activeTank}
+              {activeServerBassin?.nom}
             </span>
           </div>
+
+          {relevesIncomplets && (
+            <p role="status" className="text-xs text-ink-soft">
+              Serveur injoignable : les relevés déjà envoyés peuvent manquer ici.
+            </p>
+          )}
 
           {recentMeasurements.length === 0 ? (
             <div className="py-8 text-center text-sm text-ink-soft flex flex-col items-center gap-2">
@@ -644,10 +662,18 @@ export function RoutinesView({
             </div>
           ) : (
             <div className="flex flex-col divide-y divide-hairline">
-              {recentMeasurements.map((m, idx) => (
-                <div key={idx} className="py-3.5 first:pt-0 last:pb-0 flex flex-col gap-1.5">
+              {recentMeasurements.map((m) => (
+                <div key={m.id} className="py-3.5 first:pt-0 last:pb-0 flex flex-col gap-1.5">
                   <div className="flex items-center justify-between text-xs text-ink-faint font-mono">
-                    <span>{m.date} · {m.time}</span>
+                    <span>
+                      {m.quand}
+                      {m.jour !== null ? ` · Jour ${m.jour}` : ''}
+                    </span>
+                    {m.etat && (
+                      <span className="rounded-full bg-warn-soft px-2 py-0.5 font-body font-medium text-ink">
+                        {m.etat}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {Object.entries(m.valeurs).map(([k, v]) => {
@@ -657,7 +683,8 @@ export function RoutinesView({
                           key={k}
                           className="galet-sm bg-surface-muted px-2.5 py-1 text-xs text-ink font-mono tabular-nums"
                         >
-                          <strong>{spec?.libelle || k}</strong> : {v} {spec?.unite || ''}
+                          <strong>{spec?.libelle || k}</strong> : {v.toLocaleString('fr-FR', { maximumFractionDigits: 3 })}{' '}
+                          {spec && spec.unite !== 'pH' ? spec.unite : ''}
                         </span>
                       );
                     })}
@@ -671,6 +698,7 @@ export function RoutinesView({
           )}
         </section>
       </div>
+      )}
     </div>
   );
 }

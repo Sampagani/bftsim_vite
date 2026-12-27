@@ -49,6 +49,11 @@ export function RappelsView({
         onBack={onBack}
       />
 
+      <p role="note" className="rounded-2xl border border-warn bg-warn-soft p-4 text-sm text-ink">
+        Ces rappels ne sonnent pas encore : l’application n’envoie aucune notification. Vos choix sont
+        gardés sur ce téléphone. Les heures à suivre sont celles de « Ma journée ».
+      </p>
+
       {/* Quels rappels */}
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between px-1">
