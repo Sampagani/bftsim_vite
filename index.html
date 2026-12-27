@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BFTSim — Pilotez votre biofloc avec précision</title>
+    <meta name="description" content="Pilotez votre biofloc avec précision, de la simulation à la ferme. Anticipez votre récolte, calculez le TSS et suivez vos routines quotidiennes." />
+    <meta property="og:title" content="BFTSim — Pilotez votre biofloc avec précision" />
+    <meta property="og:description" content="Estimez votre biomasse finale, votre FCR et votre rentabilité. Apprenez en pratiquant et réagissez vite face aux pics d'ammoniac." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0B2B2E" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="BFTSim" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-canvas text-ink font-body antialiased selection:bg-biofloc-soft selection:text-ink">
+    <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+      <defs>
+        <clipPath id="bft-wave-header-clip" clipPathUnits="objectBoundingBox">
+          <path d="M 0,0 L 1,0 L 1,0.84 C 0.80,0.62 0.60,1.08 0.36,0.86 C 0.18,0.68 0.08,0.96 0,0.88 Z" />
+        </clipPath>
+      </defs>
+    </svg>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

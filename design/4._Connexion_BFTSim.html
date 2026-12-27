@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BFTSim — Connexion</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3e00b5ed9e997f04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'abysse': '#0B2B2E',
+        'lagon': '#1F7A74',
+        'braise': '#C2410C',
+        'floc': '#D8C79A',
+        'algue': '#5C6B2A',
+        'ecume': '#FBF8F0',
+        'fond': '#F4EFE3',
+        'stable': '#1F7A74',
+        'stable-container': '#D1EAE8',
+        'on-stable-container': '#0B2B2E',
+        'vigilance': '#B4690E',
+        'vigilance-container': '#F3E1B3',
+        'on-vigilance-container': '#231B00',
+        'urgence': '#8C2812',
+        'on-urgence': '#FFFFFF',
+        'light-primary': '#0B2B2E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#163538',
+        'light-on-primary-container': '#FBF8F0',
+        'light-secondary': '#1F7A74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1EAE8',
+        'light-on-secondary-container': '#0B2B2E',
+        'light-accent': '#C2410C',
+        'light-on-accent': '#FFFFFF',
+        'light-tertiary': '#D8C79A',
+        'light-on-tertiary': '#231B00',
+        'light-surface': '#F4EFE3',
+        'light-surface-container-low': '#FBF8F0',
+        'light-surface-container': '#FBF8F0',
+        'light-surface-container-high': '#E7E2D6',
+        'light-on-surface': '#0B2B2E',
+        'light-on-surface-variant': '#49473E',
+        'light-outline': '#CAC6BB',
+        'light-outline-variant': '#E7E2D6',
+        'light-error': '#8C2812',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between px-page-margin py-gutter-xl max-w-md mx-auto gap-gutter-lg">
+
+    <!-- Brand Header -->
+    <header class="flex flex-col gap-gutter-sm">
+      <div class="h-10" aria-hidden="true"></div>
+      <div class="flex flex-col items-center text-center gap-gutter-xs">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLPtudViPDgo9KbmewYqzd4gngRfvnGOVqI6iguazg-ZBt5dPL8Bix18hUlbMdcj6B0eDMreh_CcEridOCBroPir7gs4dDZJ_co5cB1q2L9Vy9JCqMws6sPHDkSjixovvtr_6PvrjQt7iF8cPqH2fmuvHDw_fyvEM-1S3wAUZIXT9o8wiF1SVE2KiNtGLoM1-1M0vS8y_za4nE-U6VPSgqR7K2k6ror-yAg_xCVuesvT6fsMajUJKQZAEEhBW9M5Af" alt="Logo BFTSim" class="w-32 h-32 rounded-full object-cover shrink-0" data-stitch-original-src="6c17d34aef6042e8===../../images/bftsim_logo_maree_vivid.jpg">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display italic text-display-lg-mobile">
+          <span class="text-abysse">BFT</span><span class="text-algue">Sim</span>
+        </h1>
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-xs">
+          Pilotez votre biofloc avec précision, de la simulation à la ferme.
+        </p>
+      </div>
+    </header>
+
+    <!-- Pond Illustration + Auth Actions -->
+    <main class="flex flex-col gap-gutter-lg my-auto">
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-tl-lg rounded-tr-lg rounded-br-lg rounded-bl-sm bg-light-surface-container p-gutter-sm shadow-sm">
+        <div class="overflow-hidden rounded-tl-md rounded-tr-md rounded-br-md rounded-bl-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkzMvdDw-DnWLUUideCKqmfy0AhtQzPHEv_GwrsIjVQRbfarrsAU7Ut4q-p1DR6fjEGCGsiZoahJywlsrs8cxWcv8kijv2hXmV4-zvwyd3PQ9KOwnTXIL23xWLWhzXpXA1DFgxQ7fKbS-S0BbZMuRtBKr-IP0s864kdJqbfXHSJkq6s8vj4RV7Gwv6ltC9cjrjn8D8FQAxsDInPH44rNSFG82u01yAyUt1FjK0v1k68lpI7liGVX-uHpEjtlqKpgMltqZbViIoK26cu28J" alt="Ferme aquacole avec bassins circulaires de tilapia rouge en système biofloc" class="w-full h-44 object-cover" data-stitch-original-src="5d6461f0c11e080a===../../images/onboarding_red_tilapia_biofloc_farm.jpg">
+        </div>
+      </article>
+
+      <div class="flex flex-col gap-gutter-md">
+        <!-- Google Sign-In Pill Button -->
+        <!-- COMPONENT: button-tertiary -->
+        <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-md rounded-full border border-light-primary bg-light-surface-container text-light-on-surface px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.54-5.17 3.54-8.97z"></path>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96h-3.98v3.14C3.515 21.3 7.565 24 12.255 24z"></path>
+            <path fill="#FBBC05" d="M5.535 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62h-3.98C.745 8.24.255 10.06.255 12s.49 3.76 1.3 5.38l3.98-3.14z"></path>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0 7.565 0 3.515 2.7 1.555 6.62l3.98 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Se connecter avec Google</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+          <span class="font-mono text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">OU</span>
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+        </div>
+
+        <!-- Offline Mode Galet Card -->
+        <!-- COMPONENT: card-interactive -->
+        <button type="button" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full text-left rounded-tl-lg rounded-tr-lg rounded-br-lg rounded-bl-sm bg-light-primary text-light-on-primary px-gutter-xl py-gutter-lg flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <span class="w-10 h-10 rounded-full bg-light-primary-container flex items-center justify-center text-floc shrink-0">
+            <span class="material-symbols-outlined text-[20px]">wifi_off</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Mode hors-ligne</span>
+            <span class="font-body text-label-md text-light-on-primary-container" data-design-text-token="label-md">Disponible dès la connexion</span>
+          </div>
+        </button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="flex flex-col items-center text-center gap-gutter-xs pt-gutter-sm">
+      <span class="font-title text-label-md text-light-on-surface" data-design-text-token="label-md">BFTSim Farm &amp; Academy</span>
+      <span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Aquaculture · Innovation · Réussite</span>
+    </footer>
+
+  </div>
+
+
+</body></html>

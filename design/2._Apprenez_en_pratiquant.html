@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BFTSim — Apprenez en pratiquant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3e00b5ed9e997f04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'abysse': '#0B2B2E',
+        'lagon': '#1F7A74',
+        'braise': '#C2410C',
+        'floc': '#D8C79A',
+        'algue': '#5C6B2A',
+        'ecume': '#FBF8F0',
+        'fond': '#F4EFE3',
+        'stable': '#1F7A74',
+        'stable-container': '#D1EAE8',
+        'on-stable-container': '#0B2B2E',
+        'vigilance': '#B4690E',
+        'vigilance-container': '#F3E1B3',
+        'on-vigilance-container': '#231B00',
+        'urgence': '#8C2812',
+        'on-urgence': '#FFFFFF',
+        'light-primary': '#0B2B2E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#163538',
+        'light-on-primary-container': '#FBF8F0',
+        'light-secondary': '#1F7A74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1EAE8',
+        'light-on-secondary-container': '#0B2B2E',
+        'light-accent': '#C2410C',
+        'light-on-accent': '#FFFFFF',
+        'light-tertiary': '#D8C79A',
+        'light-on-tertiary': '#231B00',
+        'light-surface': '#F4EFE3',
+        'light-surface-container-low': '#FBF8F0',
+        'light-surface-container': '#FBF8F0',
+        'light-surface-container-high': '#E7E2D6',
+        'light-on-surface': '#0B2B2E',
+        'light-on-surface-variant': '#49473E',
+        'light-outline': '#CAC6BB',
+        'light-outline-variant': '#E7E2D6',
+        'light-error': '#8C2812',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between px-page-margin py-gutter-xl max-w-md mx-auto gap-gutter-lg">
+
+    <!-- Top bar -->
+    <header class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <a href="../onboarding-1-harvest/OnboardingRecolte.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Étape précédente" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <!-- COMPONENT: chip-action -->
+        <a href="../onboarding-4-auth/OnboardingConnexion.html" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-md">Passer</span>
+        </a>
+      </div>
+      <div class="flex flex-col items-center text-center gap-gutter-xs">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLPtudViPDgo9KbmewYqzd4gngRfvnGOVqI6iguazg-ZBt5dPL8Bix18hUlbMdcj6B0eDMreh_CcEridOCBroPir7gs4dDZJ_co5cB1q2L9Vy9JCqMws6sPHDkSjixovvtr_6PvrjQt7iF8cPqH2fmuvHDw_fyvEM-1S3wAUZIXT9o8wiF1SVE2KiNtGLoM1-1M0vS8y_za4nE-U6VPSgqR7K2k6ror-yAg_xCVuesvT6fsMajUJKQZAEEhBW9M5Af" alt="Logo BFTSim" class="w-32 h-32 rounded-full object-cover shrink-0" data-stitch-original-src="6c17d34aef6042e8===../../images/bftsim_logo_maree_vivid.jpg">
+        <span class="font-display italic text-display-lg-mobile" data-design-text-token="display-lg-mobile"><span class="text-abysse">BFT</span><span class="text-algue">Sim</span></span>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="flex flex-col gap-gutter-lg my-auto">
+      <div class="flex flex-col gap-gutter-sm text-center items-center">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">
+          Apprenez en pratiquant chaque jour
+        </h1>
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+          Observez l&#39;eau, faites vos propres calculs à partir des formules et voyez comment votre bassin réagit.
+        </p>
+      </div>
+
+      <!-- Imhoff TSS Cone Photo Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-tl-lg rounded-tr-lg rounded-br-lg rounded-bl-sm bg-light-surface-container p-gutter-sm shadow-sm">
+        <div class="overflow-hidden rounded-tl-md rounded-tr-md rounded-br-md rounded-bl-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBn3x2ertw4cDohsMmWCfpfodz5thkC9UyuFU005X5GLkQH7wgkeQ2JrzvZpePSD_q9DghkbP-iZEirjYxwnJ2KCTUwZZ3GsYSqVu-W1nyvAsrKqTScFGKpWPkgZTwa4aKGiJe9CRnTuz1doVoV8x-rz5iWbIB1HgT-KHNSRSa6iarGcrZZ-YPfhn9kwI0p2P_WG1YbQgATt4tPtq8a0v2BMh2W0bj0hoa6rZuvxKJMAwLcIKQe4-TVFsUOma2smj_Jbw" alt="Cône d&#39;Imhoff gradué mesurant les matières en suspension (TSS) et le biofloc" class="w-full h-56 object-cover" data-stitch-original-src="4c009adc4277e178===../../images/onboarding_imhoff_biofloc.jpg">
+        </div>
+      </article>
+
+      <!-- Formula dark galet card -->
+      <!-- COMPONENT: card-filled -->
+      <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-tl-lg rounded-tr-lg rounded-br-lg rounded-bl-sm bg-light-primary text-light-on-primary p-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm uppercase text-floc" data-design-text-token="label-sm">Formule TSS</span>
+          <p class="font-headline italic text-headline-md text-light-on-primary" data-design-text-token="headline-md">TSS = (P₂ − P₁) / V</p>
+        </div>
+        <span class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-accent text-light-on-accent px-gutter-lg py-gutter-sm font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calculate</span>
+          <span data-design-text-token="label-md">Calculer</span>
+        </span>
+      </article>
+    </main>
+
+    <!-- Footer navigation -->
+    <footer class="flex flex-col items-center gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm" role="tablist" aria-label="Progression de l&#39;accueil">
+        <span class="w-2 h-2 rounded-full bg-light-outline"></span>
+        <span class="w-6 h-2 rounded-full bg-light-primary" aria-current="step"></span>
+        <span class="w-2 h-2 rounded-full bg-light-outline"></span>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../onboarding-3-routines/OnboardingRoutines.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg">Suivant</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>

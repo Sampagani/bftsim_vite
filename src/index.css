@@ -1,0 +1,398 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   BFTSim — Marée (V2 Marée)
+   Light: Sable & Écume  |  Dark: Abysse Nocturne  |  Outdoor: Mode plein soleil
+   ============================================================================ */
+
+:root {
+  --bft-canvas: #F4EFE3;
+  --bft-surface: #FBF8F0;
+  --bft-surface-muted: #E7E2D6;
+  --bft-surface-high: #E7E2D6;
+  --bft-ink: #0B2B2E;
+  --bft-ink-soft: #49473E;
+  --bft-ink-faint: #666357;
+  --bft-hairline: #E7E2D6;
+  --bft-hairline-strong: #CAC6BB;
+
+  /* Brand & semantic accents (light mode — Marée V2 exact palette) */
+  --bft-abysse: #0B2B2E;
+  --bft-abysse-soft: #163538;
+  --bft-lagon: #1F7A74;
+  --bft-lagon-soft: #D1EAE8;
+  --bft-braise: #C2410C;
+  --bft-braise-hover: #A53508;
+  --bft-braise-soft: #F9E3DA;
+  --bft-algue: #5C6B2A;
+  --bft-algue-soft: #E6EBD2;
+  --bft-ras: #285C7E;
+  --bft-ras-soft: #D6E6F0;
+  --bft-floc: #D8C79A;
+  --bft-vigilance: #B4690E;
+  --bft-vigilance-soft: #F3E1B3;
+  --bft-on-vigilance: #231B00;
+  --bft-urgence: #8C2812;
+  --bft-urgence-soft: #F8DFD9;
+
+  --bft-shadow: 0 8px 24px -8px rgba(11, 43, 46, 0.08);
+  --bft-btn-shadow: 0 2px 8px -2px rgba(11, 43, 46, 0.12), 0 1px 2px rgba(11, 43, 46, 0.06);
+  --bft-btn-shadow-hover: 0 4px 12px -2px rgba(11, 43, 46, 0.18), 0 2px 4px rgba(11, 43, 46, 0.08);
+  --bft-grid: #E7E2D6;
+}
+
+.dark {
+  --bft-canvas: #07191B;
+  --bft-surface: #0E2629;
+  --bft-surface-muted: #143236;
+  --bft-surface-high: #1B4045;
+  --bft-ink: #F4EFE3;
+  --bft-ink-soft: #B9C8C4;
+  --bft-ink-faint: #8FA39E;
+  --bft-hairline: #1E4449;
+  --bft-hairline-strong: #2E5B61;
+
+  /* Brand & semantic accents (dark mode optical compensation >= 4.5:1) */
+  --bft-abysse: #F4EFE3;
+  --bft-abysse-soft: #1B4045;
+  --bft-lagon: #4CC4B9;
+  --bft-lagon-soft: #123E3D;
+  --bft-braise: #F07A48;
+  --bft-braise-hover: #F58D60;
+  --bft-braise-soft: #432116;
+  --bft-algue: #AEC264;
+  --bft-algue-soft: #283518;
+  --bft-ras: #72B1DA;
+  --bft-ras-soft: #17354A;
+  --bft-floc: #E5D4A6;
+  --bft-vigilance: #E8A94B;
+  --bft-vigilance-soft: #3B2B11;
+  --bft-on-vigilance: #F5E4B8;
+  --bft-urgence: #F0715E;
+  --bft-urgence-soft: #421B15;
+
+  --bft-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.36);
+  --bft-btn-shadow: 0 3px 10px -2px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.28);
+  --bft-btn-shadow-hover: 0 5px 14px -2px rgba(0, 0, 0, 0.54), 0 2px 5px rgba(0, 0, 0, 0.34);
+  --bft-grid: #193B3F;
+}
+
+/* Outdoor high-contrast "Mode plein soleil" */
+html.sunlight {
+  --bft-canvas: #FFFFFF;
+  --bft-surface: #FFFFFF;
+  --bft-surface-muted: #EFECE3;
+  --bft-surface-high: #E2DDD0;
+  --bft-ink: #051618;
+  --bft-ink-soft: #1E2E30;
+  --bft-ink-faint: #3B494B;
+  --bft-hairline: #9D988A;
+  --bft-hairline-strong: #5E5B52;
+  --bft-braise: #9A2F05;
+  --bft-braise-hover: #7D2503;
+  --bft-lagon: #0E5853;
+  --bft-algue: #3C4716;
+  --bft-vigilance: #7F4400;
+  --bft-urgence: #6E1B09;
+  --bft-btn-shadow: 0 2px 8px -1px rgba(5, 22, 24, 0.18), 0 1px 3px rgba(5, 22, 24, 0.1);
+  --bft-btn-shadow-hover: 0 4px 12px -1px rgba(5, 22, 24, 0.24), 0 2px 4px rgba(5, 22, 24, 0.12);
+  --bft-grid: #CFCAC0;
+}
+
+@theme {
+  /* Static brand tokens (for legacy components like OnboardingFlow) */
+  --color-abysse: #0B2B2E;
+  --color-abysse-soft: #163538;
+  --color-lagon: #1F7A74;
+  --color-braise: #C2410C;
+  --color-braise-hover: #A8360A;
+  --color-floc: #D8C79A;
+  --color-algue: #5C6B2A;
+  --color-ecume: #FBF8F0;
+  --color-fond: #F4EFE3;
+  --color-sable: #E7E2D6;
+  --color-galet-border: #CAC6BB;
+  --color-texte-doux: #49473E;
+  --color-stable: #1F7A74;
+  --color-stable-container: #D1EAE8;
+  --color-vigilance: #B4690E;
+  --color-vigilance-container: #F3E1B3;
+  --color-urgence: #8C2812;
+  --color-urgence-soft: #F9E3DD;
+
+  /* Dynamic dual-theme semantic tokens */
+  --color-canvas: var(--bft-canvas);
+  --color-surface: var(--bft-surface);
+  --color-surface-muted: var(--bft-surface-muted);
+  --color-surface-high: var(--bft-surface-high);
+  --color-ink: var(--bft-ink);
+  --color-ink-soft: var(--bft-ink-soft);
+  --color-ink-faint: var(--bft-ink-faint);
+  --color-hairline: var(--bft-hairline);
+  --color-hairline-strong: var(--bft-hairline-strong);
+  --color-accent: var(--bft-braise);
+  --color-accent-hover: var(--bft-braise-hover);
+  --color-accent-soft: var(--bft-braise-soft);
+  --color-biofloc: var(--bft-lagon);
+  --color-biofloc-soft: var(--bft-lagon-soft);
+  --color-etang: var(--bft-algue);
+  --color-etang-soft: var(--bft-algue-soft);
+  --color-ras: var(--bft-ras);
+  --color-ras-soft: var(--bft-ras-soft);
+  --color-sand-gold: var(--bft-floc);
+  --color-warn: var(--bft-vigilance);
+  --color-warn-soft: var(--bft-vigilance-soft);
+  --color-danger: var(--bft-urgence);
+  --color-danger-soft: var(--bft-urgence-soft);
+
+  /* Fonts (Marée 2+1 typography) */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-headline: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-label: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-bft: cubic-bezier(0.2, 0, 0, 1);
+  --ease-bft-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bft-canvas);
+    color: var(--bft-ink);
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    /* Adapts every rem-based text size smoothly to viewport width */
+    font-size: clamp(14px, 0.35vw + 13px, 16px);
+  }
+
+  body {
+    background-color: var(--bft-canvas);
+    color: var(--bft-ink);
+    transition: background-color 200ms ease, color 200ms ease;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Global borderless buttons with soft tactile shadow across all pages
+   (preserves underline tabs [role="tab"], switches, sidebar/bottom-nav links, and inline text actions) */
+button:not([role="tab"]):not([role="switch"]):not(aside nav button):not(nav button):not([aria-label="Fermer le message"]):is(
+  [class*="rounded-full"],
+  [class*="rounded-xl"],
+  [class*="rounded-2xl"],
+  [class*="galet-"],
+  [class*="border"]
+) {
+  border-width: 0 !important;
+  border-color: transparent !important;
+  box-shadow: var(--bft-btn-shadow);
+  transition: box-shadow 160ms var(--ease-bft), background-color 160ms var(--ease-bft), color 160ms var(--ease-bft), opacity 160ms var(--ease-bft);
+}
+
+button:not([role="tab"]):not([role="switch"]):not(aside nav button):not(nav button):not([aria-label="Fermer le message"]):is(
+  [class*="rounded-full"],
+  [class*="rounded-xl"],
+  [class*="rounded-2xl"],
+  [class*="galet-"],
+  [class*="border"]
+):hover:not(:disabled) {
+  box-shadow: var(--bft-btn-shadow-hover);
+}
+
+button:not([role="tab"]):not([role="switch"]):not(aside nav button):not(nav button):focus-visible {
+  outline: 2px solid var(--bft-lagon);
+  outline-offset: 2px;
+}
+
+/* Signature BFTSim — Marée "galet" rounding (28 / 6 & 20 / 6) */
+.galet-lg {
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  border-bottom-right-radius: 28px;
+  border-bottom-left-radius: 6px;
+}
+
+.galet-md {
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  border-bottom-left-radius: 6px;
+}
+
+.surface-elevated {
+  box-shadow: var(--bft-shadow);
+}
+
+/* Seamless organic wave clip applied directly to header photography (no overlay mask or outer contour) */
+.bft-wave-clip {
+  -webkit-clip-path: url(#bft-wave-header-clip);
+  clip-path: url(#bft-wave-header-clip);
+}
+
+/* Themed horizontal scrollbar for tab strips (light, dark, sunlight) */
+.bft-tabs-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--bft-lagon) 60%, var(--bft-hairline-strong)) var(--bft-surface-muted);
+}
+
+.bft-tabs-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+
+.bft-tabs-scroll::-webkit-scrollbar-track {
+  background: var(--bft-surface-muted);
+  border-radius: 9999px;
+}
+
+.bft-tabs-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--bft-lagon) 60%, var(--bft-hairline-strong));
+  border-radius: 9999px;
+}
+
+.bft-tabs-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--bft-lagon);
+}
+
+/* Subtle architectural grid texture for chart backgrounds */
+.atlas-paper-grid {
+  background-image: linear-gradient(to right, var(--bft-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bft-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom accessible range sliders */
+input[type="range"].bft-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--bft-surface-high);
+  outline: none;
+}
+
+input[type="range"].bft-slider:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bft-lagon) 30%, transparent);
+}
+
+input[type="range"].bft-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--bft-ink);
+  border: 2px solid var(--bft-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type="range"].bft-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  background: var(--bft-lagon);
+}
+
+input[type="range"].bft-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--bft-ink);
+  border: 2px solid var(--bft-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+/* Distinct Marée V2 colors for the 6 selected scenario sliders */
+input[type="range"].bft-slider#sc-vol { --slider-color: var(--bft-lagon); }
+input[type="range"].bft-slider#sc-dens { --slider-color: var(--bft-ras); }
+input[type="range"].bft-slider#sc-target-w { --slider-color: var(--bft-algue); }
+input[type="range"].bft-slider#sc-surv { --slider-color: var(--bft-vigilance); }
+input[type="range"].bft-slider#sc-days { --slider-color: var(--bft-braise); }
+input[type="range"].bft-slider#sc-temp { --slider-color: var(--bft-urgence); }
+
+input[type="range"].bft-slider:is(#sc-vol, #sc-dens, #sc-target-w, #sc-surv, #sc-days, #sc-temp) {
+  background: color-mix(in srgb, var(--slider-color) 28%, var(--bft-surface-high));
+}
+
+input[type="range"].bft-slider:is(#sc-vol, #sc-dens, #sc-target-w, #sc-surv, #sc-days, #sc-temp):focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--slider-color) 32%, transparent);
+}
+
+input[type="range"].bft-slider:is(#sc-vol, #sc-dens, #sc-target-w, #sc-surv, #sc-days, #sc-temp)::-webkit-slider-thumb {
+  background: var(--slider-color);
+}
+
+input[type="range"].bft-slider:is(#sc-vol, #sc-dens, #sc-target-w, #sc-surv, #sc-days, #sc-temp)::-webkit-slider-thumb:hover {
+  background: var(--slider-color);
+}
+
+input[type="range"].bft-slider:is(#sc-vol, #sc-dens, #sc-target-w, #sc-surv, #sc-days, #sc-temp)::-moz-range-thumb {
+  background: var(--slider-color);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stage-enter {
+  animation: fadeSlideUp 280ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Data-viz restrained motion: opacity + transform only, <= 200ms, no bounce, no loops */
+@keyframes bftChartUpdate {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bft-chart-update {
+  animation: bftChartUpdate 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  will-change: opacity, transform;
+}
+
+.bft-bar-transition {
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stage-enter,
+  .bft-chart-update {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .bft-bar-transition {
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

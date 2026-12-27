@@ -1,0 +1,6 @@
+{
+  "name": "BFTSim",
+  "description": "Pilotez votre biofloc avec précision, de la simulation à la ferme. Simulateur de récolte, calculateurs TSS/C:N/NH₃ et suivi des routines quotidiennes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
