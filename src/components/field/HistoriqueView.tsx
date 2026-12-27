@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { ASSETS } from '../../data/assets';
 import type { EntreeRecue, JournalQueueItem, ResumeBassin, TypeEntree } from '../../services/api';
-import { DEFAULT_MESURES, getHistoriqueBassin, loadSyncQueue } from '../../services/api';
+import { DEFAULT_MESURES, getHistoriqueBassin, loadSyncQueue, titreTache } from '../../services/api';
 import { WavePageHeader } from '../WavePageHeader';
 
 interface HistoriqueViewProps {
@@ -301,7 +301,7 @@ export function HistoriqueView({
 
                 {entry.type === 'tache' && (
                   <div className="text-sm font-medium text-ink flex items-center gap-2 mt-0.5">
-                    <span>Tâche : <strong>{String(entry.corps.tache || '')}</strong></span>
+                    <span>Tâche : <strong>{titreTache(String(entry.corps.tache || ''))}</strong></span>
                     <span className="text-xs text-ink-soft">
                       ({entry.corps.etat === 'fait' ? 'Effectuée' : 'Décochée'})
                     </span>

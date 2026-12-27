@@ -378,10 +378,10 @@ function QueueItemReviewEditor({
                   'repas-08:00',
                   'repas-12:30',
                   'repas-17:00',
-                  'apport-carbone',
-                  'apport-bicarbonate',
-                  'apport-sel',
-                  'apport-phosphore',
+                  'apport-carbone_kg',
+                  'apport-bicarbonate_kg',
+                  'apport-sel_kg',
+                  'apport-phosphore_g',
                   'apport-probiotique',
                 ].includes(rawOrigTacheId) && (
                   <option value={rawOrigTacheId}>{rawOrigTacheId}</option>
@@ -392,10 +392,10 @@ function QueueItemReviewEditor({
               <option value="repas-08:00">Repas 08:00 (repas-08:00)</option>
               <option value="repas-12:30">Repas 12:30 (repas-12:30)</option>
               <option value="repas-17:00">Repas 17:00 (repas-17:00)</option>
-              <option value="apport-carbone">Apport carbone (apport-carbone)</option>
-              <option value="apport-bicarbonate">Apport bicarbonate (apport-bicarbonate)</option>
-              <option value="apport-sel">Apport sel (apport-sel)</option>
-              <option value="apport-phosphore">Apport phosphore (apport-phosphore)</option>
+              <option value="apport-carbone_kg">Apport carbone (apport-carbone_kg)</option>
+              <option value="apport-bicarbonate_kg">Apport bicarbonate (apport-bicarbonate_kg)</option>
+              <option value="apport-sel_kg">Apport sel (apport-sel_kg)</option>
+              <option value="apport-phosphore_g">Apport phosphore (apport-phosphore_g)</option>
               <option value="apport-probiotique">Apport probiotique (apport-probiotique)</option>
             </select>
             <select

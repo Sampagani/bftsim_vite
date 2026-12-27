@@ -10,6 +10,7 @@ export function nombreFr(v: number): string {
 /** Quantités facultatives du plan : affichées seulement si le serveur les demande ce jour-là. */
 const APPORTS: { cle: keyof Consigne; libelle: string; unite: string }[] = [
   { cle: 'carbone_kg', libelle: 'Carbone', unite: 'kg' },
+  { cle: 'bicarbonate_kg', libelle: 'Bicarbonate', unite: 'kg' },
   { cle: 'purge_m3', libelle: 'Purge', unite: 'm³' },
   { cle: 'echange_m3', libelle: 'Eau neuve', unite: 'm³' },
   { cle: 'curage_boues_kg', libelle: 'Boues à curer', unite: 'kg' },

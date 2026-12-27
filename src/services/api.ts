@@ -94,6 +94,7 @@ export interface Consigne {
   heures_repas: string[];
   carbone_source?: string | null;
   carbone_kg?: number;
+  bicarbonate_kg?: number;
   purge_m3?: number;
   echange_m3?: number;
   curage_boues_kg?: number;
@@ -497,6 +498,25 @@ export function registerKnownServerTaskIds(ids: string[]): void {
       knownServerTaskIds.add(id.trim());
     }
   }
+}
+
+const TITRES_TACHES: Record<string, string> = {
+  'mesures-matin': 'Mesures du matin',
+  pesee: 'Pesée',
+  'releve-soir': 'Relevé du soir',
+  'apport-carbone_kg': 'Carbone',
+  'apport-bicarbonate_kg': 'Bicarbonate',
+  'apport-purge_m3': 'Purge des boues',
+  'apport-echange_m3': 'Renouvellement d’eau',
+  'apport-curage_boues_kg': 'Curage du fond',
+  'apport-sel_kg': 'Sel',
+  'apport-phosphore_g': 'Phosphore',
+  'apport-probiotique': 'Probiotique',
+};
+
+/** Nom lisible d'une tâche du serveur ; l'identifiant lui-même s'il est inconnu. */
+export function titreTache(id: string): string {
+  return id.startsWith('repas-') ? `Repas de ${id.slice(6)}` : (TITRES_TACHES[id] ?? id);
 }
 
 export function isAllowedTaskId(tache: string, extraAllowedIds?: Set<string>): boolean {
