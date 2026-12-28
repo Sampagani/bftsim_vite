@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "BFTSim",
+    "slug": "bftsim-maree",
+    "scheme": "bftsimmaree",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F4EFE3",
+    "icon": "./assets/images/icon.png",
+    "ios": {
+      "bundleIdentifier": "fr.bftsim.maree",
+      "supportsTablet": true,
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "fr",
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true },
+        "NSLocalNetworkUsageDescription": "BFTSim se connecte au serveur de votre ferme sur le Wi-Fi."
+      }
+    },
+    "android": {
+      "package": "fr.bftsim.maree",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundColor": "#F4EFE3"
+      }
+    },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./assets/images/favicon.png" },
+    "plugins": [
+      "expo-font",
+      "expo-secure-store",
+      "expo-sharing",
+      ["expo-splash-screen", { "image": "./assets/images/splash-icon.png", "imageWidth": 180, "backgroundColor": "#F4EFE3", "dark": { "image": "./assets/images/splash-icon.png", "backgroundColor": "#07191B" } }],
+      ["expo-image-picker", { "photosPermission": "Choisir une photo du bassin ou de votre profil.", "cameraPermission": "Prendre une photo du bassin ou de votre profil.", "microphonePermission": false }],
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+    ]
+  }
+}
