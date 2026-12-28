@@ -9,6 +9,7 @@ import {
   type ResumeBassin,
 } from '../../services/api';
 import { Courbe, type CourbeSeries } from '../ui/courbe';
+import { FicheBassin } from './FicheBassin';
 import { nombreFr } from './JourneeResume';
 import { AvertissementsPlan, MargesPlan } from './PlanASavoir';
 
@@ -232,6 +233,11 @@ export function PrevuReelView({
       )}
 
       {comp?.resume && <MargesPlan resume={comp.resume} />}
+      <FicheBassin
+        key={`fiche-${bassin.bassin}`}
+        fiche={bassin.fiche as unknown as Record<string, unknown>}
+        apiConfig={apiConfig}
+      />
       {bassinId && comp?.plan && statut === 'pret' && (
         <AvertissementsPlan
           bassin={bassinId}
