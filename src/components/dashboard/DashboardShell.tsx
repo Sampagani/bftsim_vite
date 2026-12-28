@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import {
   Activity,
+  AlertCircle,
   Bell,
   Calculator,
   Clock,
@@ -28,7 +29,8 @@ export type DashboardSection =
   | 'rappels'
   | 'notifications'
   | 'profil'
-  | 'reglages';
+  | 'reglages'
+  | 'limites';
 
 interface DashboardShellProps {
   section: DashboardSection;
@@ -56,6 +58,7 @@ const FIELD_NAV: { id: DashboardSection; label: string; icon: typeof Activity }[
 
 const SECONDARY_NAV: { id: DashboardSection; label: string; icon: typeof Activity }[] = [
   { id: 'rappels', label: 'Rappels', icon: Bell },
+  { id: 'limites', label: 'Limites du modèle', icon: AlertCircle },
 ];
 
 const ACCOUNT_NAV: { id: DashboardSection; label: string; icon: typeof Activity }[] = [
@@ -83,6 +86,7 @@ const SECTION_TITLES: Record<DashboardSection, string> = {
   notifications: 'Notifications',
   profil: 'Profil',
   reglages: 'Réglages',
+  limites: 'Limites du modèle',
 };
 
 export function DashboardShell({

@@ -180,7 +180,7 @@ export interface Comparaison {
   plan?: { id: number; statut: StatutPlan | string } | null;
   prevu?: Record<string, (number | null)[]> | null;
   unites: Record<string, string[]>;
-  resume?: Record<string, number | string | null> | null;
+  resume?: ResumePlan | null;
   reel: Record<string, number[][]>;
 }
 
@@ -200,6 +200,14 @@ export interface PlanLigne {
   fiche_calage?: { nom: string; version: number } | null;
 }
 
+/** Ce que les chiffres du plan ne disent pas seuls (coupure de courant, coûts oubliés…). */
+export interface Avertissement {
+  cle: string;
+  niveau: 'important' | 'info' | string;
+  titre: string;
+  texte: string;
+}
+
 export interface ResumePlan {
   aliment_total_kg?: number | null;
   biomasse_finale_kg?: number | null;
@@ -208,6 +216,9 @@ export interface ResumePlan {
   survie_pct?: number | null;
   marge?: number | null;
   libelle_marge?: string | null;
+  /** Trois cas : prudent, prévu, bon. Absent d'un plan calculé avant le 27/12/2026. */
+  marges?: Record<string, number | null> | null;
+  marges_texte?: string | null;
   monnaie?: string | null;
   [cle: string]: unknown;
 }
@@ -218,6 +229,7 @@ export interface ContenuPlan {
   series: Record<string, (number | null)[]>;
   unites: Record<string, string[]>;
   resume: ResumePlan;
+  avertissements?: Avertissement[] | null;
   o2_horaire?: (number | null)[][];
   taches?: Tache[][];
   protocole?: Record<string, unknown> | null;

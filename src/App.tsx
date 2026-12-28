@@ -6,6 +6,7 @@ import { BilanSoirView } from './components/field/BilanSoirView';
 import { CarboneCalculatorView } from './components/field/CarboneCalculatorView';
 import { HistoriqueView } from './components/field/HistoriqueView';
 import { NotificationsView } from './components/field/NotificationsView';
+import { LimitesView } from './components/field/LimitesView';
 import { NouveauBassinView } from './components/field/NouveauBassinView';
 import { OutilsGridView } from './components/field/OutilsGridView';
 import { PrevuReelView } from './components/field/PrevuReelView';
@@ -1236,8 +1237,11 @@ export default function App() {
             serverBassins={serverBassins}
             apiConfig={apiConfig}
             onSelectTank={choisirBassin}
+            onOpenLimites={() => setSection('limites')}
           />
         )}
+
+        {section === 'limites' && <LimitesView onBack={() => setSection('comparaison')} />}
 
         {section === 'outils' && (
           <div className="flex flex-col gap-6">

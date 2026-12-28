@@ -8,18 +8,20 @@ import {
 } from '../../services/api';
 import { Courbe, type CourbeSeries } from '../ui/courbe';
 import { nombreFr } from './JourneeResume';
+import { AvertissementsPlan, MargesPlan } from './PlanASavoir';
 
 interface PrevuReelViewProps {
   bassin: ResumeBassin | null;
   serverBassins: ResumeBassin[];
   apiConfig: ApiConfig;
   onSelectTank: (bassinId: string) => void;
+  onOpenLimites: () => void;
 }
 
 const RESUME: { cle: string; libelle: string; unite: string }[] = [
   { cle: 'poids_final_g', libelle: 'Poids final prévu', unite: 'g' },
   { cle: 'biomasse_finale_kg', libelle: 'Récolte prévue', unite: 'kg' },
-  { cle: 'aliment_total_kg', libelle: 'Aliment total prévu', unite: 'kg' },
+  { cle: 'aliment_total_kg', libelle: 'Aliment à distribuer', unite: 'kg' },
   { cle: 'fcr', libelle: 'FCR prévu', unite: '' },
   { cle: 'survie_pct', libelle: 'Survie prévue', unite: '%' },
 ];
@@ -37,6 +39,7 @@ export function PrevuReelView({
   serverBassins,
   apiConfig,
   onSelectTank,
+  onOpenLimites,
 }: PrevuReelViewProps) {
   // Le résultat garde l'identifiant du bassin : jamais les courbes d'un bassin sous le nom d'un autre.
   const [recu, setRecu] = useState<{ bassin: string; data: Comparaison; le: string } | null>(null);
@@ -213,7 +216,10 @@ export function PrevuReelView({
         <dl className="galet-lg bg-surface border border-hairline p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {RESUME.filter((r) => typeof comp.resume?.[r.cle] === 'number').map((r) => (
             <div key={r.cle} className="flex flex-col">
-              <dt className="text-xs text-ink-soft">{r.libelle}</dt>
+              <dt className="text-xs text-ink-soft">
+                {/* Un plan sans les trois marges est ancien : son total est l'aliment mangé. */}
+                {r.cle === 'aliment_total_kg' && !comp.resume?.marges ? 'Aliment mangé prévu' : r.libelle}
+              </dt>
               <dd className="font-mono text-xl font-semibold text-ink tabular-nums">
                 {nombreFr(comp.resume?.[r.cle] as number)}
                 {r.unite && <span className="text-sm font-medium"> {r.unite}</span>}
@@ -221,6 +227,16 @@ export function PrevuReelView({
             </div>
           ))}
         </dl>
+      )}
+
+      {comp?.resume && <MargesPlan resume={comp.resume} />}
+      {bassinId && comp?.plan && statut === 'pret' && (
+        <AvertissementsPlan
+          bassin={bassinId}
+          planId={comp.plan.id}
+          apiConfig={apiConfig}
+          onOpenLimites={onOpenLimites}
+        />
       )}
 
       {comp && avecMesures.length === 0 && (
