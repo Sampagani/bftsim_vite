@@ -150,7 +150,7 @@ export function HistoriqueView({
             aria-label="Choisir le bassin"
             value={serverBassinId ?? ''}
             onChange={(e) => onSelectTank(e.target.value)}
-            className="min-h-[40px] rounded-full border border-hairline-strong bg-surface px-4 text-xs font-medium text-ink focus:border-biofloc focus:outline-none"
+            className="min-h-[44px] rounded-full border border-hairline-strong bg-surface px-4 text-xs font-medium text-ink focus:border-biofloc focus:outline-none"
           >
             {serverBassins.map((b) => (
               <option key={b.bassin} value={b.bassin}>
@@ -164,7 +164,7 @@ export function HistoriqueView({
           type="button"
           onClick={fetchJournal}
           disabled={loading || !serverBassinId}
-          className="min-h-[38px] rounded-full border border-hairline-strong bg-surface px-3.5 text-xs font-medium text-ink hover:bg-surface-muted inline-flex items-center gap-1.5 transition-colors"
+          className="min-h-[44px] rounded-full border border-hairline-strong bg-surface px-3.5 text-xs font-medium text-ink hover:bg-surface-muted inline-flex items-center gap-1.5 transition-colors"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Actualiser</span>
@@ -180,7 +180,7 @@ export function HistoriqueView({
               key={tf.key}
               type="button"
               onClick={() => setSelectedType(tf.key)}
-              className={`min-h-[36px] rounded-full px-4 py-1 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+              className={`min-h-[44px] rounded-full px-4 py-1 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
                 active
                   ? 'bg-ink text-canvas'
                   : 'border border-hairline-strong bg-surface text-ink hover:bg-surface-muted'
@@ -252,7 +252,7 @@ export function HistoriqueView({
                     )}
                   </div>
                   <span
-                    className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${
+                    className={`text-[12px] px-2 py-0.5 rounded-full font-medium ${
                       entry.source === 'serveur'
                         ? 'bg-biofloc/10 text-biofloc'
                         : entry.refus
@@ -338,7 +338,7 @@ export function HistoriqueView({
                   </div>
                 )}
 
-                <span className="text-[11px] text-ink-faint">par {entry.author}</span>
+                <span className="text-[12px] text-ink-faint">par {entry.author}</span>
               </div>
             </div>
           ))

@@ -52,7 +52,7 @@ export function JournalView({
           aria-label="Choisir le scénario du journal"
           value={result.config.id}
           onChange={(e) => onSelectResult(e.target.value)}
-          className="min-h-[40px] rounded-full border border-hairline-strong bg-surface px-4 text-xs font-medium text-ink focus:border-biofloc focus:outline-none self-start sm:self-auto"
+          className="min-h-[44px] rounded-full border border-hairline-strong bg-surface px-4 text-xs font-medium text-ink focus:border-biofloc focus:outline-none self-start sm:self-auto"
         >
           {allResults.map((r) => (
             <option key={r.config.id} value={r.config.id}>
@@ -79,7 +79,7 @@ export function JournalView({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilterCat(cat)}
-                  className={`min-h-[40px] pb-2 text-[13px] font-medium whitespace-nowrap shrink-0 border-b-2 -mb-px transition-colors ${
+                  className={`min-h-[44px] pb-2 text-[13px] font-medium whitespace-nowrap shrink-0 border-b-2 -mb-px transition-colors ${
                     active
                       ? 'border-biofloc text-ink font-semibold'
                       : 'border-transparent text-ink-soft hover:text-ink'
@@ -96,13 +96,13 @@ export function JournalView({
           type="button"
           aria-pressed={onlyAlerts}
           onClick={() => setOnlyAlerts((v) => !v)}
-          className={`self-start sm:self-auto min-h-[32px] mb-0 sm:mb-1.5 px-3 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
+          className={`self-start sm:self-auto min-h-[44px] mb-0 sm:mb-1.5 px-3 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
             onlyAlerts
               ? 'bg-warn-soft text-warn font-semibold'
               : 'bg-surface text-ink-soft hover:text-ink hover:bg-surface-muted'
           }`}
         >
-          <span aria-hidden="true" className="text-[10px] leading-none">
+          <span aria-hidden="true" className="text-[12px] leading-none">
             ▲
           </span>
           <span>{onlyAlerts ? 'Alertes actives' : 'Alertes uniquement'}</span>
@@ -129,7 +129,7 @@ export function JournalView({
                 setFilterCat('all');
                 setOnlyAlerts(false);
               }}
-              className="min-h-[40px] rounded-full border border-hairline-strong bg-canvas hover:bg-surface-muted px-4 text-xs font-semibold text-ink transition-colors"
+              className="min-h-[44px] rounded-full border border-hairline-strong bg-canvas hover:bg-surface-muted px-4 text-xs font-semibold text-ink transition-colors"
             >
               Afficher tout le cycle
             </button>
@@ -144,7 +144,7 @@ export function JournalView({
                 <span className="font-headline italic font-semibold text-xl text-ink tabular-nums">
                   Jour {entry.day}
                 </span>
-                <span className="font-mono text-[11px] text-ink-faint">
+                <span className="font-mono text-[12px] text-ink-faint">
                   {CATEGORY_LABELS[entry.category]}
                 </span>
               </div>

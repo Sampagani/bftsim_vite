@@ -68,7 +68,7 @@ export function TssCalculatorModal({ open, onClose, onSaveRecord }: TssCalculato
         {/* Header */}
         <div className="flex items-start justify-between gap-3 px-5 sm:px-6 pt-5 pb-4 border-b border-sable">
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-[11px] sm:text-xs text-texte-doux">Laboratoire pratique</p>
+            <p className="font-mono text-[12px] sm:text-xs text-texte-doux">Laboratoire pratique</p>
             <h2
               id="tss-modal-title"
               className="font-headline text-[clamp(1.15rem,4.5vw,1.5rem)] leading-tight font-semibold text-abysse mt-0.5 text-balance"
@@ -83,7 +83,7 @@ export function TssCalculatorModal({ open, onClose, onSaveRecord }: TssCalculato
             type="button"
             onClick={onClose}
             aria-label="Fermer le calculateur"
-            className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center rounded-full border border-galet-border bg-fond text-abysse hover:bg-sable transition-colors shrink-0"
+            className="min-w-[42px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-galet-border bg-fond text-abysse hover:bg-sable transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -94,7 +94,7 @@ export function TssCalculatorModal({ open, onClose, onSaveRecord }: TssCalculato
           {/* Formula Banner */}
           <div className="galet-md bg-abysse text-ecume px-4 sm:px-5 py-4 flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-floc">
+              <span className="font-mono text-[12px] text-floc">
                 Formule TSS
               </span>
               <p className="font-headline italic text-[clamp(1.1rem,4.2vw,1.5rem)] text-ecume mt-0.5 whitespace-nowrap">
@@ -102,7 +102,7 @@ export function TssCalculatorModal({ open, onClose, onSaveRecord }: TssCalculato
               </p>
             </div>
             <div className="sm:text-right">
-              <span className="font-mono text-[11px] text-ecume/75 block">Résultat</span>
+              <span className="font-mono text-[12px] text-ecume/75 block">Résultat</span>
               <span className="font-headline italic text-[clamp(1.35rem,5vw,1.875rem)] text-floc tabular-nums whitespace-nowrap">
                 {formatFrNumber(result.tssMgL)} <span className="font-mono text-sm not-italic">mg/L</span>
               </span>
@@ -167,7 +167,7 @@ export function TssCalculatorModal({ open, onClose, onSaveRecord }: TssCalculato
                   onChange={(e) => setVolumeL(Number(e.target.value))}
                   className="bft-slider"
                 />
-                <div className="flex justify-between font-mono text-[11px] text-texte-doux mt-1">
+                <div className="flex justify-between font-mono text-[12px] text-texte-doux mt-1">
                   <span>0,05 L (50 mL)</span>
                   <span>0,50 L (500 mL)</span>
                 </div>
@@ -215,7 +215,7 @@ export function TssCalculatorModal({ open, onClose, onSaveRecord }: TssCalculato
                   <line key={y} x1="36" y1={y} x2="54" y2={y} stroke="#0B2B2E" strokeWidth="1" opacity="0.45" />
                 ))}
               </svg>
-              <span className="font-mono text-[11px] text-texte-doux mt-1 text-center">
+              <span className="font-mono text-[12px] text-texte-doux mt-1 text-center">
                 Cône d’Imhoff
               </span>
             </div>

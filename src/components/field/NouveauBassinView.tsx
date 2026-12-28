@@ -978,7 +978,7 @@ export function NouveauBassinView({
                   type="button"
                   disabled={retryingPlan}
                   onClick={() => void handleRetryPlan()}
-                  className="min-h-[40px] rounded-full bg-accent hover:bg-accent-hover disabled:opacity-60 text-white px-5 text-xs font-semibold inline-flex items-center gap-2"
+                  className="min-h-[44px] rounded-full bg-accent hover:bg-accent-hover disabled:opacity-60 text-white px-5 text-xs font-semibold inline-flex items-center gap-2"
                 >
                   <RefreshCw
                     className={`w-3.5 h-3.5 ${retryingPlan ? 'animate-spin' : ''}`}
@@ -1026,7 +1026,7 @@ export function NouveauBassinView({
           </div>
 
           <div className="flex flex-col gap-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+            <h3 className="text-xs font-semibold text-ink-soft">
               Valeurs saisies
             </h3>
             <div className="rounded-2xl border border-hairline bg-canvas divide-y divide-hairline px-4">
@@ -1046,7 +1046,7 @@ export function NouveauBassinView({
 
           {defaultFieldsForSummary.length > 0 && (
             <div className="flex flex-col gap-2">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+              <h3 className="text-xs font-semibold text-ink-soft">
                 Valeurs laissées par défaut ({defaultFieldsForSummary.length})
               </h3>
               <div className="rounded-2xl border border-hairline bg-canvas divide-y divide-hairline px-4">
@@ -1105,7 +1105,7 @@ export function NouveauBassinView({
           <div className="galet-lg bg-surface surface-elevated p-5 sm:p-6 flex flex-col gap-5">
             {primaryGroups.map((grp) => (
               <fieldset key={grp.groupe} className="flex flex-col gap-3">
-                <legend className="text-xs font-semibold uppercase tracking-wide text-biofloc pb-1">
+                <legend className="text-xs font-semibold text-biofloc pb-1">
                   {grp.groupe}
                 </legend>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1142,7 +1142,7 @@ export function NouveauBassinView({
                 <div className="p-5 sm:p-6 pt-2 border-t border-hairline flex flex-col gap-5">
                   {advancedGroups.map((grp) => (
                     <fieldset key={grp.groupe} className="flex flex-col gap-3">
-                      <legend className="text-xs font-semibold uppercase tracking-wide text-ink-soft pb-1">
+                      <legend className="text-xs font-semibold text-ink-soft pb-1">
                         {grp.groupe}
                       </legend>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

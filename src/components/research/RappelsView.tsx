@@ -7,11 +7,13 @@ import {
   Waves,
 } from 'lucide-react';
 import { ASSETS } from '../../data/assets';
-import type { ReminderIconKey, RemindersState } from '../../data/research';
+import { DEFAULT_REMINDERS, type ReminderIconKey, type RemindersState } from '../../data/research';
 import { WavePageHeader } from '../WavePageHeader';
 
 interface RappelsViewProps {
   reminders: RemindersState;
+  /** Heures de repas du plan, une ligne par horaire différent (vide sans plan lu). */
+  heuresRepas: string[];
   onToggleItem: (id: string) => void;
   onToggleQuietNight: () => void;
   onBack?: () => void;
@@ -35,10 +37,17 @@ function renderReminderIcon(icon: ReminderIconKey) {
 
 export function RappelsView({
   reminders,
+  heuresRepas,
   onToggleItem,
   onToggleQuietNight,
   onBack,
 }: RappelsViewProps) {
+  // Les heures viennent du plan ou de la liste actuelle, jamais de la copie gardée sur le téléphone.
+  const horaire = (id: string, garde: string) => {
+    const defaut = DEFAULT_REMINDERS.items.find((i) => i.id === id)?.schedule ?? garde;
+    if (id !== 'rem-repas' || heuresRepas.length === 0) return defaut;
+    return heuresRepas.length === 1 ? heuresRepas[0] : 'Selon le bassin : voir « Ma journée »';
+  };
   const activeCount = reminders.items.filter((i) => i.enabled).length;
 
   return (
@@ -57,10 +66,10 @@ export function RappelsView({
       {/* Quels rappels */}
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between px-1">
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
+          <span className="font-mono text-[12px] text-ink-faint">
             Quels rappels
           </span>
-          <span className="font-mono text-[11px] text-ink-soft tabular-nums">
+          <span className="font-mono text-[12px] text-ink-soft tabular-nums">
             {activeCount}/{reminders.items.length} actifs
           </span>
         </div>
@@ -79,8 +88,8 @@ export function RappelsView({
                   <span className="font-medium text-[15px] text-ink truncate">
                     {item.title}
                   </span>
-                  <span className="font-mono text-[11px] text-ink-faint tabular-nums">
-                    {item.schedule}
+                  <span className="font-mono text-[12px] text-ink-faint tabular-nums">
+                    {horaire(item.id, item.schedule)}
                   </span>
                 </div>
               </div>
@@ -97,7 +106,7 @@ export function RappelsView({
 
       {/* Nuit silencieuse */}
       <section className="flex flex-col gap-2">
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint px-1">
+        <span className="font-mono text-[12px] text-ink-faint px-1">
           Nuit silencieuse
         </span>
 
@@ -110,8 +119,8 @@ export function RappelsView({
               <span className="font-medium text-[15px] text-ink">
                 Pas de rappel la nuit
               </span>
-              <span className="font-mono text-[11px] text-ink-faint tabular-nums">
-                {reminders.quietNightRange}
+              <span className="font-mono text-[12px] text-ink-faint tabular-nums">
+                {DEFAULT_REMINDERS.quietNightRange}
               </span>
             </div>
           </div>
@@ -143,7 +152,7 @@ function ToggleSwitch({
       aria-checked={checked}
       aria-label={label}
       onClick={onToggle}
-      className={`w-12 h-7 rounded-full p-1 flex items-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-biofloc focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+      className={`relative before:absolute before:-inset-2 before:content-[''] w-12 h-7 rounded-full p-1 flex items-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-biofloc focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
         checked ? 'bg-biofloc justify-end' : 'bg-surface-high justify-start'
       }`}
     >

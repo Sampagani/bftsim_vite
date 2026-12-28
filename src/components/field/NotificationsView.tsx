@@ -80,7 +80,7 @@ export function NotificationsView({
                   <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <div className="flex flex-col min-w-0">
                     <span className="font-semibold text-[15px] leading-snug break-words">
-                      <span className="font-mono text-[10px] uppercase tracking-wide opacity-85 mr-2">
+                      <span className="block text-xs font-medium opacity-90">
                         {levelLabel}
                       </span>
                       {item.title}

@@ -82,13 +82,13 @@ export function ResearchProjectsView({
             <button
               type="button"
               onClick={() => setShowNew(false)}
-              className="min-h-[40px] px-4 rounded-full bg-canvas text-sm font-medium text-ink hover:bg-surface-muted"
+              className="min-h-[44px] px-4 rounded-full bg-canvas text-sm font-medium text-ink hover:bg-surface-muted"
             >
               Annuler
             </button>
             <button
               type="submit"
-              className="min-h-[40px] px-5 rounded-full bg-accent hover:bg-accent-hover text-white text-sm font-semibold"
+              className="min-h-[44px] px-5 rounded-full bg-accent hover:bg-accent-hover text-white text-sm font-semibold"
             >
               Créer le projet
             </button>

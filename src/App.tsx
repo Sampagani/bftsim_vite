@@ -28,6 +28,7 @@ import {
   INITIAL_STORAGE_STATE,
   loadState,
   saveState,
+  virgules,
   type AuthMode,
   type BftStorageState,
   type TssCalculationRecord,
@@ -1068,7 +1069,7 @@ export default function App() {
       ...b.journee.alertes.map((texte, i) => ({
         id: `${b.bassin}-alerte-${i}`,
         bassin: b.bassin,
-        title: texte,
+        title: virgules(texte),
         meta: b.nom,
         level: 'urgence' as const,
         icon: 'warning' as const,
@@ -1077,7 +1078,7 @@ export default function App() {
       ...(b.journee.alertes.length === 0 ? b.journee.actions_alerte : []).map((texte, i) => ({
         id: `${b.bassin}-action-${i}`,
         bassin: b.bassin,
-        title: texte,
+        title: virgules(texte),
         meta: b.nom,
         level: 'vigilance' as const,
         icon: 'warning' as const,
@@ -1105,6 +1106,13 @@ export default function App() {
       })),
   ];
   const unreadNotificationsCount = notifications.filter((n) => n.level !== 'stable').length;
+  const heuresRepas = [
+    ...new Set(
+      (offlineCache?.journeeFerme?.bassins ?? [])
+        .map((b) => (b.journee.consignes?.heures_repas ?? []).join(' · '))
+        .filter(Boolean)
+    ),
+  ];
   const choisirBassin = (id: string) => setFieldState((prev) => ({ ...prev, activeTank: id }));
 
   const pendingSyncCount = apiConfig.accessCode
@@ -1255,7 +1263,7 @@ export default function App() {
                 role="tab"
                 aria-selected={toolsSubTab === 'rapides'}
                 onClick={() => setToolsSubTab('rapides')}
-                className={`relative min-h-[42px] pb-2.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 border-b-2 -mb-px ${
+                className={`relative min-h-[44px] pb-2.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 border-b-2 -mb-px ${
                   toolsSubTab === 'rapides'
                     ? 'border-biofloc text-ink font-semibold'
                     : 'border-transparent text-ink-soft hover:text-ink'
@@ -1268,7 +1276,7 @@ export default function App() {
                 role="tab"
                 aria-selected={toolsSubTab === 'calculs'}
                 onClick={() => setToolsSubTab('calculs')}
-                className={`relative min-h-[42px] pb-2.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 border-b-2 -mb-px ${
+                className={`relative min-h-[44px] pb-2.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 border-b-2 -mb-px ${
                   toolsSubTab === 'calculs'
                     ? 'border-biofloc text-ink font-semibold'
                     : 'border-transparent text-ink-soft hover:text-ink'
@@ -1333,6 +1341,7 @@ export default function App() {
         {section === 'rappels' && (
           <RappelsView
             reminders={reminders}
+            heuresRepas={heuresRepas}
             onToggleItem={(id) =>
               setReminders((prev) => ({
                 ...prev,

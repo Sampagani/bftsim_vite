@@ -60,7 +60,7 @@ export function ResearchDataView({
       <div className="flex items-center justify-between gap-3 border-b border-hairline-strong pb-2.5">
         <label
           htmlFor="projet-select"
-          className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint shrink-0"
+          className="font-mono text-[12px] text-ink-faint shrink-0"
         >
           Projet
         </label>
@@ -92,19 +92,19 @@ export function ResearchDataView({
           <span className="font-mono font-medium text-2xl text-ink tabular-nums block">
             {formatFrNumber(project.farmsCount)}
           </span>
-          <span className="text-[11px] text-ink-faint">fermes</span>
+          <span className="text-[12px] text-ink-faint">fermes</span>
         </div>
         <div className="galet-md bg-surface border border-hairline surface-elevated p-3.5">
           <span className="font-mono font-medium text-2xl text-ink tabular-nums block">
             {formatFrNumber(project.tanksCount)}
           </span>
-          <span className="text-[11px] text-ink-faint">bassins</span>
+          <span className="text-[12px] text-ink-faint">bassins</span>
         </div>
         <div className="galet-md bg-surface border border-hairline surface-elevated p-3.5">
           <span className="font-mono font-medium text-2xl text-ink tabular-nums block">
             {formatFrNumber(project.measurementsCount)}
           </span>
-          <span className="text-[11px] text-ink-faint">mesures</span>
+          <span className="text-[12px] text-ink-faint">mesures</span>
         </div>
       </section>
 
@@ -121,7 +121,7 @@ export function ResearchDataView({
               key={key}
               type="button"
               onClick={() => setMetric(key)}
-              className={`min-h-[38px] rounded-full px-4 py-1 text-sm font-medium transition-colors whitespace-nowrap ${
+              className={`min-h-[44px] rounded-full px-4 py-1 text-sm font-medium transition-colors whitespace-nowrap ${
                 active
                   ? 'bg-ink text-canvas'
                   : 'border border-hairline-strong bg-surface text-ink hover:bg-surface-muted'
@@ -180,7 +180,7 @@ export function ResearchDataView({
                     },
                   ]}
                 />
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-faint tabular-nums">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[12px] text-ink-faint tabular-nums">
                   <span>
                     {min !== null && max !== null
                       ? `Min : ${formatFrNumber(min, meta.decimals)} · Max : ${formatFrNumber(max, meta.decimals)} ${meta.unit}`
@@ -196,7 +196,7 @@ export function ResearchDataView({
             );
           });
         })()}
-        <p className="font-mono text-[11px] text-ink-faint px-1">
+        <p className="font-mono text-[12px] text-ink-faint px-1">
           Source : Données anonymisées · {project.title} · Dernière synchro : aujourd’hui
         </p>
       </div>

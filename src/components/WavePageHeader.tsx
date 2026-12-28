@@ -24,7 +24,7 @@ export function WavePageHeader({ title, subtitle, imageSrc, onBack, rightSlot }:
           alt=""
           className="w-full h-full object-cover object-center border-0 outline-none block"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B2B2E]/65 via-[#0B2B2E]/45 to-[#0B2B2E]/75" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B2B2E]/75 via-[#0B2B2E]/65 to-[#0B2B2E]/80" />
       </div>
 
       <div className="relative z-10 px-6 sm:px-8 pt-9 sm:pt-11 pb-14 sm:pb-16 flex items-center justify-between gap-4">
@@ -46,7 +46,7 @@ export function WavePageHeader({ title, subtitle, imageSrc, onBack, rightSlot }:
             {title}
           </h1>
           {subtitle && (
-            <p className="text-[clamp(0.75rem,2.6vw,0.875rem)] text-[#FBF8F0]/85 mt-0.5 leading-snug">
+            <p className="text-sm sm:text-base font-medium text-[#FBF8F0] mt-1 leading-snug">
               {subtitle}
             </p>
           )}

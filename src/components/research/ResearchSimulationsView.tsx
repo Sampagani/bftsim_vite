@@ -84,11 +84,11 @@ export function ResearchSimulationsView({
                   <h2 className="font-headline font-semibold text-lg text-ink truncate">
                     {sim.title}
                   </h2>
-                  <span className="font-mono text-[11px] text-ink-faint tabular-nums">
+                  <span className="font-mono text-[12px] text-ink-faint tabular-nums">
                     {sim.timestamp} · {sim.progressPct} %
                   </span>
                 </div>
-                <span className="rounded-full bg-biofloc-soft text-biofloc px-3 py-1 text-[11px] font-semibold shrink-0">
+                <span className="rounded-full bg-biofloc-soft text-biofloc px-3 py-1 text-[12px] font-semibold shrink-0">
                   Calcul
                 </span>
               </div>
@@ -108,13 +108,13 @@ export function ResearchSimulationsView({
                 <h2 className="font-headline font-semibold text-lg text-ink truncate">
                   {sim.title}
                 </h2>
-                <span className="font-mono text-[11px] text-ink-faint tabular-nums">
+                <span className="font-mono text-[12px] text-ink-faint tabular-nums">
                   {sim.timestamp}
                   {sim.harvestKg !== undefined && ` · récolte ${formatFrNumber(sim.harvestKg)} kg`}
                   {sim.fcr !== undefined && ` · FCR ${formatFrNumber(sim.fcr, 2)}`}
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-biofloc-soft text-biofloc px-3 py-1 text-[11px] font-semibold shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 rounded-full bg-biofloc-soft text-biofloc px-3 py-1 text-[12px] font-semibold shrink-0 whitespace-nowrap">
                 <Check className="w-3 h-3" aria-hidden="true" />
                 <span>Prête</span>
               </span>
@@ -179,7 +179,7 @@ export function ResearchSimulationsView({
                 <article key={ref.id} className="py-3.5 first:pt-0 last:pb-0">
                   <p className="text-sm font-semibold text-ink">{ref.title}</p>
                   <p className="text-xs text-ink-soft mt-0.5">{ref.authors}</p>
-                  <p className="font-mono text-[11px] text-ink-faint mt-1">{ref.journal}</p>
+                  <p className="font-mono text-[12px] text-ink-faint mt-1">{ref.journal}</p>
                 </article>
               ))}
             </div>

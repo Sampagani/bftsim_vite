@@ -699,7 +699,7 @@ export function Courbe({
                     />
                   </svg>
                   {code && (
-                    <span className="font-mono text-[10px] font-semibold text-ink">
+                    <span className="font-mono text-[12px] font-semibold text-ink">
                       {code}
                     </span>
                   )}
@@ -765,7 +765,7 @@ export function Courbe({
                     x={padL - 8}
                     y={y + 3.5}
                     textAnchor="end"
-                    className="font-mono text-[10px]"
+                    className="font-mono text-[12px]"
                     fill="var(--bft-ink-faint)"
                   >
                     {formatFrNumber(val, effectiveYDecimals)}
@@ -780,7 +780,7 @@ export function Courbe({
                 x={padL - 8}
                 y={12}
                 textAnchor="end"
-                className="font-mono text-[10px] font-medium"
+                className="font-mono text-[12px] font-medium"
                 fill="var(--bft-ink-soft)"
               >
                 {yUnit}
@@ -808,7 +808,7 @@ export function Courbe({
                 textAnchor={
                   i === 0 ? 'start' : i === xTicks.length - 1 ? 'end' : 'middle'
                 }
-                className="font-mono text-[10px]"
+                className="font-mono text-[12px]"
                 fill="var(--bft-ink-faint)"
               >
                 {xUnit}
@@ -836,7 +836,7 @@ export function Courbe({
                     x={alignRight ? Math.max(padL, ax - 5) : Math.min(measuredWidth - padR, ax + 5)}
                     y={Math.max(11, padT - 7 - lane * 14)}
                     textAnchor={alignRight ? 'end' : 'start'}
-                    className="font-mono text-[10px]"
+                    className="font-mono text-[12px]"
                     fill={color}
                   >
                     {ann.label}
@@ -865,7 +865,7 @@ export function Courbe({
                       : mapY(threshold.value) + 12
                   }
                   textAnchor="end"
-                  className="font-mono text-[10px] font-medium"
+                  className="font-mono text-[12px] font-medium"
                   fill={threshold.color}
                 >
                   {threshold.label}
@@ -1057,7 +1057,7 @@ export function Courbe({
                     style={{ backgroundColor: s.color }}
                     aria-hidden="true"
                   />
-                  {code && <span className="text-[10px] font-semibold text-ink-soft">{code}</span>}
+                  {code && <span className="text-[12px] font-semibold text-ink-soft">{code}</span>}
                   <span>
                     {pt && pt.y !== null
                       ? `${formatFrNumber(pt.y, s.decimals ?? effectiveYDecimals)}${s.unit ? ` ${s.unit}` : ''}`
@@ -1078,7 +1078,7 @@ export function Courbe({
               {summary}
             </p>
           )}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-faint">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-faint">
             <span className="font-mono">
               Source : {source} · {updatedAt}
               {useCanvas ? ' · Rendu Canvas (>10 000 pts)' : ''}
@@ -1087,7 +1087,7 @@ export function Courbe({
               <button
                 type="button"
                 onClick={() => setTableOpen((o) => !o)}
-                className="inline-flex items-center gap-1 font-medium text-biofloc hover:underline whitespace-nowrap"
+                className="min-h-[44px] inline-flex items-center gap-1 text-sm font-medium text-biofloc hover:underline whitespace-nowrap"
               >
                 <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{tableOpen ? 'Masquer le tableau' : 'Données en tableau'}</span>
@@ -1137,7 +1137,7 @@ export function Courbe({
                 </tbody>
               </table>
               {allXValues.length > TABLE_MAX_ROWS && (
-                <p className="font-mono text-[11px] text-ink-faint pt-2">
+                <p className="font-mono text-[12px] text-ink-faint pt-2">
                   Affichage limité aux {TABLE_MAX_ROWS} premières lignes sur {formatFrNumber(allXValues.length)}.
                 </p>
               )}
@@ -1256,7 +1256,7 @@ export function BarresHorizontales({
               </div>
             );
           })}
-          <div className="flex justify-between font-mono text-[10px] text-ink-faint pt-1 border-t border-hairline/60">
+          <div className="flex justify-between font-mono text-[12px] text-ink-faint pt-1 border-t border-hairline/60">
             {hasNegatives ? (
               <>
                 <span>−{formatFrNumber(safeMax, safeMax < 10 ? 1 : 0)}</span>
@@ -1273,7 +1273,7 @@ export function BarresHorizontales({
         </div>
       )}
 
-      <p className="font-mono text-[11px] text-ink-faint">
+      <p className="font-mono text-[12px] text-ink-faint">
         Source : {source} · {updatedAt}
       </p>
     </figure>

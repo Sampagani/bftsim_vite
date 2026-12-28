@@ -11,7 +11,7 @@ import {
   Moon,
   PlusCircle,
   Settings,
-  Sparkles,
+  Images,
   Sun,
   User,
   X,
@@ -153,7 +153,7 @@ export function DashboardShell({
 
           {/* Terrain & Bassins Nav Group */}
           <div className="flex flex-col gap-1 pt-4 border-t border-hairline">
-            <span className="px-3 pb-1 text-[11px] font-medium text-ink-faint">
+            <span className="px-3 pb-1 text-[12px] font-medium text-ink-faint">
               Terrain &amp; Bassins
             </span>
             <nav className="flex flex-col gap-1" aria-label="Navigation terrain et bassins">
@@ -186,8 +186,8 @@ export function DashboardShell({
 
           {/* Researcher & Reminders Nav Group */}
           <div className="flex flex-col gap-1 pt-4 border-t border-hairline">
-            <span className="px-3 pb-1 text-[11px] font-medium text-ink-faint">
-              Rappels
+            <span className="px-3 pb-1 text-[12px] font-medium text-ink-faint">
+              Aide et rappels
             </span>
             <nav className="flex flex-col gap-1" aria-label="Navigation rappels">
               {SECONDARY_NAV.map((item) => {
@@ -219,7 +219,7 @@ export function DashboardShell({
 
           {/* Account Nav Group */}
           <div className="flex flex-col gap-1 pt-4 border-t border-hairline">
-            <span className="px-3 pb-1 text-[11px] font-medium text-ink-faint">Compte</span>
+            <span className="px-3 pb-1 text-[12px] font-medium text-ink-faint">Compte</span>
             <nav className="flex flex-col gap-1" aria-label="Navigation compte">
               {ACCOUNT_NAV.map((item) => {
                 const Icon = item.icon;
@@ -243,7 +243,7 @@ export function DashboardShell({
                       <span className="truncate">{item.label}</span>
                     </span>
                     {item.id === 'notifications' && unreadNotificationsCount > 0 && (
-                      <span className="min-w-5 h-5 rounded-full bg-accent text-white font-mono text-[10px] font-semibold flex items-center justify-center px-1 tabular-nums">
+                      <span className="min-w-5 h-5 rounded-full bg-accent text-white font-mono text-[12px] font-semibold flex items-center justify-center px-1 tabular-nums">
                         {unreadNotificationsCount}
                       </span>
                     )}
@@ -271,7 +271,7 @@ export function DashboardShell({
             onClick={onOpenOnboarding}
             className="w-full min-h-[40px] px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs font-medium text-ink-soft hover:bg-surface-muted hover:text-ink transition-colors whitespace-nowrap"
           >
-            <Sparkles className="w-4 h-4 shrink-0" />
+            <Images className="w-4 h-4 shrink-0" />
             <span>Écrans d’accueil (4)</span>
           </button>
         </div>
@@ -285,7 +285,7 @@ export function DashboardShell({
             <button
               type="button"
               onClick={() => onChangeSection('journee')}
-              className="lg:hidden font-display italic font-semibold text-xl leading-none whitespace-nowrap shrink-0"
+              className="lg:hidden min-h-[44px] font-display italic font-semibold text-xl leading-none whitespace-nowrap shrink-0"
             >
               <span className="text-ink">BFT</span>
               <span className="text-etang">Sim</span>
@@ -304,7 +304,7 @@ export function DashboardShell({
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Passer au thème clair' : 'Passer au thème sombre'}
-              className="lg:hidden min-w-[38px] min-h-[38px] inline-flex items-center justify-center rounded-full border border-hairline bg-surface text-ink-soft hover:text-ink"
+              className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-hairline bg-surface text-ink-soft hover:text-ink"
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -341,7 +341,7 @@ export function DashboardShell({
                 }`}
               >
                 <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
-                <span className="text-[10px] leading-none whitespace-nowrap">{item.label}</span>
+                <span className="text-[12px] leading-none whitespace-nowrap">{item.label}</span>
               </button>
             );
           })}
@@ -351,7 +351,7 @@ export function DashboardShell({
             className="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-ink-soft"
           >
             <Menu className="w-[18px] h-[18px]" aria-hidden="true" />
-            <span className="text-[10px] leading-none whitespace-nowrap">Menu</span>
+            <span className="text-[12px] leading-none whitespace-nowrap">Menu</span>
           </button>
         </div>
       </nav>
@@ -375,7 +375,7 @@ export function DashboardShell({
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Fermer le menu"
-                className="w-9 h-9 rounded-full bg-canvas hover:bg-surface-muted flex items-center justify-center"
+                className="w-11 h-11 rounded-full bg-canvas hover:bg-surface-muted flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -410,7 +410,7 @@ export function DashboardShell({
               }}
               className="mt-1 min-h-[44px] w-full rounded-full border border-hairline-strong bg-canvas text-xs font-medium text-ink flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Images className="w-3.5 h-3.5" />
               <span>Revoir les 4 écrans d’accueil</span>
             </button>
           </div>

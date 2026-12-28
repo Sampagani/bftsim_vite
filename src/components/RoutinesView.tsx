@@ -1,3 +1,4 @@
+import { virgules } from '../data/biofloc';
 import { useState, useMemo } from 'react';
 import {
   AlertTriangle,
@@ -225,13 +226,13 @@ export function RoutinesView({
           </h1>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap self-start sm:self-auto">
+        <div className="flex items-center gap-2 w-full sm:w-auto sm:self-auto">
           {serverBassins.length > 1 && onSelectTank && (
             <select
               aria-label="Choisir le bassin du serveur"
               value={activeServerBassin?.bassin ?? ''}
               onChange={(e) => onSelectTank(e.target.value)}
-              className="min-h-[44px] rounded-full border border-hairline-strong bg-surface px-4 text-xs font-medium text-ink focus:border-biofloc focus:outline-none"
+              className="flex-1 sm:flex-none min-w-0 min-h-[44px] rounded-full border border-hairline-strong bg-surface px-3 sm:px-4 text-xs font-medium text-ink focus:border-biofloc focus:outline-none"
             >
               <option value="" disabled>
                 Sélectionnez un bassin
@@ -251,7 +252,7 @@ export function RoutinesView({
               setShowAddForm((v) => !v);
             }}
             disabled={!activeServerBassin}
-            className="disabled:opacity-50 min-h-[44px] inline-flex items-center gap-2 rounded-full bg-accent hover:bg-accent-hover text-white px-5 py-2 text-sm font-semibold transition-colors whitespace-nowrap"
+            className="disabled:opacity-50 min-h-[44px] inline-flex items-center gap-2 rounded-full bg-accent hover:bg-accent-hover text-white px-4 sm:px-5 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Nouveau relevé</span>
@@ -289,7 +290,7 @@ export function RoutinesView({
             {journee.alertes.length > 0 && (
               <ul className="flex flex-col gap-1 text-sm font-semibold text-danger">
                 {journee.alertes.map((alerte) => (
-                  <li key={alerte}>{alerte}</li>
+                  <li key={alerte}>{virgules(alerte)}</li>
                 ))}
               </ul>
             )}
@@ -298,7 +299,7 @@ export function RoutinesView({
                 <strong className="font-semibold">À faire</strong>
                 <ul className="mt-1 list-disc pl-5 flex flex-col gap-1">
                   {journee.actions_alerte.map((action) => (
-                    <li key={action}>{action}</li>
+                    <li key={action}>{virgules(action)}</li>
                   ))}
                 </ul>
               </div>
@@ -357,7 +358,7 @@ export function RoutinesView({
             <button
               type="button"
               onClick={() => setShowAllFields((v) => !v)}
-              className="text-xs font-semibold text-biofloc hover:underline inline-flex items-center gap-1"
+              className="min-h-[44px] text-left text-xs font-semibold text-biofloc hover:underline inline-flex items-center gap-1"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>{showAllFields ? 'Masquer les mesures additionnelles' : '+ Autres mesures (NO₃⁻, alcalinité, MES, sel...)'}</span>
@@ -402,14 +403,14 @@ export function RoutinesView({
                 setFormError(null);
                 setShowAddForm(false);
               }}
-              className="min-h-[40px] rounded-full border border-hairline-strong px-4 py-1.5 text-sm font-medium text-ink hover:bg-surface-muted"
+              className="min-h-[44px] rounded-full border border-hairline-strong px-4 py-1.5 text-sm font-medium text-ink hover:bg-surface-muted"
             >
               Annuler
             </button>
             <button
               type="submit"
               disabled={!activeServerBassin}
-              className="min-h-[40px] rounded-full bg-ink hover:opacity-90 disabled:opacity-50 px-5 py-1.5 text-sm font-semibold text-canvas"
+              className="min-h-[44px] rounded-full bg-ink hover:opacity-90 disabled:opacity-50 px-5 py-1.5 text-sm font-semibold text-canvas"
             >
               Enregistrer
             </button>
@@ -482,7 +483,7 @@ export function RoutinesView({
                       <button
                         type="button"
                         onClick={() => onActionMessage(msg.id, 'lu')}
-                        className="min-h-[36px] rounded-full border border-hairline-strong bg-canvas px-3.5 text-xs font-semibold text-ink hover:bg-surface-muted transition-colors"
+                        className="min-h-[44px] rounded-full border border-hairline-strong bg-canvas px-3.5 text-xs font-semibold text-ink hover:bg-surface-muted transition-colors"
                       >
                         <Eye className="w-3.5 h-3.5 inline mr-1" />
                         Marquer comme lu
@@ -493,7 +494,7 @@ export function RoutinesView({
                       <button
                         type="button"
                         onClick={() => onActionMessage(msg.id, 'fait')}
-                        className="min-h-[36px] rounded-full border border-biofloc/40 bg-biofloc-soft text-ink px-3.5 text-xs font-semibold hover:opacity-95 transition-opacity"
+                        className="min-h-[44px] rounded-full border border-biofloc/40 bg-biofloc-soft text-ink px-3.5 text-xs font-semibold hover:opacity-95 transition-opacity"
                       >
                         <Check className="w-3.5 h-3.5 inline mr-1 text-biofloc" />
                         Marquer comme fait
@@ -503,7 +504,7 @@ export function RoutinesView({
                     <button
                       type="button"
                       onClick={() => setReplyOpenId(isReplying ? null : msg.id)}
-                      className="min-h-[36px] rounded-full border border-hairline-strong bg-canvas px-3.5 text-xs font-semibold text-ink hover:bg-surface-muted transition-colors"
+                      className="min-h-[44px] rounded-full border border-hairline-strong bg-canvas px-3.5 text-xs font-semibold text-ink hover:bg-surface-muted transition-colors"
                     >
                       <MessageSquare className="w-3.5 h-3.5 inline mr-1" />
                       {isReplying ? 'Fermer' : 'Répondre'}
@@ -519,12 +520,12 @@ export function RoutinesView({
                           setReplyText((prev) => ({ ...prev, [msg.id]: e.target.value }))
                         }
                         placeholder="Votre réponse au conseiller..."
-                        className="flex-1 min-h-[40px] rounded-xl border border-hairline bg-canvas text-ink px-3 text-sm focus:border-biofloc focus:outline-none"
+                        className="flex-1 min-h-[44px] rounded-xl border border-hairline bg-canvas text-ink px-3 text-sm focus:border-biofloc focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => handleSendReply(msg.id)}
-                        className="min-h-[40px] rounded-xl bg-ink text-canvas px-4 text-xs font-semibold inline-flex items-center gap-1.5"
+                        className="min-h-[44px] rounded-xl bg-ink text-canvas px-4 text-xs font-semibold inline-flex items-center gap-1.5"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>Envoyer</span>
@@ -559,7 +560,8 @@ export function RoutinesView({
                   key={p}
                   type="button"
                   onClick={() => setPeriodFilter(p)}
-                  className={`px-3 py-1 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
+                  aria-pressed={periodFilter === p}
+                  className={`shadow-none! min-h-[44px] px-2.5 sm:px-3.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
                     periodFilter === p
                       ? 'bg-ink text-canvas'
                       : 'text-ink-soft hover:text-ink'
@@ -585,7 +587,7 @@ export function RoutinesView({
                     key={task.id}
                     type="button"
                     onClick={() => handleTaskClick(task.id)}
-                    className="w-full text-left flex items-start gap-3.5 py-3.5 min-h-[56px] hover:bg-surface-muted/50 -mx-2 px-2 rounded-xl transition-colors"
+                    className="shadow-none! w-[calc(100%+1rem)] text-left flex items-start gap-3.5 py-3.5 min-h-[56px] hover:bg-surface-muted/50 -mx-2 px-2 transition-colors"
                   >
                     <span
                       className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
@@ -618,7 +620,7 @@ export function RoutinesView({
                           </span>
                         )}
                         {task.pourquoi && (
-                          <p className="text-xs text-ink-soft leading-relaxed">
+                          <p className="text-sm text-ink-soft leading-relaxed">
                             {task.pourquoi}
                           </p>
                         )}
@@ -637,7 +639,7 @@ export function RoutinesView({
             <h2 className="font-headline font-semibold text-lg text-ink">
               Qualité de l’eau enregistrée
             </h2>
-            <span className="font-mono text-xs text-ink-faint">
+            <span className="font-mono text-xs text-ink-faint shrink-0">
               {activeServerBassin?.nom}
             </span>
           </div>
@@ -655,7 +657,7 @@ export function RoutinesView({
               <button
                 type="button"
                 onClick={() => setShowAddForm(true)}
-                className="mt-2 min-h-[36px] rounded-full bg-ink text-canvas px-4 text-xs font-semibold"
+                className="mt-2 min-h-[44px] rounded-full bg-ink text-canvas px-4 text-xs font-semibold"
               >
                 Saisir une première mesure
               </button>
@@ -713,8 +715,8 @@ function MesureInputField({
   onChange: (val: string) => void;
 }) {
   return (
-    <label className="flex flex-col gap-1">
-      <span className="text-xs font-medium text-ink-soft truncate" title={spec.aide || spec.libelle}>
+    <label className="flex flex-col justify-end gap-1">
+      <span className="text-xs font-medium text-ink-soft leading-snug break-words" title={spec.aide || spec.libelle}>
         {spec.libelle} {spec.unite ? `(${spec.unite})` : ''}
       </span>
       <input
@@ -723,7 +725,7 @@ function MesureInputField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={typeof spec.mini === 'number' && typeof spec.maxi === 'number' ? `${spec.mini} - ${spec.maxi}` : ''}
-        className="w-full min-h-[42px] rounded-xl border border-hairline bg-canvas text-ink px-3 py-1.5 font-mono text-sm tabular-nums focus:border-biofloc focus:outline-none focus:ring-2 focus:ring-biofloc/20"
+        className="w-full min-h-[44px] rounded-xl border border-hairline bg-canvas text-ink px-3 py-1.5 font-mono text-sm tabular-nums focus:border-biofloc focus:outline-none focus:ring-2 focus:ring-biofloc/20"
       />
     </label>
   );

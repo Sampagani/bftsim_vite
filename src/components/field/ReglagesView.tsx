@@ -72,7 +72,7 @@ function Toggle({
       aria-checked={checked}
       aria-label={label}
       onClick={onToggle}
-      className={`w-12 h-7 rounded-full p-1 flex items-center transition-colors shrink-0 ${
+      className={`relative before:absolute before:-inset-2 before:content-[''] w-12 h-7 rounded-full p-1 flex items-center transition-colors shrink-0 ${
         checked ? 'bg-biofloc justify-end' : 'bg-surface-high justify-start'
       }`}
     >
@@ -277,7 +277,7 @@ function QueueItemReviewEditor({
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {mesureFields.map(([key, val], idx) => (
               <div key={key} className="flex flex-col gap-1">
-                <div className="flex items-center justify-between text-[11px] text-ink-soft">
+                <div className="flex items-center justify-between text-[12px] text-ink-soft">
                   <span className="font-mono font-semibold">{key}</span>
                   {val !== '' && (
                     <button
@@ -304,7 +304,7 @@ function QueueItemReviewEditor({
                       prev.map((row, i) => (i === idx ? [row[0], nextVal] : row))
                     );
                   }}
-                  className="min-h-[34px] rounded-lg border border-hairline bg-surface px-2.5 font-mono text-xs text-ink"
+                  className="min-h-[44px] rounded-lg border border-hairline bg-surface px-2.5 font-mono text-xs text-ink"
                 />
               </div>
             ))}
@@ -314,7 +314,7 @@ function QueueItemReviewEditor({
             value={remarque}
             onChange={(e) => setRemarque(e.target.value)}
             placeholder="Remarque (facultative)"
-            className="min-h-[34px] rounded-lg border border-hairline bg-surface px-2.5 text-xs text-ink"
+            className="min-h-[44px] rounded-lg border border-hairline bg-surface px-2.5 text-xs text-ink"
           />
         </>
       )}
@@ -322,7 +322,7 @@ function QueueItemReviewEditor({
       {item.type === 'bilan' && (
         <>
           <div className="flex items-center gap-2">
-            <label className="text-[11px] font-medium text-ink-soft shrink-0">
+            <label className="text-[12px] font-medium text-ink-soft shrink-0">
               Morts :
             </label>
             <input
@@ -331,13 +331,13 @@ function QueueItemReviewEditor({
               value={mortsInput}
               placeholder="Vide"
               onChange={(e) => setMortsInput(e.target.value)}
-              className="min-h-[34px] w-24 rounded-lg border border-hairline bg-surface px-2.5 font-mono text-xs text-ink"
+              className="min-h-[44px] w-24 rounded-lg border border-hairline bg-surface px-2.5 font-mono text-xs text-ink"
             />
             {mortsInput !== '' && (
               <button
                 type="button"
                 onClick={() => setMortsInput('')}
-                className="text-[11px] text-ink-faint hover:text-danger underline"
+                className="text-[12px] text-ink-faint hover:text-danger underline"
               >
                 Vider
               </button>
@@ -356,7 +356,7 @@ function QueueItemReviewEditor({
       {item.type === 'tache' && (
         <div className="flex flex-col gap-2">
           {rawOrigTacheId && !isAllowedTaskId(rawOrigTacheId) && (
-            <p className="text-[11px] text-warn leading-snug">
+            <p className="text-[12px] text-warn leading-snug">
               Ancienne tâche «{'\u00A0'}
               <span className="font-mono">{rawOrigTacheId}</span>
               {'\u00A0'}» non reconnue : choisissez une vraie tâche du jour ci-dessous ou cliquez sur «{'\u00A0'}Abandonner{'\u00A0'}».
@@ -366,7 +366,7 @@ function QueueItemReviewEditor({
             <select
               value={tacheId}
               onChange={(e) => setTacheId(e.target.value)}
-              className="min-h-[34px] flex-1 min-w-[160px] rounded-lg border border-hairline bg-surface px-2 text-xs text-ink"
+              className="min-h-[44px] flex-1 min-w-[160px] rounded-lg border border-hairline bg-surface px-2 text-xs text-ink"
             >
               <option value="">Choisir une tâche du jour…</option>
               {rawOrigTacheId &&
@@ -401,7 +401,7 @@ function QueueItemReviewEditor({
             <select
               value={tacheEtat}
               onChange={(e) => setTacheEtat(e.target.value)}
-              className="min-h-[34px] rounded-lg border border-hairline bg-surface px-2 text-xs text-ink"
+              className="min-h-[44px] rounded-lg border border-hairline bg-surface px-2 text-xs text-ink"
             >
               <option value="">État à choisir…</option>
               <option value="fait">fait</option>
@@ -413,19 +413,19 @@ function QueueItemReviewEditor({
         </div>
       )}
 
-      {editError && <p className="text-[11px] text-danger">{editError}</p>}
+      {editError && <p className="text-[12px] text-danger">{editError}</p>}
 
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           disabled={disabled}
           onClick={handleSave}
-          className="min-h-[32px] rounded-full bg-biofloc disabled:opacity-45 disabled:cursor-not-allowed text-white px-3.5 py-1 text-xs font-semibold"
+          className="min-h-[44px] rounded-full bg-biofloc disabled:opacity-45 disabled:cursor-not-allowed text-white px-3.5 py-1 text-xs font-semibold"
         >
           {submitLabel}
         </button>
         {disabled && (
-          <span className="text-[11px] text-ink-soft">
+          <span className="text-[12px] text-ink-soft">
             Rattachez d’abord à cette ferme pour activer «{'\u00A0'}{submitLabel}{'\u00A0'}».
           </span>
         )}
@@ -602,7 +602,7 @@ export function ReglagesView({
                       : 'Serveur FastAPI non configuré'}
                   </span>
                   <span
-                    className={`text-[11px] font-mono px-2 py-0.5 rounded-full shrink-0 ${
+                    className={`text-[12px] font-mono px-2 py-0.5 rounded-full shrink-0 ${
                       isConnected
                         ? 'bg-biofloc-soft text-biofloc'
                         : 'bg-surface-muted text-ink-soft'
@@ -624,7 +624,7 @@ export function ReglagesView({
           </button>
 
           {isConnected && (
-            <div className="min-h-[54px] px-4 py-2.5 flex items-center justify-between gap-3">
+            <div className="min-h-[54px] px-4 py-2.5 flex items-center justify-between gap-3 flex-wrap">
               <div className="flex flex-col min-w-0">
                 <span className="text-sm font-medium text-ink">
                   {pendingSyncCount > 0
@@ -653,7 +653,7 @@ export function ReglagesView({
                 type="button"
                 disabled={isSyncing}
                 onClick={() => void onSyncNow()}
-                className="min-h-[38px] rounded-full bg-biofloc-soft text-biofloc hover:bg-biofloc hover:text-white disabled:opacity-60 px-4 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                className="min-h-[44px] rounded-full bg-biofloc-soft text-biofloc hover:bg-biofloc hover:text-white disabled:opacity-60 px-4 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`}
@@ -698,7 +698,7 @@ export function ReglagesView({
                     clearUnreadableQueueInfo();
                     setUnreadableRefreshTick((n) => n + 1);
                   }}
-                  className="min-h-[32px] rounded-full bg-surface text-ink border border-hairline px-3 py-1 text-xs font-semibold hover:bg-surface-muted transition-colors"
+                  className="min-h-[44px] rounded-full bg-surface text-ink border border-hairline px-3 py-1 text-xs font-semibold hover:bg-surface-muted transition-colors"
                 >
                   Effacer cet avertissement
                 </button>
@@ -740,7 +740,7 @@ export function ReglagesView({
                         {item.type} · {item.bassin}
                         {typeof item.jour === 'number' ? ` · J${item.jour}` : ''}
                       </span>
-                      <span className="font-mono text-[11px] text-ink-faint">
+                      <span className="font-mono text-[12px] text-ink-faint">
                         {new Date(item.createdAt).toLocaleString('fr-FR', {
                           day: '2-digit',
                           month: '2-digit',
@@ -751,7 +751,7 @@ export function ReglagesView({
                     </div>
 
                     {(!hasBaseUrl || !matchesServerAndFarm) && (
-                      <p className="text-[11px] text-ink-soft leading-snug">
+                      <p className="text-[12px] text-ink-soft leading-snug">
                         Serveur d’origine :{' '}
                         <span className="font-mono text-ink">{originAddrLabel}</span>
                         {hasFarmId ? ` (ferme #${item.farmId})` : ''}
@@ -793,7 +793,7 @@ export function ReglagesView({
                             <button
                               type="button"
                               onClick={() => setPendingAttachUuid(item.uuid)}
-                              className="min-h-[34px] rounded-full bg-biofloc text-white px-3.5 py-1 text-xs font-semibold"
+                              className="min-h-[44px] rounded-full bg-biofloc text-white px-3.5 py-1 text-xs font-semibold"
                             >
                               Rattacher à cette ferme
                             </button>
@@ -801,7 +801,7 @@ export function ReglagesView({
                           <button
                             type="button"
                             onClick={() => setPendingDiscardUuid(item.uuid)}
-                            className="min-h-[34px] rounded-full bg-surface border border-hairline hover:bg-danger-soft hover:text-danger text-ink px-3.5 py-1 text-xs font-semibold transition-colors"
+                            className="min-h-[44px] rounded-full bg-surface border border-hairline hover:bg-danger-soft hover:text-danger text-ink px-3.5 py-1 text-xs font-semibold transition-colors"
                           >
                             Abandonner
                           </button>
@@ -824,7 +824,7 @@ export function ReglagesView({
                         <button
                           type="button"
                           onClick={() => setPendingDiscardUuid(item.uuid)}
-                          className="min-h-[34px] rounded-full bg-surface-muted hover:bg-danger-soft hover:text-danger text-ink px-3.5 py-1 text-xs font-semibold transition-colors"
+                          className="min-h-[44px] rounded-full bg-surface-muted hover:bg-danger-soft hover:text-danger text-ink px-3.5 py-1 text-xs font-semibold transition-colors"
                         >
                           Abandonner
                         </button>
@@ -901,7 +901,7 @@ export function ReglagesView({
             </div>
             <span
               aria-hidden="true"
-              className={`w-12 h-7 rounded-full p-1 flex items-center transition-colors shrink-0 ${
+              className={`relative before:absolute before:-inset-2 before:content-[''] w-12 h-7 rounded-full p-1 flex items-center transition-colors shrink-0 ${
                 prefs.sunlightMode ? 'bg-biofloc justify-end' : 'bg-surface-high justify-start'
               }`}
             >
@@ -982,7 +982,7 @@ export function ReglagesView({
                 type="button"
                 onClick={() => setModal(null)}
                 aria-label="Fermer"
-                className="w-9 h-9 rounded-full bg-canvas flex items-center justify-center hover:bg-surface-muted"
+                className="w-11 h-11 rounded-full bg-canvas flex items-center justify-center hover:bg-surface-muted"
               >
                 <X className="w-4 h-4" />
               </button>

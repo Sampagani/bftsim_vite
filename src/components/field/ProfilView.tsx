@@ -82,7 +82,7 @@ export function ProfilView({
             >
               <Bell className="w-5 h-5" />
               {unreadNotificationsCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-5 h-5 rounded-full bg-accent text-white font-mono text-[11px] font-medium flex items-center justify-center px-1 tabular-nums">
+                <span className="absolute -top-1 -right-1 min-w-5 h-5 rounded-full bg-accent text-white font-mono text-[12px] font-medium flex items-center justify-center px-1 tabular-nums">
                   {unreadNotificationsCount}
                 </span>
               )}
@@ -128,7 +128,7 @@ export function ProfilView({
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-biofloc transition-colors min-h-[38px]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-biofloc transition-colors min-h-[44px]"
           >
             <Camera className="w-4 h-4" aria-hidden="true" />
             <span>Photo</span>
@@ -136,7 +136,7 @@ export function ProfilView({
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-biofloc transition-colors min-h-[38px]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-biofloc transition-colors min-h-[44px]"
           >
             <ImageIcon className="w-4 h-4" aria-hidden="true" />
             <span>Galerie</span>

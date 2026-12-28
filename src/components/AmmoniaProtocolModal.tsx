@@ -55,7 +55,7 @@ export function AmmoniaProtocolModal({
           <div className="flex items-start gap-3">
             <AlertOctagon className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-white/80">
+              <p className="font-mono text-[12px] text-white/80">
                 Protocole d’urgence
               </p>
               <h2
@@ -70,7 +70,7 @@ export function AmmoniaProtocolModal({
             type="button"
             onClick={onClose}
             aria-label="Fermer le protocole"
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors shrink-0"
+            className="min-w-[40px] min-h-[44px] inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -81,19 +81,19 @@ export function AmmoniaProtocolModal({
           {/* Live toxicity readout */}
           <div className="grid grid-cols-3 gap-3 bg-fond rounded-2xl border border-sable p-4 text-center">
             <div>
-              <span className="font-mono text-[11px] text-texte-doux block">TAN du jour</span>
+              <span className="font-mono text-[12px] text-texte-doux block">TAN du jour</span>
               <span className="font-headline italic text-xl text-abysse tabular-nums">
                 {ou(latestTan, 1)} mg/L
               </span>
             </div>
             <div className="border-x border-sable px-2">
-              <span className="font-mono text-[11px] text-texte-doux block">pH / Temp.</span>
+              <span className="font-mono text-[12px] text-texte-doux block">pH / Temp.</span>
               <span className="font-headline italic text-xl text-abysse tabular-nums">
                 {ou(latestPh, 1)} · {ou(latestTemp, 0)}°
               </span>
             </div>
             <div>
-              <span className="font-mono text-[11px] text-texte-doux block">NH₃ toxique</span>
+              <span className="font-mono text-[12px] text-texte-doux block">NH₃ toxique</span>
               <span className="font-headline italic text-xl text-urgence tabular-nums">
                 {nh3 ? formatFrNumber(nh3.nh3MgL, 3) : '—'}
               </span>

@@ -84,7 +84,7 @@ export function OfflineIndicator({
       {!isOnline ? (
         <>
           <WifiOff className="w-3.5 h-3.5 text-warn shrink-0" aria-hidden="true" />
-          <span aria-hidden="true" className="text-[10px] text-warn leading-none">
+          <span aria-hidden="true" className="text-[12px] text-warn leading-none">
             ▲
           </span>
           <span>

@@ -121,7 +121,7 @@ export function CompareView({
                   e.target.value = '';
                 }
               }}
-              className="min-h-[40px] rounded-full border border-hairline-strong bg-surface px-4 text-xs font-medium text-ink focus:border-biofloc focus:outline-none"
+              className="min-h-[44px] rounded-full border border-hairline-strong bg-surface px-4 text-xs font-medium text-ink focus:border-biofloc focus:outline-none"
             >
               <option value="">+ Ajouter un scénario ({availableToAdd.length})</option>
               {availableToAdd.map((r) => (
@@ -153,7 +153,7 @@ export function CompareView({
                 key={r.config.id}
                 type="button"
                 onClick={() => onToggleCompare(r.config.id)}
-                className="min-h-[40px] inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-canvas hover:bg-surface-muted px-4 text-xs font-medium text-ink"
+                className="min-h-[44px] inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-canvas hover:bg-surface-muted px-4 text-xs font-medium text-ink"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{r.config.name}</span>
@@ -180,7 +180,7 @@ export function CompareView({
                     >
                       <span className="inline-flex items-center gap-2 text-xs text-ink-soft">
                         <span
-                          className="w-5 h-5 rounded-md font-mono text-[10px] font-bold inline-flex items-center justify-center shrink-0"
+                          className="w-5 h-5 rounded-md font-mono text-[12px] font-bold inline-flex items-center justify-center shrink-0"
                           style={{
                             backgroundColor: color,
                             color: isDark ? '#07191B' : '#FFFFFF',
@@ -228,7 +228,7 @@ export function CompareView({
                   key={t.id}
                   type="button"
                   onClick={() => setMetric(t.id)}
-                  className={`min-h-[36px] px-4 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
+                  className={`min-h-[44px] px-4 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
                     metric === t.id ? 'bg-ink text-canvas' : 'text-ink-soft hover:text-ink'
                   }`}
                 >
@@ -262,14 +262,14 @@ export function CompareView({
               <table className="w-full text-left border-collapse min-w-[680px]">
                 <thead>
                   <tr className="border-b border-hairline bg-surface-muted/60">
-                    <th className="py-3.5 px-5 font-mono text-[11px] font-medium text-ink-faint">
+                    <th className="py-3.5 px-5 font-mono text-[12px] font-medium text-ink-faint">
                       Indicateur clé
                     </th>
                     {compared.map((r, i) => (
                       <th key={r.config.id} className="py-3.5 px-4 font-headline text-sm font-semibold text-ink">
                         <span className="inline-flex items-center gap-2">
                           <span
-                            className="w-5 h-5 rounded-md font-mono text-[10px] font-bold inline-flex items-center justify-center shrink-0"
+                            className="w-5 h-5 rounded-md font-mono text-[12px] font-bold inline-flex items-center justify-center shrink-0"
                             style={{
                               backgroundColor: palette[i % palette.length],
                               color: isDark ? '#07191B' : '#FFFFFF',

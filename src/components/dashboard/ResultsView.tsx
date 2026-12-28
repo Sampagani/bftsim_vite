@@ -138,7 +138,7 @@ export function ResultsView({
             aria-label="Choisir un résultat simulé"
             value={result.config.id}
             onChange={(e) => onSelectResult(e.target.value)}
-            className="min-h-[40px] rounded-full border border-hairline-strong bg-surface px-4 pr-8 text-xs font-medium text-ink focus:border-biofloc focus:outline-none"
+            className="min-h-[44px] rounded-full border border-hairline-strong bg-surface px-4 pr-8 text-xs font-medium text-ink focus:border-biofloc focus:outline-none"
           >
             {allResults.map((r) => (
               <option key={r.config.id} value={r.config.id}>
@@ -150,7 +150,7 @@ export function ResultsView({
           <button
             type="button"
             onClick={() => onToggleCompare(result.config.id)}
-            className={`min-h-[40px] inline-flex items-center gap-1.5 rounded-full border px-4 text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`min-h-[44px] inline-flex items-center gap-1.5 rounded-full border px-4 text-xs font-semibold transition-colors whitespace-nowrap ${
               isCompared
                 ? 'bg-biofloc-soft border-biofloc text-biofloc'
                 : 'bg-surface border-hairline-strong text-ink hover:bg-surface-muted'
@@ -163,7 +163,7 @@ export function ResultsView({
           <button
             type="button"
             onClick={onEditScenario}
-            className="min-h-[40px] inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-surface hover:bg-surface-muted px-4 text-xs font-medium text-ink transition-colors whitespace-nowrap"
+            className="min-h-[44px] inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-surface hover:bg-surface-muted px-4 text-xs font-medium text-ink transition-colors whitespace-nowrap"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>Régler</span>
@@ -175,7 +175,7 @@ export function ResultsView({
       <div className="galet-lg bg-surface border border-hairline surface-elevated p-5 sm:p-6">
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-y-5 gap-x-6 items-start">
           <div>
-            <span className="font-mono text-[11px] text-ink-faint block">Biomasse récoltée</span>
+            <span className="font-mono text-[12px] text-ink-faint block">Biomasse récoltée</span>
             <span className="font-headline italic font-semibold text-3xl text-ink tabular-nums">
               {formatFrNumber(result.finalBiomassKg)} kg
             </span>
@@ -185,7 +185,7 @@ export function ResultsView({
           </div>
 
           <div>
-            <span className="font-mono text-[11px] text-ink-faint block">FCR réalisé</span>
+            <span className="font-mono text-[12px] text-ink-faint block">FCR réalisé</span>
             <span className="font-headline italic font-semibold text-3xl text-biofloc tabular-nums">
               {formatFrNumber(result.realizedFcr, 2)}
             </span>
@@ -195,7 +195,7 @@ export function ResultsView({
           </div>
 
           <div>
-            <span className="font-mono text-[11px] text-ink-faint block">Marge nette</span>
+            <span className="font-mono text-[12px] text-ink-faint block">Marge nette</span>
             <span
               className={`font-headline italic font-semibold text-3xl tabular-nums ${
                 result.economics.netMarginEur >= 0 ? 'text-etang' : 'text-danger'
@@ -209,7 +209,7 @@ export function ResultsView({
           </div>
 
           <div>
-            <span className="font-mono text-[11px] text-ink-faint block">O₂ minimal / NH₃ max</span>
+            <span className="font-mono text-[12px] text-ink-faint block">O₂ minimal / NH₃ max</span>
             <span className="font-headline italic font-semibold text-3xl text-ink tabular-nums">
               {formatFrNumber(result.minDoMgL, 1)} <span className="text-base font-mono not-italic text-ink-soft">mg/L</span>
             </span>
@@ -782,7 +782,7 @@ export function ResultsView({
                         backgroundColor: item.color,
                         color: isLightSwatch ? '#231B00' : '#FFFFFF',
                       }}
-                      className="h-full flex items-center justify-center font-mono text-[10px] font-bold select-none"
+                      className="h-full flex items-center justify-center font-mono text-[12px] font-bold select-none"
                     >
                       {item.pct >= 9 ? code : ''}
                     </div>
@@ -798,7 +798,7 @@ export function ResultsView({
                     <div key={item.label} className="py-3 flex items-center justify-between gap-4 text-sm">
                       <span className="inline-flex items-center gap-2.5 text-ink min-w-0">
                         <span
-                          className="w-5 h-5 rounded-md font-mono text-[10px] font-bold inline-flex items-center justify-center shrink-0"
+                          className="w-5 h-5 rounded-md font-mono text-[12px] font-bold inline-flex items-center justify-center shrink-0"
                           style={{
                             backgroundColor: item.color,
                             color: isLightSwatch ? '#231B00' : '#FFFFFF',
@@ -820,7 +820,7 @@ export function ResultsView({
                 })}
               </div>
 
-              <p className="font-mono text-[11px] text-ink-faint pt-1">
+              <p className="font-mono text-[12px] text-ink-faint pt-1">
                 Source : {chartSource} · Mis à jour : {chartUpdated}
               </p>
             </div>
@@ -857,7 +857,7 @@ export function ResultsView({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[640px]">
                 <thead>
-                  <tr className="border-b border-hairline bg-surface-muted/60 font-mono text-[11px] text-ink-faint">
+                  <tr className="border-b border-hairline bg-surface-muted/60 font-mono text-[12px] text-ink-faint">
                     <th className="py-3 px-5 font-medium">Critère technique</th>
                     <th className="py-3 px-3 font-medium">Valeur simulée</th>
                     <th className="py-3 px-3 font-medium">Repère cible</th>

@@ -157,13 +157,21 @@ html.sunlight {
   --ease-bft-exit: cubic-bezier(0.3, 0, 1, 1);
 }
 
+/* Téléphone et tablette : textes courants un cran plus grands, pour lire dehors. */
+@media (max-width: 1023px) {
+  :root {
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
+  }
+}
+
 @layer base {
   html {
     background-color: var(--bft-canvas);
     color: var(--bft-ink);
     font-family: "DM Sans", system-ui, -apple-system, sans-serif;
-    /* Adapts every rem-based text size smoothly to viewport width */
-    font-size: clamp(14px, 0.35vw + 13px, 16px);
+    /* 100 % : suit la taille de texte choisie dans le navigateur (16 px par défaut). */
+    font-size: 100%;
   }
 
   body {

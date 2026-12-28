@@ -44,14 +44,14 @@ export interface ResearchSimulationItem {
 
 export const DEFAULT_REMINDERS: RemindersState = {
   items: [
-    { id: 'rem-repas', title: 'Repas', schedule: '7 h · 12 h · 17 h', enabled: true, icon: 'meal' },
-    { id: 'rem-mesures', title: 'Mesures du matin', schedule: '8 h', enabled: true, icon: 'water' },
-    { id: 'rem-probio', title: 'Probiotique', schedule: '9 h', enabled: true, icon: 'science' },
-    { id: 'rem-bilan', title: 'Bilan du soir', schedule: '19 h', enabled: true, icon: 'night' },
-    { id: 'rem-aeration', title: 'Aération de nuit', schedule: '22 h', enabled: false, icon: 'waves' },
+    { id: 'rem-repas', title: 'Repas', schedule: 'Heures du plan', enabled: true, icon: 'meal' },
+    { id: 'rem-mesures', title: 'Mesures du matin', schedule: '08:00', enabled: true, icon: 'water' },
+    { id: 'rem-probio', title: 'Probiotique', schedule: '09:00', enabled: true, icon: 'science' },
+    { id: 'rem-bilan', title: 'Bilan du soir', schedule: '19:00', enabled: true, icon: 'night' },
+    { id: 'rem-aeration', title: 'Aération de nuit', schedule: '22:00', enabled: false, icon: 'waves' },
   ],
   quietNightEnabled: true,
-  quietNightRange: '22 h → 6 h',
+  quietNightRange: '22:00 → 06:00',
 };
 
 export const METRIC_META: Record<

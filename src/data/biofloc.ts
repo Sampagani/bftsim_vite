@@ -309,6 +309,11 @@ export function evaluateMeasurementStatus(m: WaterMeasurement): WaterStatus {
   return 'stable';
 }
 
+/** Virgule décimale dans un texte d'alerte du serveur (« 2.7 mg/L » → « 2,7 mg/L »). */
+export function virgules(texte: string): string {
+  return texte.replace(/(\d)\.(?=\d)/g, '$1,');
+}
+
 export function formatFrNumber(value: number, decimals = 0): string {
   return value.toLocaleString('fr-FR', {
     minimumFractionDigits: decimals,

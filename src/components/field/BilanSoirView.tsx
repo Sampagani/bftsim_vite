@@ -314,7 +314,7 @@ export function BilanSoirView({
                   type="button"
                   onClick={() => setPhotoDataUrl(undefined)}
                   aria-label="Retirer la photo"
-                  className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0B2B2E]/80 text-white flex items-center justify-center"
+                  className="absolute top-3 right-3 w-11 h-11 rounded-full bg-[#0B2B2E]/80 text-white flex items-center justify-center"
                 >
                   <X className="w-4 h-4" />
                 </button>

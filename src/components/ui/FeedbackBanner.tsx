@@ -93,7 +93,7 @@ export function FeedbackBanner({ message, onDismiss }: FeedbackBannerProps) {
       >
         <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${style.iconColor}`} aria-hidden="true" />
         <div className="flex-1 min-w-0 text-sm leading-snug">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-wide opacity-80 block">
+          <span className="font-mono text-[12px] font-semibold opacity-80 block">
             {style.label}
           </span>
           <p className="mt-0.5">{message.text}</p>
@@ -202,7 +202,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onCancel}
             aria-label="Fermer"
-            className="w-9 h-9 rounded-full border border-hairline-strong flex items-center justify-center hover:bg-surface-muted shrink-0"
+            className="w-11 h-11 rounded-full border border-hairline-strong flex items-center justify-center hover:bg-surface-muted shrink-0"
           >
             <X className="w-4 h-4" />
           </button>

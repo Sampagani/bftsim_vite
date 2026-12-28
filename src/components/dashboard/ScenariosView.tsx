@@ -93,7 +93,7 @@ export function ScenariosView({
             onClick={onCreateNewScenario}
             aria-label="Nouveau scénario"
             title="Nouveau"
-            className="w-[42px] h-[42px] sm:w-auto sm:h-auto sm:min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-full border border-hairline-strong bg-surface hover:bg-surface-muted px-0 sm:px-4 sm:py-1.5 text-xs font-medium text-ink transition-colors whitespace-nowrap shrink-0"
+            className="w-[42px] h-[44px] sm:w-auto sm:h-auto sm:min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full border border-hairline-strong bg-surface hover:bg-surface-muted px-0 sm:px-4 sm:py-1.5 text-xs font-medium text-ink transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Nouveau</span>
@@ -103,7 +103,7 @@ export function ScenariosView({
             onClick={onDuplicateScenario}
             aria-label="Dupliquer le scénario"
             title="Dupliquer"
-            className="w-[42px] h-[42px] sm:w-auto sm:h-auto sm:min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-full border border-hairline-strong bg-surface hover:bg-surface-muted px-0 sm:px-4 sm:py-1.5 text-xs font-medium text-ink transition-colors whitespace-nowrap shrink-0"
+            className="w-[42px] h-[44px] sm:w-auto sm:h-auto sm:min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full border border-hairline-strong bg-surface hover:bg-surface-muted px-0 sm:px-4 sm:py-1.5 text-xs font-medium text-ink transition-colors whitespace-nowrap shrink-0"
           >
             <Copy className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Dupliquer</span>
@@ -111,7 +111,7 @@ export function ScenariosView({
           <button
             type="button"
             onClick={onRunSimulation}
-            className="flex-1 sm:flex-initial min-h-[42px] inline-flex items-center justify-center gap-2 rounded-full bg-accent hover:bg-accent-hover text-white px-5 py-2 text-xs font-semibold transition-colors whitespace-nowrap"
+            className="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-accent hover:bg-accent-hover text-white px-5 py-2 text-xs font-semibold transition-colors whitespace-nowrap"
           >
             <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Lancer la simulation</span>
@@ -328,7 +328,7 @@ export function ScenariosView({
                   type="text"
                   value={draft.feedName}
                   onChange={(e) => update('feedName', e.target.value)}
-                  className="min-h-[42px] rounded-xl border border-hairline bg-canvas px-3 text-sm text-ink focus:border-biofloc focus:outline-none focus:ring-2 focus:ring-biofloc/20"
+                  className="min-h-[44px] rounded-xl border border-hairline bg-canvas px-3 text-sm text-ink focus:border-biofloc focus:outline-none focus:ring-2 focus:ring-biofloc/20"
                 />
               </label>
               <NumField
@@ -394,19 +394,19 @@ export function ScenariosView({
 
             <div className="grid grid-cols-2 gap-4 py-4 border-y border-hairline">
               <div>
-                <span className="font-mono text-[11px] text-ink-faint block">Biomasse finale</span>
+                <span className="font-mono text-[12px] text-ink-faint block">Biomasse finale</span>
                 <span className="font-headline italic font-semibold text-2xl text-ink tabular-nums">
                   {formatFrNumber(preview.finalBiomassKg)} kg
                 </span>
               </div>
               <div>
-                <span className="font-mono text-[11px] text-ink-faint block">FCR estimé</span>
+                <span className="font-mono text-[12px] text-ink-faint block">FCR estimé</span>
                 <span className="font-headline italic font-semibold text-2xl text-biofloc tabular-nums">
                   {formatFrNumber(preview.realizedFcr, 2)}
                 </span>
               </div>
               <div>
-                <span className="font-mono text-[11px] text-ink-faint block">Marge nette</span>
+                <span className="font-mono text-[12px] text-ink-faint block">Marge nette</span>
                 <span
                   className={`font-headline italic font-semibold text-2xl tabular-nums ${
                     preview.economics.netMarginEur >= 0 ? 'text-etang' : 'text-danger'
@@ -416,7 +416,7 @@ export function ScenariosView({
                 </span>
               </div>
               <div>
-                <span className="font-mono text-[11px] text-ink-faint block">Seuil rentable</span>
+                <span className="font-mono text-[12px] text-ink-faint block">Seuil rentable</span>
                 <span className="font-headline italic font-semibold text-2xl text-ink tabular-nums">
                   {formatFrNumber(preview.economics.breakEvenPriceEurKg, 2)} €
                 </span>
@@ -539,7 +539,7 @@ function NumField({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value) || 0)}
-        className="min-h-[42px] rounded-xl border border-hairline bg-canvas px-3 font-mono text-sm text-ink tabular-nums focus:border-biofloc focus:outline-none focus:ring-2 focus:ring-biofloc/20"
+        className="min-h-[44px] rounded-xl border border-hairline bg-canvas px-3 font-mono text-sm text-ink tabular-nums focus:border-biofloc focus:outline-none focus:ring-2 focus:ring-biofloc/20"
       />
     </label>
   );

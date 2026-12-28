@@ -86,7 +86,7 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
               key={tab.id}
               type="button"
               onClick={() => setActiveLab(tab.id)}
-              className={`min-h-[38px] px-4 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              className={`min-h-[44px] px-4 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 activeLab === tab.id
                   ? 'bg-ink text-canvas shadow-xs'
                   : 'text-ink-soft hover:text-ink'
@@ -104,7 +104,7 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
           <div className="lg:col-span-7 flex flex-col gap-5">
             <div className="galet-lg bg-[#0B2B2E] dark:bg-surface text-[#FBF8F0] border border-hairline p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-sand-gold">
+                <span className="font-mono text-[12px] text-sand-gold">
                   Formule TSS
                 </span>
                 <p className="font-headline italic text-2xl sm:text-3xl text-[#FBF8F0] mt-1">
@@ -112,7 +112,7 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
                 </p>
               </div>
               <div className="sm:text-right">
-                <span className="font-mono text-[11px] text-[#FBF8F0]/75 block">Résultat calculé</span>
+                <span className="font-mono text-[12px] text-[#FBF8F0]/75 block">Résultat calculé</span>
                 <span className="font-headline italic text-3xl text-sand-gold tabular-nums">
                   {formatFrNumber(tss.tssMgL)} <span className="font-mono text-sm not-italic">mg/L</span>
                 </span>
@@ -221,7 +221,7 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
                     <line key={y} x1="36" y1={y} x2="54" y2={y} stroke="var(--bft-ink)" strokeWidth="1" opacity="0.45" />
                   ))}
                 </svg>
-                <span className="font-mono text-[11px] text-ink-faint mt-1">Cône 1 L</span>
+                <span className="font-mono text-[12px] text-ink-faint mt-1">Cône 1 L</span>
               </div>
             </div>
           </div>
@@ -338,7 +338,7 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
           </div>
 
           <div className="lg:col-span-5 galet-lg bg-[#0B2B2E] dark:bg-surface text-[#FBF8F0] border border-hairline p-6 flex flex-col gap-5">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-sand-gold">
+            <span className="font-mono text-[12px] text-sand-gold">
               Apport carbone recommandé
             </span>
             <div>
@@ -450,7 +450,7 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
                   : 'bg-[#0B2B2E] dark:bg-surface text-[#FBF8F0] border-hairline'
             }`}
           >
-            <span className="font-mono text-[11px] uppercase tracking-wider opacity-85">
+            <span className="font-mono text-[12px] opacity-85">
               Concentration NH₃ toxique
             </span>
             <span className="font-headline italic text-4xl tabular-nums">

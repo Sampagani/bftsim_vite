@@ -5,7 +5,7 @@ import {
   Filter,
   Fish,
   FlaskConical,
-  Sparkles,
+  Gem,
   X,
 } from 'lucide-react';
 import { ASSETS } from '../../data/assets';
@@ -96,7 +96,7 @@ export function OutilsGridView({
           onClick={() => setModal('sel')}
           className="galet-md bg-surface surface-elevated hover:bg-surface-muted p-5 flex flex-col justify-between gap-4 min-h-[128px] text-left transition-colors"
         >
-          <Sparkles className="w-7 h-7 text-etang" aria-hidden="true" />
+          <Gem className="w-7 h-7 text-etang" aria-hidden="true" />
           <span className="font-semibold text-[15px] text-ink">Sel (NaCl)</span>
         </button>
 
@@ -124,7 +124,7 @@ export function OutilsGridView({
         <button
           type="button"
           onClick={onOpenLab}
-          className="text-xs font-medium text-biofloc hover:underline"
+          className="min-h-[44px] text-sm font-medium text-biofloc hover:underline"
         >
           Ouvrir les laboratoires avancés (TSS, C:N, NH₃)
         </button>
@@ -153,7 +153,7 @@ export function OutilsGridView({
                 type="button"
                 onClick={() => setModal(null)}
                 aria-label="Fermer"
-                className="w-9 h-9 rounded-full bg-canvas flex items-center justify-center hover:bg-surface-muted"
+                className="w-11 h-11 rounded-full bg-canvas flex items-center justify-center hover:bg-surface-muted"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -327,7 +327,7 @@ export function OutilsGridView({
                   <div key={ref.id} className="py-3 first:pt-0 last:pb-0 flex flex-col gap-0.5">
                     <span className="text-xs font-semibold text-ink">{ref.authors}</span>
                     <span className="text-xs text-ink-soft italic">{ref.title}</span>
-                    <span className="text-[11px] font-mono text-ink-faint">{ref.journal}</span>
+                    <span className="text-[12px] font-mono text-ink-faint">{ref.journal}</span>
                   </div>
                 ))}
               </div>

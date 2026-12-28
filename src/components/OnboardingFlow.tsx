@@ -114,7 +114,7 @@ export function OnboardingFlow({
               type="button"
               onClick={() => onChangeStep(2)}
               aria-label="Revenir aux écrans d’introduction"
-              className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full border border-galet-border bg-ecume text-abysse hover:bg-sable transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abysse"
+              className="min-w-[40px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-galet-border bg-ecume text-abysse hover:bg-sable transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abysse"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
@@ -175,7 +175,7 @@ export function OnboardingFlow({
                       value={serverUrl}
                       onChange={(e) => setServerUrl(e.target.value)}
                       placeholder="http://localhost:8000 (ou https://votre-api)"
-                      className="min-h-[40px] w-full rounded-xl border border-galet-border bg-fond px-3 font-mono text-xs text-abysse focus:border-lagon focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-galet-border bg-fond px-3 font-mono text-xs text-abysse focus:border-lagon focus:outline-none"
                     />
                   </div>
 
@@ -247,7 +247,7 @@ export function OnboardingFlow({
                 {/* Divider */}
                 <div className="flex items-center gap-3">
                   <div className="h-px flex-1 bg-sable" />
-                  <span className="font-mono text-[11px] uppercase text-texte-doux">OU</span>
+                  <span className="font-mono text-[12px] text-texte-doux">ou</span>
                   <div className="h-px flex-1 bg-sable" />
                 </div>
 
@@ -293,7 +293,7 @@ export function OnboardingFlow({
           {/* Footer */}
           <footer className="flex flex-col items-center text-center gap-1 pt-2">
             <span className="text-[13px] font-medium text-abysse">BFTSim Farm &amp; Academy</span>
-            <span className="font-mono text-[11px] text-texte-doux">
+            <span className="font-mono text-[12px] text-texte-doux">
               Aquaculture · Innovation · Réussite
             </span>
           </footer>
@@ -308,13 +308,13 @@ export function OnboardingFlow({
       <div className="w-full max-w-md lg:max-w-5xl mx-auto flex-1 flex flex-col justify-between px-6 py-6 lg:py-10 gap-6">
         {/* Top bar */}
         <header className="flex flex-col gap-3">
-          <div className="flex items-center justify-between min-h-[40px]">
+          <div className="flex items-center justify-between min-h-[44px]">
             {step > 0 ? (
               <button
                 type="button"
                 onClick={() => onChangeStep(step - 1)}
                 aria-label="Étape précédente"
-                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full border border-galet-border bg-ecume text-abysse transition-colors hover:bg-sable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abysse"
+                className="min-w-[40px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-galet-border bg-ecume text-abysse transition-colors hover:bg-sable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abysse"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
@@ -325,7 +325,7 @@ export function OnboardingFlow({
             <button
               type="button"
               onClick={() => onChangeStep(3)}
-              className="min-h-[36px] inline-flex items-center rounded-full border border-galet-border bg-ecume text-abysse px-4 py-1 text-[13px] font-medium transition-colors hover:bg-sable whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abysse"
+              className="min-h-[44px] inline-flex items-center rounded-full border border-galet-border bg-ecume text-abysse px-4 py-1 text-[13px] font-medium transition-colors hover:bg-sable whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abysse"
             >
               Passer
             </button>
@@ -432,7 +432,7 @@ export function OnboardingFlow({
                 </div>
                 <div className="grid grid-cols-2 gap-3 px-2 lg:px-3 pb-2">
                   <div className="flex flex-col">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-texte-doux">
+                    <span className="font-mono text-[12px] text-texte-doux">
                       Exemple : biomasse
                     </span>
                     <span className="font-headline italic font-semibold text-[22px] lg:text-[28px] text-abysse tabular-nums">
@@ -440,7 +440,7 @@ export function OnboardingFlow({
                     </span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-texte-doux">
+                    <span className="font-mono text-[12px] text-texte-doux">
                       Exemple : FCR
                     </span>
                     <span className="font-headline italic font-semibold text-[22px] lg:text-[28px] text-lagon tabular-nums">
@@ -470,7 +470,7 @@ export function OnboardingFlow({
                   className="w-full text-left galet-lg bg-abysse text-ecume p-5 lg:p-6 flex items-center justify-between gap-4 hover:bg-abysse-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-braise focus-visible:ring-offset-2 focus-visible:ring-offset-fond"
                 >
                   <div className="flex flex-col gap-1 min-w-0">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-floc">
+                    <span className="font-mono text-[12px] text-floc">
                       Formule TSS
                     </span>
                     <p className="font-headline italic font-semibold text-[20px] sm:text-[22px] lg:text-[26px] text-ecume whitespace-nowrap">

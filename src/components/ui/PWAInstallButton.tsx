@@ -27,7 +27,7 @@ export function PWAInstallButton({ variant = 'sidebar', onInstalled }: PWAInstal
   const buttonClass =
     variant === 'sheet'
       ? 'min-h-[44px] w-full rounded-full bg-accent hover:bg-accent-hover text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap'
-      : 'w-full min-h-[40px] px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs font-semibold text-accent bg-accent-soft/70 hover:bg-accent-soft transition-colors whitespace-nowrap';
+      : 'w-full min-h-[44px] px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs font-semibold text-accent bg-accent-soft/70 hover:bg-accent-soft transition-colors whitespace-nowrap';
 
   const handleInstallClick = async () => {
     const accepted = await install();
@@ -75,7 +75,7 @@ export function PWAInstallButton({ variant = 'sidebar', onInstalled }: PWAInstal
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label="Fermer les instructions"
-                  className="w-9 h-9 rounded-full bg-canvas hover:bg-surface-muted flex items-center justify-center shrink-0 text-ink-soft hover:text-ink"
+                  className="w-11 h-11 rounded-full bg-canvas hover:bg-surface-muted flex items-center justify-center shrink-0 text-ink-soft hover:text-ink"
                 >
                   <X className="w-4 h-4" />
                 </button>
