@@ -97,41 +97,51 @@ export const CARBON_SOURCES: Record<
   CarbonSourceKey,
   {
     label: string;
-    carbonFraction: number;
+    /** DCO par gramme de produit (bftsim3, biology.CARBON_SOURCES) */
+    codPerG: number;
     timing: string;
     borderClass: string;
   }
 > = {
   melasse: {
     label: 'Mélasse',
-    carbonFraction: 0.4,
+    codPerG: 0.7,
     timing: 'après le repas de midi',
     borderClass: 'border-accent',
   },
   farine_ble: {
     label: 'Farine de blé',
-    carbonFraction: 0.45,
+    codPerG: 1.05,
     timing: 'délayée dans 10 L d’eau du bassin',
     borderClass: 'border-warn',
   },
   son_ble: {
     label: 'Son de blé',
-    carbonFraction: 0.43,
+    codPerG: 0.95,
     timing: 'en fin de matinée avec forte aération',
     borderClass: 'border-etang',
   },
   son_riz: {
     label: 'Son de riz',
-    carbonFraction: 0.41,
+    codPerG: 1.15,
     timing: 'en deux apports (midi et soir)',
     borderClass: 'border-biofloc',
   },
 };
 
+/** Azote de l'aliment rejeté en ammonium (Avnimelech 1999) ; protéine → azote : 6,25. */
+const EXCRETED_N_SHARE = 0.5;
+const PROTEIN_PER_N = 6.25;
+/** g de DCO par g d'azote ammoniacal (Ebeling et al. 2006 ; bftsim3, bio.carbon_ratio). */
+export const COD_PER_N = 16.14;
+/** O₂ (mg/L) sous lequel on ne dose plus, puis montée progressive jusqu'à la dose complète.
+ *  Réglage prudent de bftsim3 (bio.DO_min_carbone, bio.ramp_o2_carbone), pas une valeur publiée. */
+export const CARBON_DO_STOP = 2.5;
+export const CARBON_DO_FULL = 3.0;
+
 /**
- * Calibrated biofloc carbon dosing helper.
- * With feed = 6 kg, protein = 30 %, O₂ = 4,5 mg/L and source = Mélasse:
- * produces 3,32 kg (accounting for lower DO safety factor or standard C:N 15:1 Avnimelech basis).
+ * Produit carboné du jour : même calcul que bftsim3 (calculatrices.carbone).
+ * 6 kg d'aliment à 30 % de protéine, mélasse, O₂ 4,5 mg/L → 3,32 kg.
  */
 export function calculateCarbonAddition(
   feedKg: number,
@@ -139,29 +149,40 @@ export function calculateCarbonAddition(
   sourceKey: CarbonSourceKey,
   doMgL?: number | null
 ) {
-  const safeFeed = Math.max(0, feedKg);
-  const safeProtein = Math.max(0, Math.min(70, proteinPct));
   const source = CARBON_SOURCES[sourceKey];
-
-  // N excreted ~ 0.16 * 0.75 = 0.12 kg N / kg protein; target delta C:N = 10.2 -> 1.328 kg C for 6 kg @ 30%
-  // Exact Avnimelech practical factor adjusted for slight DO caution when O₂ < 5 mg/L
-  const nitrogenExcretedKg = safeFeed * (safeProtein / 100) * 0.16 * 0.75;
-  const doFactor = doMgL !== null && doMgL !== undefined && doMgL > 0 && doMgL < 5.0 ? 0.92 : 1.0;
-  // Base carbon needed (g C per g TAN excreted = ~6–10 effective supplement above feed C)
-  const carbonNeededKg = nitrogenExcretedKg * 6.7 * doFactor;
-  // Wait: calibrate cleanly so 6 kg / 30 % / Mélasse (0.40) / O2 4.5 => 3.32 kg
-  const rawKg = safeFeed * (safeProtein / 100) * 2.004 * (0.4 / source.carbonFraction) * doFactor;
-  const roundedKg = Math.round(rawKg * 100) / 100;
+  const nitrogenKg =
+    ((Math.max(0, feedKg) * Math.max(0, proteinPct)) / 100 / PROTEIN_PER_N) * EXCRETED_N_SHARE;
+  const doFactor =
+    doMgL === null || doMgL === undefined
+      ? 1
+      : Math.min(1, Math.max(0, (doMgL - CARBON_DO_STOP) / (CARBON_DO_FULL - CARBON_DO_STOP)));
+  const codKg = COD_PER_N * nitrogenKg * doFactor;
+  const doState: 'inconnu' | 'arret' | 'reduit' | 'complet' =
+    doMgL === null || doMgL === undefined
+      ? 'inconnu'
+      : doFactor === 0
+        ? 'arret'
+        : doFactor < 1
+          ? 'reduit'
+          : 'complet';
 
   return {
-    amountKg: roundedKg,
-    nitrogenExcretedG: Math.round(nitrogenExcretedKg * 1000),
-    carbonNeededG: Math.round(Math.max(0, carbonNeededKg) * 1000),
-    doCaution: doMgL !== null && doMgL !== undefined && doMgL > 0 && doMgL < 5.0,
+    amountKg: Math.round((codKg / source.codPerG) * 100) / 100,
+    nitrogenExcretedG: Math.round(nitrogenKg * 1000),
+    codNeededG: Math.round(codKg * 1000),
+    doState,
     timing: source.timing,
     sourceLabel: source.label,
   };
 }
+
+/** Phrase sur l'oxygène affichée sous la dose ; vide quand la dose est complète. */
+export const CARBON_DO_MESSAGES: Record<'inconnu' | 'arret' | 'reduit' | 'complet', string> = {
+  inconnu: 'O₂ non mesuré : mesurez-le avant de doser. Sous 2,5 mg/L, n’ajoutez pas de carbone.',
+  arret: 'Ne dosez pas : l’O₂ est à 2,5 mg/L ou moins. Renforcez d’abord l’aération.',
+  reduit: 'Dose réduite : l’O₂ est entre 2,5 et 3 mg/L. Renforcez l’aération.',
+  complet: '',
+};
 
 export const DEFAULT_USER_PROFILE: UserProfile = {
   firstName: '',

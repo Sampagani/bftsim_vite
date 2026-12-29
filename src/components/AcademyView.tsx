@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { Calculator, Check, FlaskConical, Droplets } from 'lucide-react';
 import { ASSETS } from '../data/assets';
 import {
-  calculateCNDosing,
   calculateTSS,
   calculateToxicNH3,
   formatFrNumber,
   type TssCalculationRecord,
 } from '../data/biofloc';
+import { CARBON_DO_MESSAGES, calculateCarbonAddition } from '../data/fieldPages';
 import { SafeImage } from './SafeImage';
 import { StatusLabel } from './StatusLabel';
 
@@ -27,10 +27,10 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
   const [volumeL, setVolumeL] = useState(0.1);
   const [tssSaved, setTssSaved] = useState(false);
 
-  // C:N ratio state
+  // Carbone
   const [feedKg, setFeedKg] = useState(4.5);
   const [proteinPct, setProteinPct] = useState(32);
-  const [targetRatio, setTargetRatio] = useState(15);
+  const [doMgL, setDoMgL] = useState(5);
 
   // NH3 state
   const [tanMgL, setTanMgL] = useState(2.1);
@@ -38,7 +38,7 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
   const [tempC, setTempC] = useState(28.4);
 
   const tss = calculateTSS(p1Mg, p2Mg, volumeL);
-  const cn = calculateCNDosing(feedKg, proteinPct, targetRatio);
+  const cn = calculateCarbonAddition(feedKg, proteinPct, 'melasse', doMgL);
   const nh3 = calculateToxicNH3(tanMgL, ph, tempC);
 
   const flocHeightPct = Math.min(88, Math.max(8, (tss.tssMgL / 800) * 100));
@@ -79,7 +79,7 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
         <div className="inline-flex items-center gap-1 p-1 rounded-full bg-surface-muted self-start">
           {[
             { id: 'tss' as const, label: 'Formule TSS' },
-            { id: 'cn' as const, label: 'Ratio C:N' },
+            { id: 'cn' as const, label: 'Carbone' },
             { id: 'nh3' as const, label: 'NH₃ toxique' },
           ].map((tab) => (
             <button
@@ -263,7 +263,7 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
         </div>
       )}
 
-      {/* Lab 2: C:N Ratio */}
+      {/* Lab 2 : carbone */}
       {activeLab === 'cn' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-7 galet-lg bg-surface border border-hairline p-6 flex flex-col gap-5">
@@ -271,7 +271,7 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
               <div>
                 <p className="font-mono text-xs text-ink-faint">Équilibre hétérotrophe</p>
                 <h2 className="font-headline text-2xl font-semibold text-ink mt-0.5">
-                  Dosage de mélasse (ratio C:N)
+                  Dosage de mélasse
                 </h2>
               </div>
               <FlaskConical className="w-6 h-6 text-etang shrink-0" aria-hidden="true" />
@@ -318,19 +318,19 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
 
               <div>
                 <div className="flex justify-between text-sm mb-1.5">
-                  <label htmlFor="cn-ratio" className="font-medium text-ink">
-                    Ratio C:N cible
+                  <label htmlFor="cn-o2" className="font-medium text-ink">
+                    O₂ mesuré (mg/L)
                   </label>
-                  <span className="font-mono text-biofloc tabular-nums">{targetRatio}:1</span>
+                  <span className="font-mono text-biofloc tabular-nums">{formatFrNumber(doMgL, 1)} mg/L</span>
                 </div>
                 <input
-                  id="cn-ratio"
+                  id="cn-o2"
                   type="range"
-                  min="10"
-                  max="20"
-                  step="1"
-                  value={targetRatio}
-                  onChange={(e) => setTargetRatio(Number(e.target.value))}
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value={doMgL}
+                  onChange={(e) => setDoMgL(Number(e.target.value))}
                   className="bft-slider"
                 />
               </div>
@@ -343,23 +343,26 @@ export function AcademyView({ tssHistory, onSaveTssRecord }: AcademyViewProps) {
             </span>
             <div>
               <span className="font-headline italic text-4xl text-sand-gold tabular-nums">
-                {formatFrNumber(cn.molassesNeededG)} g
+                {formatFrNumber(cn.amountKg, 2)} kg
               </span>
               <p className="text-sm text-[#FBF8F0]/80 mt-1">
-                de mélasse de canne (~40 % de carbone organique) à répartir en fin de matinée.
+                de mélasse de canne, après le repas de midi.
               </p>
+              {cn.doState !== 'complet' && (
+                <p role="status" className="text-sm text-[#F3E1B3] mt-2">{CARBON_DO_MESSAGES[cn.doState]}</p>
+              )}
             </div>
             <div className="border-t border-white/15 pt-4 grid grid-cols-2 gap-4 text-xs">
               <div>
-                <span className="font-mono text-[#FBF8F0]/70 block">Azote excrété (est.)</span>
+                <span className="font-mono text-[#FBF8F0]/70 block">Azote rejeté (est.)</span>
                 <span className="font-mono text-base text-[#FBF8F0] tabular-nums">
-                  {formatFrNumber(cn.excretedNitrogenG)} g N
+                  {formatFrNumber(cn.nitrogenExcretedG)} g N
                 </span>
               </div>
               <div>
-                <span className="font-mono text-[#FBF8F0]/70 block">Carbone pur requis</span>
+                <span className="font-mono text-[#FBF8F0]/70 block">Carbone à apporter</span>
                 <span className="font-mono text-base text-[#FBF8F0] tabular-nums">
-                  {formatFrNumber(cn.carbonNeededG)} g C
+                  {formatFrNumber(cn.codNeededG)} g DCO
                 </span>
               </div>
             </div>

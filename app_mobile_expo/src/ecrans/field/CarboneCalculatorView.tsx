@@ -5,6 +5,7 @@ import { Check, Info, RotateCcw, Trash2 } from '../../ui/icones';
 import { ASSETS } from '../../data/assets';
 import { formatFrNumber } from '../../data/biofloc';
 import {
+  CARBON_DO_MESSAGES,
   CARBON_SOURCES,
   calculateCarbonAddition,
   type CarbonSourceKey,
@@ -66,7 +67,7 @@ export function CarboneCalculatorView({ onBack }: CarboneCalculatorViewProps) {
       />
 
       <P role="note" className="text-sm text-ink-soft">
-        <Strong className="font-semibold text-ink">Estimation simple, hors BFTSim.</Strong> Les valeurs
+        <Strong className="font-semibold text-ink">Même calcul que BFTSim.</Strong> Les valeurs
         affichées au départ sont des exemples : remplacez-les par les vôtres.
       </P>
 
@@ -105,9 +106,9 @@ export function CarboneCalculatorView({ onBack }: CarboneCalculatorViewProps) {
         <P className="text-sm text-[#FBF8F0]/90">
           {result.sourceLabel}, {result.timing}.
         </P>
-        {result.doCaution && (
-          <P className="text-xs text-[#F3E1B3] mt-1">
-            Dose modérée (−8 %) car l’O₂ mesuré est sous 5,0 mg/L.
+        {result.doState !== 'complet' && (
+          <P role="status" className="text-sm text-[#F3E1B3] mt-1">
+            {CARBON_DO_MESSAGES[result.doState]}
           </P>
         )}
       </Section>
@@ -152,7 +153,7 @@ export function CarboneCalculatorView({ onBack }: CarboneCalculatorViewProps) {
 
         <Div className="flex flex-col gap-1.5">
           <Label htmlFor="carb-o2" className="text-sm font-medium text-ink">
-            O₂ mesuré (facultatif)
+            O₂ mesuré
           </Label>
           <Div className="min-h-[48px] flex items-center rounded-2xl border border-hairline-strong bg-canvas px-4 gap-2 focus-within:ring-2 focus-within:ring-biofloc">
             <Input
@@ -161,7 +162,7 @@ export function CarboneCalculatorView({ onBack }: CarboneCalculatorViewProps) {
               inputMode="decimal"
               value={o2Input}
               onChange={(e) => setO2Input(e.target.value)}
-              placeholder="Optionnel"
+              placeholder="À mesurer"
               className="w-full border-0 bg-transparent p-0 font-mono text-sm text-ink tabular-nums focus:outline-none"
             />
             <Span className="text-xs text-ink-soft shrink-0">mg/L</Span>

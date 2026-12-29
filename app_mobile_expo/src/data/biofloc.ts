@@ -128,7 +128,7 @@ export const INITIAL_ROUTINES: RoutineItem[] = [
     period: 'midi',
     time: '13:00',
     title: 'Ajuster l’apport en carbone (mélasse)',
-    detail: 'Viser un ratio C:N de 15:1 pour immobiliser l’azote.',
+    detail: 'Prendre la dose de l’outil Carbone. Ne rien ajouter si l’O₂ est à 2,5 mg/L ou moins.',
     completed: false,
   },
   {
@@ -164,7 +164,7 @@ export const AMMONIA_PROTOCOL_STEPS = [
   {
     id: 'p-3',
     title: 'Doser une source de carbone (mélasse)',
-    detail: 'Ajouter 6 g de carbone organique (≈ 15 g de mélasse) par gramme de TAN excédentaire.',
+    detail: 'Seulement si l’O₂ dépasse 3 mg/L : environ 23 g de mélasse par gramme de TAN excédentaire.',
   },
   {
     id: 'p-4',
@@ -246,20 +246,6 @@ export function calculateTSS(p1Mg: number, p2Mg: number, volumeL: number) {
     status,
     label,
     advice,
-  };
-}
-
-export function calculateCNDosing(feedKg: number, proteinPct: number, targetRatio: number) {
-  // Approx: Protein is 16% Nitrogen; fish retain ~25% and excrete ~75% into water
-  const nitrogenInFeedG = feedKg * 1000 * (proteinPct / 100) * 0.16;
-  const excretedNitrogenG = nitrogenInFeedG * 0.75;
-  const carbonNeededG = excretedNitrogenG * targetRatio;
-  // Standard cane molasses contains ~40% available organic carbon
-  const molassesNeededG = carbonNeededG / 0.4;
-  return {
-    excretedNitrogenG: Math.round(excretedNitrogenG),
-    carbonNeededG: Math.round(carbonNeededG),
-    molassesNeededG: Math.round(molassesNeededG),
   };
 }
 

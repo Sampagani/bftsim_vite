@@ -128,7 +128,7 @@ export function OutilsGridView({
           onClick={onOpenLab}
           className="min-h-[44px] text-sm font-medium text-biofloc hover:underline"
         >
-          Ouvrir les laboratoires avancés (TSS, C:N, NH₃)
+          Ouvrir les laboratoires avancés (TSS, carbone, NH₃)
         </Button>
       </Div>
 
